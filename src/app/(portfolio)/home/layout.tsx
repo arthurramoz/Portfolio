@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 
-const title = 'Desenvolvedor frontend | Arthur Ramos';
-const description = 'Conheça Arthur Ramos, desenvolvedor frontend com experiência em React, Next.js e TypeScript.';
+const title = 'Arthur Moreira Ramos | Desenvolvedor Front-End | React.js, Next.js e TypeScript';
+const description =
+  'Arthur Moreira Ramos, Desenvolvedor Front-End com React.js, Next.js e TypeScript e experiência Full Stack com Node.js, PostgreSQL, APIs REST e produtos SaaS.';
 
 export const metadata: Metadata = {
   title,

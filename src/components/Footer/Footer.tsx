@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { PROFESSIONAL_NAME } from '@/config/profile';
 import { useRouter } from 'next/navigation';
 import { AnimatePresence, motion } from 'motion/react';
 import {
@@ -52,7 +53,7 @@ const Footer = () => {
     <FooterContainer>
       <FooterContent>
         <FooterBrand>
-          <BrandName>Arthur Ramos</BrandName>
+          <BrandName>{PROFESSIONAL_NAME}</BrandName>
           <BrandDescription>{t('footer.bio')}</BrandDescription>
           <SocialRow>
             <SocialLink
@@ -124,9 +125,6 @@ const Footer = () => {
                 <FooterLink onClick={() => router.push('/skills')}>
                   {t('nav.skills' as Parameters<typeof t>[0])}
                 </FooterLink>
-                <FooterLink onClick={() => router.push('/depoimentos')}>
-                  {t('nav.testimonials' as Parameters<typeof t>[0])}
-                </FooterLink>
                 <FooterLink onClick={() => router.push('/cursos')}>
                   {t('nav.courses')}
                 </FooterLink>
@@ -175,7 +173,7 @@ const Footer = () => {
       <BottomRow>
         <LuCopyright size={14} />
         <span>
-          {new Date().getFullYear()} Arthur Ramos. {t('footer.copyright')}
+          {new Date().getFullYear()} {PROFESSIONAL_NAME}. {t('footer.copyright')}
         </span>
       </BottomRow>
     </FooterContainer>

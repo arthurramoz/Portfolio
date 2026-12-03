@@ -5,6 +5,7 @@ import { FiMail } from 'react-icons/fi';
 import { useRouter } from 'next/navigation';
 import { useLanguage, type DictionaryKeys } from '@/contexts/LanguageContext';
 import type { ProjectItem, ProjectType } from '@/config/projects';
+import { CAREER_STATS, getExperienceLabel } from '@/config/profile';
 import ProjectCard from './ProjectCard';
 import ProjectModal from './ProjectModal';
 import {
@@ -30,7 +31,6 @@ export type { ProjectItem };
 
 interface AllProjectsPageProps {
   projects: ProjectItem[];
-  productionCount?: number;
 }
 
 type FilterType = 'all' | ProjectType;
@@ -50,7 +50,7 @@ const normalize = (value: string) =>
     .normalize('NFD')
     .replace(/[^a-z0-9]/g, '');
 
-const AllProjectsPage = ({ projects, productionCount = 5 }: AllProjectsPageProps) => {
+const AllProjectsPage = ({ projects }: AllProjectsPageProps) => {
   const { t } = useLanguage();
   const tr = (key: string) => t(key as DictionaryKeys);
   const router = useRouter();
@@ -83,11 +83,6 @@ const AllProjectsPage = ({ projects, productionCount = 5 }: AllProjectsPageProps
     return map;
   }, [visibleProjects]);
 
-  const yearsActive = useMemo(() => {
-    if (visibleProjects.length === 0) return 3;
-    const years = visibleProjects.map(project => project.year);
-    return Math.max(...years) - Math.min(...years) + 1;
-  }, [visibleProjects]);
 
   const filtered = useMemo(
     () =>
@@ -117,16 +112,16 @@ const AllProjectsPage = ({ projects, productionCount = 5 }: AllProjectsPageProps
       <StatsRow>
         <Stats>
           <Stat>
-            <dt>{tr('projects.impact.total')}</dt>
-            <dd>{visibleProjects.length}+</dd>
+            <dt>{tr('profile.stats.professional')}</dt>
+            <dd>{CAREER_STATS.professionalProjects}</dd>
           </Stat>
           <Stat>
-            <dt>{tr('projects.impact.prod')}</dt>
-            <dd>{productionCount}</dd>
+            <dt>{tr('profile.stats.production')}</dt>
+            <dd>{CAREER_STATS.inProduction}</dd>
           </Stat>
           <Stat>
             <dt>{tr('projects.impact.years')}</dt>
-            <dd>{yearsActive}+</dd>
+            <dd>{getExperienceLabel()}</dd>
           </Stat>
         </Stats>
 

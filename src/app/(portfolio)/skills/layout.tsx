@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 
-const title = 'Habilidades técnicas | Arthur Ramos';
-const description = 'Conheça as tecnologias, ferramentas e habilidades de desenvolvimento de Arthur Ramos.';
+const title = 'Competências técnicas | Arthur Moreira Ramos';
+const description =
+  'Tecnologias usadas por Arthur Moreira Ramos no desenvolvimento Front-End e Full Stack: React.js, Next.js, TypeScript, JavaScript, Node.js e PostgreSQL.';
 
 export const metadata: Metadata = {
   title,

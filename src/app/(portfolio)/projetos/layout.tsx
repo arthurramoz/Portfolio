@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 
-const title = 'Projetos | Arthur Ramos';
-const description = 'Explore projetos pessoais, acadêmicos e profissionais desenvolvidos por Arthur Ramos.';
+const title = 'Projetos | Arthur Moreira Ramos';
+const description =
+  'Projetos de Arthur Moreira Ramos com React.js, Next.js, TypeScript, Node.js e PostgreSQL: marketplaces, plataformas SaaS, dashboards e aplicativos mobile.';
 
 export const metadata: Metadata = {
   title,

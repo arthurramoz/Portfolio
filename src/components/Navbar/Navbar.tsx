@@ -18,7 +18,6 @@ import {
   FiAward,
   FiSliders,
   FiMapPin,
-  FiMessageSquare,
   FiMail,
 } from 'react-icons/fi';
 import { useAppTheme } from '@/contexts/ThemeContext';
@@ -153,7 +152,6 @@ const Navbar = () => {
   const isCasesPage = pathname.startsWith('/cases');
   const isProfilePage =
     pathname === '/skills' ||
-    pathname === '/depoimentos' ||
     pathname === '/cursos';
 
   const allHomeSections = [HOME_MAIN, ...HOME_SECTIONS];
@@ -427,31 +425,11 @@ const Navbar = () => {
                       </ProjectsDropdownItem>
                     </motion.div>
 
-                    <motion.div
-                      initial={{ opacity: 0, x: -8 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: 0.04, duration: 0.2, ease: 'easeOut' }}
-                    >
-                      <ProjectsDropdownItem
-                        $active={pathname === '/depoimentos'}
-                        onClick={() => {
-                          router.push('/depoimentos');
-                          setIsProfileOpen(false);
-                        }}
-                      >
-                        <ProjectsDropdownIcon $active={pathname === '/depoimentos'}>
-                          <FiMessageSquare size={18} />
-                        </ProjectsDropdownIcon>
-                        <ProjectsDropdownText>
-                          <ProjectsDropdownName>{t('nav.testimonials' as Parameters<typeof t>[0])}</ProjectsDropdownName>
-                        </ProjectsDropdownText>
-                      </ProjectsDropdownItem>
-                    </motion.div>
 
                     <motion.div
                       initial={{ opacity: 0, x: -8 }}
                       animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: 0.08, duration: 0.2, ease: 'easeOut' }}
+                      transition={{ delay: 0.04, duration: 0.2, ease: 'easeOut' }}
                     >
                       <ProjectsDropdownItem
                         $active={pathname === '/cursos'}
@@ -790,16 +768,6 @@ const Navbar = () => {
                           >
                             <FiLayers size={16} />
                             {t('nav.skills' as Parameters<typeof t>[0])}
-                          </MobileSubmenuLink>
-                          <MobileSubmenuLink
-                            $active={pathname === '/depoimentos'}
-                            onClick={() => {
-                              router.push('/depoimentos');
-                              setIsMobileOpen(false);
-                            }}
-                          >
-                            <FiMessageSquare size={16} />
-                            {t('nav.testimonials' as Parameters<typeof t>[0])}
                           </MobileSubmenuLink>
                           <MobileSubmenuLink
                             $active={pathname === '/cursos'}

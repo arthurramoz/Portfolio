@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 
-const title = 'Trajetória profissional | Arthur Ramos';
-const description = 'Acompanhe a trajetória de Arthur Ramos na tecnologia e no desenvolvimento frontend.';
+const title = 'Experiência profissional | Arthur Moreira Ramos';
+const description =
+  'Trajetória de Arthur Moreira Ramos: de estagiário Front-End na Mestres da Web a Desenvolvedor Full Stack na CodoTech.';
 
 export const metadata: Metadata = {
   title,

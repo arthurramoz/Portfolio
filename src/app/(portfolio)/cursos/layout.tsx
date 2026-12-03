@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 
-const title = 'Cursos e certificações | Arthur Ramos';
-const description = 'Confira os cursos e certificações de Arthur Ramos em tecnologia e desenvolvimento.';
+const title = 'Cursos e certificações | Arthur Moreira Ramos';
+const description =
+  'Cursos e certificações de Arthur Moreira Ramos em desenvolvimento web e tecnologia.';
 
 export const metadata: Metadata = {
   title,

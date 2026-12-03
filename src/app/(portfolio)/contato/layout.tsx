@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 
-const title = 'Contato | Arthur Ramos';
-const description = 'Entre em contato com Arthur Ramos para conversar sobre projetos e oportunidades.';
+const title = 'Contato | Arthur Moreira Ramos';
+const description =
+  'Fale com Arthur Moreira Ramos, Desenvolvedor Front-End, sobre oportunidades e projetos.';
 
 export const metadata: Metadata = {
   title,

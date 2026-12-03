@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 
-const title = 'Estudos de caso | Arthur Ramos';
-const description = 'Explore desafios, soluções e resultados de projetos de desenvolvimento frontend.';
+const title = 'Estudos de caso | Arthur Moreira Ramos';
+const description =
+  'Problemas, soluções e resultados de projetos Front-End e Full Stack desenvolvidos por Arthur Moreira Ramos.';
 
 export const metadata: Metadata = {
   title,

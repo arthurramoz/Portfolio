@@ -1,11 +1,11 @@
 <div align="center">
 
-  <img src="public/logo.png" alt="Arthur Ramos Logo" width="80" height="80" />
+  <img src="public/logo.png" alt="Arthur Ramos Digital logo" width="80" height="80" />
 
-  # Arthur Ramos: Web Portfolio
+  # Arthur Moreira Ramos: Web Portfolio
 
   <p align="center">
-    <strong>High-performance, interactive personal web platform engineered with modern frontend architecture.</strong>
+    <strong>Front-End Developer | React.js, Next.js &amp; TypeScript | Full Stack, Node.js &amp; SaaS</strong>
   </p>
 
   <p align="center">
@@ -32,7 +32,7 @@
 
 This repository hosts the source code for my personal web platform, live at **[arthur-moreira-ramos.com.br](https://www.arthur-moreira-ramos.com.br)**. 
 
-Engineered from scratch to demonstrate **enterprise-grade frontend architecture**, ultra-smooth micro-interactions, responsive accessibility, and multi-language internationalization (i18n), it serves both as my commercial portfolio and as a live technical benchmark.
+I am a Front-End Developer working with React.js, Next.js and TypeScript, with full stack experience in Node.js, PostgreSQL, REST APIs and SaaS products. This site was built from scratch to present my professional projects, case studies and career timeline, with light and dark themes, responsive layouts, accessibility options and a client-side translation system in 5 languages.
 
 ---
 
@@ -45,12 +45,11 @@ Engineered from scratch to demonstrate **enterprise-grade frontend architecture*
   - 🇪🇸 **Spanish (es)**
   - 🇫🇷 **French (fr)**
   - 🇷🇺 **Russian (ru)**
-- Instant language switching with state persistence in `localStorage`, zero layout shifts, and full SSR metadata synchronization.
+- Language switching on the client with the choice saved in `localStorage`. Page metadata is defined per route in Portuguese.
 
 ### 🎨 Fluid Micro-Interactions & Canvas Visuals
 - **Interactive 3D Wave Orb:** Custom Canvas-based interactive particle mesh with cursor proximity physics and real-time animation loops.
 - **Micro-Animations:** Fluid enter/exit transitions and staggered orchestrations powered by `motion/react`.
-- **Floating Particles & Sparkles:** Non-blocking ambient background visual effects optimized for GPU acceleration.
 
 ### 🌓 Dual Theme Architecture (Light & Dark Mode)
 - Dynamic theme switching via `styled-components` `ThemeProvider`.

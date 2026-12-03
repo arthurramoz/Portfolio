@@ -4,7 +4,11 @@ import { useState } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useAccessibility } from '@/contexts/AccessibilityContext';
 import { FiDownload, FiMapPin, FiGlobe } from 'react-icons/fi';
-import { VISIBLE_PROJECTS_COUNT } from '@/config/projects';
+import {
+  CAREER_STATS,
+  PROFESSIONAL_NAME,
+  getExperienceLabel,
+} from '@/config/profile';
 import ResumeModal from '@/components/ResumeModal';
 import InteractiveOrb from './InteractiveOrb';
 import {
@@ -40,7 +44,7 @@ const Hero = () => {
         <TextBlock>
           <Greeting>{t('hero.greeting')}</Greeting>
 
-          <Name>Arthur Moreira Ramos</Name>
+          <Name>{PROFESSIONAL_NAME}</Name>
 
           <InfoBlock>
             <Description>{t('hero.description')}</Description>
@@ -78,12 +82,12 @@ const Hero = () => {
               <summary>{t('hero.details')}</summary>
               <Facts>
               <Fact>
-                <strong>3+</strong>
+                <strong>{getExperienceLabel()}</strong>
                 {t('projects.impact.years' as Parameters<typeof t>[0])}
               </Fact>
               <Fact>
-                <strong>{VISIBLE_PROJECTS_COUNT}+</strong>
-                {t('projects.impact.total' as Parameters<typeof t>[0])}
+                <strong>{CAREER_STATS.professionalProjects}</strong>
+                {t('profile.stats.professional' as Parameters<typeof t>[0])}
               </Fact>
               <Fact>
                 <FiMapPin size={14} aria-hidden="true" />

@@ -3,31 +3,43 @@ import Providers from '@/components/Providers/Providers';
 import type { Metadata } from 'next';
 import { Plus_Jakarta_Sans } from 'next/font/google';
 import HtmlLangUpdater from '@/components/HtmlLangUpdater';
+import {
+  BRAND_NAME,
+  PROFESSIONAL_NAME,
+  PROFILE_LINKS,
+  SITE_URL,
+} from '@/config/profile';
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
   variable: '--font-plus-jakarta',
 });
 
+const TITLE =
+  'Arthur Moreira Ramos | Front-End Developer | React.js, Next.js & TypeScript';
+const DESCRIPTION =
+  'Arthur Moreira Ramos, Front-End Developer working with React.js, Next.js and TypeScript, with full stack experience in Node.js, PostgreSQL, REST APIs and SaaS products.';
+
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.arthur-moreira-ramos.com.br'),
-  title: 'Arthur Ramos | Frontend Developer | React, Next.js, TypeScript',
-  description:
-    'Portfolio of Arthur Ramos, Frontend Developer specializing in React, Next.js, and TypeScript. Explore case studies, projects, and professional experience in building performant, accessible web applications.',
+  metadataBase: new URL(SITE_URL),
+  title: TITLE,
+  description: DESCRIPTION,
   keywords: [
-    'Frontend Developer',
-    'React',
+    'Front-End Developer',
+    'Desenvolvedor Front-End',
+    'React.js',
     'Next.js',
     'TypeScript',
-    'Portfolio',
-    'Arthur Ramos',
-    'Web Developer',
     'JavaScript',
-    'styled-components',
-    'UI Engineer',
+    'Full Stack',
+    'Node.js',
+    'PostgreSQL',
+    'REST APIs',
+    'SaaS',
+    PROFESSIONAL_NAME,
   ],
-  authors: [{ name: 'Arthur Ramos', url: 'https://www.arthur-moreira-ramos.com.br' }],
-  creator: 'Arthur Ramos',
+  authors: [{ name: PROFESSIONAL_NAME, url: SITE_URL }],
+  creator: PROFESSIONAL_NAME,
   icons: {
     icon: [
       { url: '/favicon.svg', type: 'image/svg+xml' },
@@ -36,20 +48,18 @@ export const metadata: Metadata = {
     apple: '/logo.png',
   },
   openGraph: {
-    title: 'Arthur Ramos | Frontend Developer',
-    description:
-      'Explore my projects, case studies, and professional journey in frontend development. Specialized in React, Next.js, and TypeScript.',
-    type: 'website',
-    url: 'https://www.arthur-moreira-ramos.com.br',
-    locale: 'en_US',
-    alternateLocale: ['pt_BR', 'fr_FR', 'es_ES', 'ru_RU'],
-    siteName: 'Arthur Ramos | Portfolio',
+    title: `${PROFESSIONAL_NAME} | Front-End Developer`,
+    description: DESCRIPTION,
+    type: 'profile',
+    url: SITE_URL,
+    locale: 'pt_BR',
+    alternateLocale: ['en_US', 'es_ES', 'fr_FR', 'ru_RU'],
+    siteName: BRAND_NAME,
   },
   twitter: {
-    card: 'summary_large_image',
-    title: 'Arthur Ramos | Frontend Developer',
-    description:
-      'React, Next.js, TypeScript | Portfolio, Case Studies & Professional Experience',
+    card: 'summary',
+    title: `${PROFESSIONAL_NAME} | Front-End Developer`,
+    description: DESCRIPTION,
   },
   robots: {
     index: true,
@@ -67,22 +77,27 @@ export const metadata: Metadata = {
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
-  name: 'Arthur Ramos',
-  jobTitle: 'Frontend Developer',
-  url: 'https://www.arthur-moreira-ramos.com.br',
-  sameAs: [
-    'https://github.com/arthurramoz',
-    'https://www.arthur-moreira-ramos.com.br',
-  ],
+  name: PROFESSIONAL_NAME,
+  jobTitle: 'Front-End Developer',
+  description: DESCRIPTION,
+  url: SITE_URL,
+  sameAs: [PROFILE_LINKS.linkedin, PROFILE_LINKS.github],
+  alumniOf: {
+    '@type': 'CollegeOrUniversity',
+    name: 'FATEC Mogi das Cruzes',
+  },
+  knowsLanguage: ['pt-BR', 'en'],
   knowsAbout: [
-    'React',
+    'Front-End Development',
+    'React.js',
     'Next.js',
     'TypeScript',
     'JavaScript',
-    'styled-components',
-    'Frontend Development',
-    'Web Accessibility',
-    'UI/UX',
+    'Full Stack Development',
+    'Node.js',
+    'PostgreSQL',
+    'REST APIs',
+    'SaaS',
   ],
 };
 

@@ -144,7 +144,7 @@ export const CaseTag = styled.span<{ $accentColor: string }>`
 
 export const MetricRow = styled.div`
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
   gap: 12px;
   padding: 0 32px 20px;
 

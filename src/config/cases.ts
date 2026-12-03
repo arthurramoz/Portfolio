@@ -32,8 +32,6 @@ export const CASE_STUDIES: CaseStudy[] = [
     tags: ['Expo Push', 'Firebase FCM v1', 'React Native', 'Node.js', 'Strapi', 'Google Cloud IAM', 'Real-time'],
     metrics: [
       { labelKey: 'cases.push.metric1.label', valueKey: 'cases.push.metric1.value' },
-      { labelKey: 'cases.push.metric2.label', valueKey: 'cases.push.metric2.value' },
-      { labelKey: 'cases.push.metric3.label', valueKey: 'cases.push.metric3.value' },
     ],
     accentColor: '#f97316',
     icon: FiBell,
@@ -65,7 +63,6 @@ export const CASE_STUDIES: CaseStudy[] = [
     resultKey: 'cases.saas.result',
     tags: ['Next.js', 'Node.js', 'Prisma', 'RBAC', 'Multi-tenant', 'Pagar.me', 'TypeScript'],
     metrics: [
-      { labelKey: 'cases.saas.metric1.label', valueKey: 'cases.saas.metric1.value' },
       { labelKey: 'cases.saas.metric2.label', valueKey: 'cases.saas.metric2.value' },
       { labelKey: 'cases.saas.metric3.label', valueKey: 'cases.saas.metric3.value' },
     ],
@@ -99,8 +96,6 @@ export const CASE_STUDIES: CaseStudy[] = [
     resultKey: 'cases.dashboard.result',
     tags: ['React', 'TypeScript', 'styled-components', 'Chart.js', 'REST API', 'Design System'],
     metrics: [
-      { labelKey: 'cases.dashboard.metric1.label', valueKey: 'cases.dashboard.metric1.value' },
-      { labelKey: 'cases.dashboard.metric2.label', valueKey: 'cases.dashboard.metric2.value' },
       { labelKey: 'cases.dashboard.metric3.label', valueKey: 'cases.dashboard.metric3.value' },
     ],
     accentColor: '#4ade80',

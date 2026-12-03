@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import { CAREER_STATS, PROFESSIONAL_NAME } from '@/config/profile';
 import { motion } from 'motion/react';
 import { FiMapPin } from 'react-icons/fi';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -49,9 +50,9 @@ const STACKS = [
 ];
 
 const STATS = [
-  { value: '15+', labelKey: 'exp.stats.corporate' },
-  { value: '4', labelKey: 'exp.stats.products' },
-  { value: '28', labelKey: 'exp.stats.certifications' },
+  { value: CAREER_STATS.professionalProjects, labelKey: 'profile.stats.professional' },
+  { value: CAREER_STATS.inProduction, labelKey: 'profile.stats.production' },
+  { value: CAREER_STATS.mobileAppsPublished, labelKey: 'profile.stats.apps' },
 ];
 
 const containerVariants = {
@@ -96,7 +97,7 @@ const About = () => {
             <PhotoWrap>
               <Image
                 src="/me/1.jpg"
-                alt="Arthur Moreira Ramos"
+                alt={PROFESSIONAL_NAME}
                 width={360}
                 height={420}
                 style={{ objectFit: 'cover', objectPosition: 'center top', width: '100%', height: '100%' }}

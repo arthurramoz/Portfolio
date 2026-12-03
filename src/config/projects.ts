@@ -113,7 +113,7 @@ export const COMPANY_PROJECTS: ProjectItem[] = [
         images: [
           '/projects/certeza-cliente/1.webp',
           '/projects/certeza-cliente/2.webp',
-          '/projects/certeza-cliente/3.webp',
+          // Oculta: contém dados pessoais de terceiros (certeza-cliente/3.webp)
           '/projects/certeza-cliente/4.webp',
           '/projects/certeza-cliente/5.webp',
           '/projects/certeza-cliente/6.webp',
@@ -138,7 +138,7 @@ export const COMPANY_PROJECTS: ProjectItem[] = [
         descriptionKey: 'project.cqt.expert.desc',
         images: [
           '/projects/certeza-expert/1.webp',
-          '/projects/certeza-expert/2.webp',
+          // Oculta: contém dados pessoais de terceiros (certeza-expert/2.webp)
           '/projects/certeza-expert/3.webp',
           '/projects/certeza-expert/4.webp',
         ],
@@ -161,7 +161,7 @@ export const COMPANY_PROJECTS: ProjectItem[] = [
         descriptionKey: 'project.cqt.master.desc',
         images: [
           '/projects/certeza-master/1.webp',
-          '/projects/certeza-master/2.webp',
+          // Oculta: contém dados pessoais de terceiros (certeza-master/2.webp)
           '/projects/certeza-master/3.webp',
           '/projects/certeza-master/4.webp',
           '/projects/certeza-master/5.webp',
@@ -183,7 +183,7 @@ export const COMPANY_PROJECTS: ProjectItem[] = [
         title: 'Certeza que Tem Web Seller',
         descriptionKey: 'project.cqt.seller.desc',
         images: [
-          '/projects/certeza-seller/1.webp',
+          // Oculta: contém dados pessoais de terceiros (certeza-seller/1.webp)
           '/projects/certeza-seller/2.webp',
         ],
         tags: [
@@ -209,7 +209,7 @@ export const COMPANY_PROJECTS: ProjectItem[] = [
           '/projects/certeza-app/4.webp',
           '/projects/certeza-app/5.webp',
           '/projects/certeza-app/6.webp',
-          '/projects/certeza-app/7.webp',
+          // Oculta: contém dados pessoais de terceiros (certeza-app/7.webp)
         ],
         tags: ['Mobile App'],
       },
@@ -257,10 +257,10 @@ export const COMPANY_PROJECTS: ProjectItem[] = [
           '/projects/queimando-bacon-app/1.webp',
           '/projects/queimando-bacon-app/2.webp',
           '/projects/queimando-bacon-app/3.webp',
-          '/projects/queimando-bacon-app/4.webp',
+          // Oculta: contém dados pessoais de terceiros (queimando-bacon-app/4.webp)
           '/projects/queimando-bacon-app/5.webp',
           '/projects/queimando-bacon-app/6.webp',
-          '/projects/queimando-bacon-app/7.webp',
+          // Oculta: contém dados pessoais de terceiros (queimando-bacon-app/7.webp)
           '/projects/queimando-bacon-app/8.webp',
         ],
         tags: ['React Native', 'Expo', 'TypeScript'],
@@ -270,8 +270,8 @@ export const COMPANY_PROJECTS: ProjectItem[] = [
         descriptionKey: 'project.qb.courier.desc',
         portrait: true,
         images: [
-          '/projects/queimando-bacon-entregador/1.webp',
-          '/projects/queimando-bacon-entregador/2.webp',
+          // Oculta: contém dados pessoais de terceiros (queimando-bacon-entregador/1.webp)
+          // Oculta: contém dados pessoais de terceiros (queimando-bacon-entregador/2.webp)
           '/projects/queimando-bacon-entregador/3.webp',
         ],
         tags: ['React Native', 'Expo', 'TypeScript'],
@@ -673,7 +673,7 @@ export const PERSONAL_PROJECTS: ProjectItem[] = [
       '/projects/elementa/10.webp',
       '/projects/elementa/1.webp',
       '/projects/elementa/3.webp',
-      '/projects/elementa/5.webp',
+      // Oculta: contém dados pessoais de terceiros (elementa/5.webp)
       '/projects/elementa/4.webp',
       '/projects/elementa/6.webp',
       '/projects/elementa/2.webp',

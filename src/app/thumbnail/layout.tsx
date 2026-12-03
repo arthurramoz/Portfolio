@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Arthur Ramos | Portfolio Thumbnail',
-  description: 'Portfolio showcase thumbnail, Arthur Ramos, Frontend Developer specializing in React, Next.js, and TypeScript.',
+  title: 'Arthur Moreira Ramos | Portfolio Thumbnail',
+  description: 'Portfolio thumbnail of Arthur Moreira Ramos, Front-End Developer working with React.js, Next.js and TypeScript.',
   robots: { index: false, follow: false },
 };
 

@@ -8,7 +8,7 @@ export const Overlay = styled(motion.div)`
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(10, 10, 14, 0.95);
+  background: ${({ theme }) => theme.onDark.canvas};
 `;
 
 const pulse = keyframes`
@@ -41,12 +41,12 @@ export const IconWrapper = styled.div`
     ${({ theme }) => theme.colors.primary1}20,
     ${({ theme }) => theme.colors.secondary1}20
   );
-  color: ${({ theme }) => theme.colors.primary1};
+  color: ${({ theme }) => theme.colors.accentText};
   animation: ${pulse} 1.6s ease-in-out infinite;
 `;
 
 export const LoadingLabel = styled.span`
-  font-size: 13px;
+  font-size: ${({ theme }) => theme.fontSizes.caption};
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;

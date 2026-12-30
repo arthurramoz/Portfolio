@@ -1,13 +1,14 @@
 'use client';
 
-import { useEffect } from 'react';
+import { FiExternalLink, FiX } from 'react-icons/fi';
+import { useLanguage } from '@/contexts/LanguageContext';
 import { useFocusTrap } from '@/hooks/useFocusTrap';
-import { FiClock, FiExternalLink, FiX, FiZap } from 'react-icons/fi';
-import { useLanguage, type DictionaryKeys } from '@/contexts/LanguageContext';
-import type { ProjectItem } from '@/config/projects';
+import { useScrollLock } from '@/hooks/useScrollLock';
+import type { ProjectItem } from '@/types/project';
 import ImageCarousel from '../ImageCarousel';
+import { Logo, Tag } from '../shared.styles';
+import PlatformDetails from './PlatformDetails';
 import {
-  Logo,
   ModalBody,
   ModalCloseButton,
   ModalContent,
@@ -20,34 +21,21 @@ import {
   ModalSubheading,
   ModalTags,
   ModalTitle,
-  PlatformSection,
-  PlatformText,
-  PlatformTitle,
-  Tag,
-} from '../styles';
+} from './styles';
 
 interface ProjectModalProps {
   project: ProjectItem;
   onClose: () => void;
 }
 
+const TITLE_ID = 'project-modal-title';
+
 const ProjectModal = ({ project, onClose }: ProjectModalProps) => {
   const { t } = useLanguage();
-  const tr = (key: string) => t(key as DictionaryKeys);
   const dialogRef = useFocusTrap<HTMLDivElement>(true, onClose);
+  useScrollLock(true);
 
-  useEffect(() => {
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.body.style.overflow = previousOverflow;
-    };
-  }, []);
-
-  const galleryLabels = {
-    prevLabel: tr('projects.gallery.prev'),
-    nextLabel: tr('projects.gallery.next'),
-  };
+  const { images = [], platforms = [] } = project;
 
   return (
     <ModalOverlay
@@ -59,15 +47,15 @@ const ProjectModal = ({ project, onClose }: ProjectModalProps) => {
         ref={dialogRef}
         role="dialog"
         aria-modal="true"
-        aria-label={project.title}
+        aria-labelledby={TITLE_ID}
         tabIndex={-1}
       >
         <ModalHeader>
           {project.logo && <Logo src={project.logo} alt="" />}
-          <ModalTitle>{project.title}</ModalTitle>
+          <ModalTitle id={TITLE_ID}>{project.title}</ModalTitle>
           <ModalCloseButton
             type="button"
-            aria-label={tr('projects.modal.close')}
+            aria-label={t('projects.modal.close')}
             onClick={onClose}
           >
             <FiX size={18} aria-hidden="true" />
@@ -75,78 +63,37 @@ const ProjectModal = ({ project, onClose }: ProjectModalProps) => {
         </ModalHeader>
 
         <ModalBody>
-          {project.images && project.images.length > 0 && (
-            <ImageCarousel
-              images={project.images}
-              alt={project.title}
-              {...galleryLabels}
-            />
+          {images.length > 0 && (
+            <ImageCarousel images={images} alt={project.title} />
           )}
 
-          {project.roleKey && <ModalRole>{tr(project.roleKey)}</ModalRole>}
-
-          <ModalDescription>{tr(project.descriptionKey)}</ModalDescription>
-
-          {(project.highlightKey || project.durationKey) && (
-            <ModalFacts>
-              {project.highlightKey && (
-                <li>
-                  <FiZap size={14} aria-hidden="true" />
-                  {tr(project.highlightKey)}
-                </li>
-              )}
-              {project.durationKey && (
-                <li>
-                  <FiClock size={14} aria-hidden="true" />
-                  {tr(project.durationKey)}
-                </li>
-              )}
-            </ModalFacts>
-          )}
+          {project.roleKey && <ModalRole>{t(project.roleKey)}</ModalRole>}
+          <ModalDescription>{t(project.descriptionKey)}</ModalDescription>
+          <ModalFacts project={project} />
 
           {project.link && (
-            <ModalLive href={project.link} target="_blank" rel="noopener noreferrer">
-              {tr('projects.card.live')}
+            <ModalLive
+              href={project.link}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {t('projects.card.live')}
               <FiExternalLink size={15} aria-hidden="true" />
             </ModalLive>
           )}
 
-          <ModalSubheading>{tr('projects.modal.stack')}</ModalSubheading>
+          <ModalSubheading>{t('projects.modal.stack')}</ModalSubheading>
           <ModalTags>
             {project.tags.map(tag => (
               <Tag key={tag}>{tag}</Tag>
             ))}
           </ModalTags>
 
-          {project.platforms && project.platforms.length > 0 && (
+          {platforms.length > 0 && (
             <>
-              <ModalSubheading>{tr('projects.modal.platforms')}</ModalSubheading>
-
-              {project.platforms.map(platform => (
-                <PlatformSection key={platform.title}>
-                  <PlatformTitle>{platform.title}</PlatformTitle>
-
-                  {platform.images && platform.images.length > 0 && (
-                    <ImageCarousel
-                      images={platform.images}
-                      alt={platform.title}
-                      portrait={platform.portrait}
-                      {...galleryLabels}
-                    />
-                  )}
-
-                  <PlatformText>{tr(platform.descriptionKey)}</PlatformText>
-
-                  {platform.featuresKey && (
-                    <PlatformText>{tr(platform.featuresKey)}</PlatformText>
-                  )}
-
-                  <ModalTags>
-                    {platform.tags.map(tag => (
-                      <Tag key={tag}>{tag}</Tag>
-                    ))}
-                  </ModalTags>
-                </PlatformSection>
+              <ModalSubheading>{t('projects.modal.platforms')}</ModalSubheading>
+              {platforms.map(platform => (
+                <PlatformDetails key={platform.title} platform={platform} />
               ))}
             </>
           )}

@@ -8,7 +8,14 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: '/projetos' },
-  openGraph: { title, description, url: '/projetos', locale: 'pt_BR', type: 'website', images: ['/logo.png'] },
+  openGraph: {
+    title,
+    description,
+    url: '/projetos',
+    locale: 'pt_BR',
+    type: 'website',
+    images: ['/logo.png'],
+  },
   twitter: { card: 'summary', title, description, images: ['/logo.png'] },
 };
 

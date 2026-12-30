@@ -2,7 +2,7 @@
  * Fonte única das informações profissionais exibidas no portfólio.
  *
  * Estes números representam a carreira inteira e não são calculados a partir
- * dos projetos cadastrados em `projects.ts`: o portfólio exibe apenas uma
+ * dos projetos cadastrados em `src/mock/projects.json`: o portfólio exibe apenas uma
  * seleção. As categorias se sobrepõem e nunca devem ser somadas.
  */
 
@@ -13,8 +13,22 @@ export const SITE_URL = 'https://www.arthur-moreira-ramos.com.br';
 export const PROFILE_LINKS = {
   linkedin: 'https://www.linkedin.com/in/arthur-moreira-ramos/',
   github: 'https://github.com/arthurramoz',
+  certifications:
+    'https://www.linkedin.com/in/arthur-moreira-ramos/details/certifications/',
+  instagram: 'https://www.instagram.com/arthurmoreira.7/',
   email: 'arthurmoreiraramosdev@gmail.com',
+  phone: '(11) 94100-6962',
+  phoneHref: 'tel:+5511941006962',
+  whatsapp: '5511941006962',
 } as const;
+
+export const GITHUB_USERNAME = 'arthurramoz';
+
+/** Valor informado pelo Arthur, atualizado manualmente. */
+export const TOTAL_COMMITS = '6000+';
+
+/** Contribuições públicas desde 2023. */
+export const GITHUB_ACTIVE_YEARS = '3+';
 
 /** Início da experiência profissional (estágio Front-End na Mestres da Web). */
 export const CAREER_START = { year: 2024, month: 10 } as const;

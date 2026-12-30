@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import styled from 'styled-components';
 
 export const FooterContainer = styled.footer`
@@ -18,7 +19,7 @@ export const FooterContent = styled.div`
   max-width: ${({ theme }) => theme.max};
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) auto max-content max-content;
   gap: 64px;
 
   ${({ theme }) => theme.media.lg} {
@@ -38,15 +39,15 @@ export const FooterBrand = styled.div`
   gap: 20px;
 `;
 
-export const BrandName = styled.h3`
-  font-size: 22px;
+export const BrandName = styled.h2`
+  font-size: ${({ theme }) => theme.fontSizes.h5};
   font-weight: 700;
   color: ${({ theme }) => theme.colors.footerHeading};
   letter-spacing: -0.02em;
 `;
 
 export const BrandDescription = styled.p`
-  font-size: 15px;
+  font-size: ${({ theme }) => theme.fontSizes.body};
   line-height: 1.6;
   color: ${({ theme }) => theme.colors.footerText};
   max-width: 360px;
@@ -67,23 +68,6 @@ export const SocialLink = styled.a`
   border-radius: 10px;
   border: 1px solid ${({ theme }) => theme.colors.footerBorder};
   color: ${({ theme }) => theme.colors.footerIcon};
-  transition: transform 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-
-  &:focus-visible {
-    outline: 2px solid ${({ theme }) => theme.colors.primary1};
-    outline-offset: 2px;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    transition: none !important;
-    transform: none !important;
-  }
-
-  &:hover {
-    color: ${({ theme }) => theme.colors.footerIconHover};
-    border-color: ${({ theme }) => theme.colors.footerIconHover};
-    transform: translateY(-2px);
-  }
 `;
 
 export const FooterColumn = styled.div`
@@ -92,8 +76,8 @@ export const FooterColumn = styled.div`
   gap: 16px;
 `;
 
-export const ColumnTitle = styled.h4`
-  font-size: 14px;
+export const ColumnTitle = styled.h3`
+  font-size: ${({ theme }) => theme.fontSizes.caption};
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -101,42 +85,33 @@ export const ColumnTitle = styled.h4`
   margin-bottom: 4px;
 `;
 
-export const FooterLink = styled.button`
-  font-size: 15px;
+export const FooterLink = styled(Link)`
+  width: fit-content;
+  font-size: ${({ theme }) => theme.fontSizes.body};
   color: ${({ theme }) => theme.colors.footerLink};
-  cursor: pointer;
-  background: none;
-  border: none;
-  padding: 0;
-  text-align: left;
-  font-family: inherit;
-  transition: color 0.2s ease;
-
-  &:focus-visible {
-    outline: 2px solid ${({ theme }) => theme.colors.primary1};
-    outline-offset: 2px;
-  }
-
-  &:hover {
-    color: ${({ theme }) => theme.colors.footerLinkHover};
-  }
 `;
 
-export const FooterSubLabel = styled.span`
-  font-size: 12px;
+export const FooterToggle = styled.button`
+  width: fit-content;
+  margin-top: 8px;
+  padding: 0;
+  border: none;
+  background: none;
+  font-size: ${({ theme }) => theme.fontSizes.caption};
   font-weight: 600;
   letter-spacing: 0.06em;
+  text-align: left;
   text-transform: uppercase;
-  color: ${({ theme }) => theme.colors.footerText};
-  margin-top: 8px;
+  color: ${({ theme }) => theme.colors.footerLink};
 `;
 
-export const ContactItem = styled.div`
+export const ContactItem = styled.a`
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 14px;
+  font-size: ${({ theme }) => theme.fontSizes.caption};
   color: ${({ theme }) => theme.colors.footerLink};
+  overflow-wrap: anywhere;
 `;
 
 export const Divider = styled.div`
@@ -154,7 +129,7 @@ export const BottomRow = styled.div`
   align-items: center;
   justify-content: center;
   gap: 6px;
-  font-size: 13px;
+  font-size: ${({ theme }) => theme.fontSizes.caption};
   color: ${({ theme }) => theme.colors.footerText};
   padding: 0 40px;
 
@@ -173,12 +148,12 @@ export const VersionItem = styled.div`
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 13px;
+  font-size: ${({ theme }) => theme.fontSizes.caption};
   color: ${({ theme }) => theme.colors.footerLink};
 `;
 
 export const VersionTag = styled.span<{ $active?: boolean }>`
-  font-size: 10px;
+  font-size: ${({ theme }) => theme.fontSizes.caption};
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -191,7 +166,7 @@ export const VersionTag = styled.span<{ $active?: boolean }>`
 `;
 
 export const VersionDate = styled.span`
-  font-size: 12px;
+  font-size: ${({ theme }) => theme.fontSizes.caption};
   color: ${({ theme }) => theme.colors.footerText};
   margin-left: auto;
 `;

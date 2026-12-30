@@ -1,9 +1,11 @@
-'use client';
-
 import TimelinePage from '@/components/Pages/Timeline';
+import Prefetch from '@/components/Prefetch';
+import { timelineQuery } from '@/services/queries';
 
-const Jornada = () => {
-  return <TimelinePage />;
-};
+const TimelineRoute = () => (
+  <Prefetch queries={[timelineQuery]}>
+    <TimelinePage />
+  </Prefetch>
+);
 
-export default Jornada;
+export default TimelineRoute;

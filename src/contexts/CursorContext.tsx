@@ -1,6 +1,14 @@
 'use client';
 
-import { createContext, useContext, useEffect, useState, ReactNode } from 'react';
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from 'react';
 
 type CursorMode = 'modern' | 'default';
 
@@ -9,34 +17,42 @@ interface CursorContextData {
   toggleCursor: () => void;
 }
 
-const CursorContext = createContext<CursorContextData>({} as CursorContextData);
+const STORAGE_KEY = '@Portfolio:cursor';
+
+const CursorContext = createContext<CursorContextData>({
+  cursorMode: 'default',
+  toggleCursor: () => undefined,
+});
 
 export const CursorProvider = ({ children }: { children: ReactNode }) => {
   const [cursorMode, setCursorMode] = useState<CursorMode>('modern');
 
   useEffect(() => {
-    const saved = localStorage.getItem('@Portfolio:cursor') as CursorMode;
-    if (saved) setCursorMode(saved);
+    if (localStorage.getItem(STORAGE_KEY) === 'default') {
+      setCursorMode('default');
+    }
   }, []);
 
   useEffect(() => {
-    if (cursorMode === 'modern') {
-      document.documentElement.classList.add('modern-cursor');
-    } else {
-      document.documentElement.classList.remove('modern-cursor');
-    }
+    document.documentElement.classList.toggle(
+      'modern-cursor',
+      cursorMode === 'modern',
+    );
   }, [cursorMode]);
 
-  const toggleCursor = () => {
+  const toggleCursor = useCallback(() => {
     const next = cursorMode === 'modern' ? 'default' : 'modern';
     setCursorMode(next);
-    localStorage.setItem('@Portfolio:cursor', next);
-  };
+    localStorage.setItem(STORAGE_KEY, next);
+  }, [cursorMode]);
+
+  const value = useMemo(
+    () => ({ cursorMode, toggleCursor }),
+    [cursorMode, toggleCursor],
+  );
 
   return (
-    <CursorContext.Provider value={{ cursorMode, toggleCursor }}>
-      {children}
-    </CursorContext.Provider>
+    <CursorContext.Provider value={value}>{children}</CursorContext.Provider>
   );
 };
 

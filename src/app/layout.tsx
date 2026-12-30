@@ -1,8 +1,7 @@
 import Script from 'next/script';
-import Providers from '@/components/Providers/Providers';
+import Providers from '@/components/Providers';
 import type { Metadata } from 'next';
 import { Plus_Jakarta_Sans } from 'next/font/google';
-import HtmlLangUpdater from '@/components/HtmlLangUpdater';
 import {
   BRAND_NAME,
   PROFESSIONAL_NAME,
@@ -144,7 +143,6 @@ const RootLayout = ({
             </Script>
           </>
         )}
-        <HtmlLangUpdater />
         <Providers>{children}</Providers>
       </body>
     </html>
@@ -152,4 +150,3 @@ const RootLayout = ({
 };
 
 export default RootLayout;
-

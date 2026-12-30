@@ -3,10 +3,16 @@
 import { AnimatePresence } from 'motion/react';
 import { FiGlobe } from 'react-icons/fi';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { Overlay, LoadingContent, IconWrapper, LoadingLabel, Spinner } from './styles';
+import {
+  Overlay,
+  LoadingContent,
+  IconWrapper,
+  LoadingLabel,
+  Spinner,
+} from './styles';
 
 const LanguageLoading = () => {
-  const { isChangingLanguage } = useLanguage();
+  const { isChangingLanguage, t } = useLanguage();
 
   return (
     <AnimatePresence>
@@ -23,7 +29,7 @@ const LanguageLoading = () => {
               <FiGlobe size={28} aria-hidden="true" />
             </IconWrapper>
             <Spinner />
-            <LoadingLabel>Translating…</LoadingLabel>
+            <LoadingLabel>{t('language.loading')}</LoadingLabel>
           </LoadingContent>
         </Overlay>
       )}

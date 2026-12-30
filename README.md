@@ -16,6 +16,10 @@
   </p>
 
   <p align="center">
+    <a href="https://github.com/arthurramoz/Portfolio/actions/workflows/ci.yml"><img src="https://github.com/arthurramoz/Portfolio/actions/workflows/ci.yml/badge.svg" alt="CI status" /></a>
+  </p>
+
+  <p align="center">
     <img src="https://img.shields.io/badge/Next.js%2015-black?style=for-the-badge&logo=next.js&logoColor=white" alt="Next.js 15" />
     <img src="https://img.shields.io/badge/React%2018%2B-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" />
     <img src="https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
@@ -53,17 +57,21 @@ I am a Front-End Developer working with React.js, Next.js and TypeScript, with f
 
 ### 🌓 Dual Theme Architecture (Light & Dark Mode)
 - Dynamic theme switching via `styled-components` `ThemeProvider`.
-- Cookie & `localStorage` persistence with server-side stylesheet hydration to eliminate **Flash of Unstyled Content (FOUC)**.
+- Palette, type scale and breakpoints live in one typed theme (`src/styles`). The choice is saved in `localStorage`, and styles are rendered on the server through the styled-components registry.
 
-### 📱 100% Responsive & Mobile-First UX
-- Pixel-perfect responsiveness across desktop, tablet, and mobile breakpoints.
+### 📱 Responsive Layouts
+- Layouts for desktop, tablet and mobile, with lighter effects on phones.
 - Custom mobile drawer navigation, tactile touch interactions, and fluid typography.
 
 ### 🔍 Production-Ready SEO & Web Standards
 - Dynamic XML Sitemaps generated via `next-sitemap`.
 - Open Graph & Twitter Cards metadata for rich social previews.
 - Structured JSON-LD Schema.org markup for enhanced search engine indexing.
-- Semantic HTML5 and accessibility (a11y) best practices.
+- Page content is prefetched on the server with React Query, so it is present in the initial HTML.
+
+### ♿ Accessibility
+- Keyboard navigation, focus trapping in dialogs, skip link, visible focus and support for reduced motion.
+- Every public page is checked with axe (WCAG 2.2 AA rules) in both themes, on desktop and mobile. Automated checks do not replace a manual audit.
 
 ---
 
@@ -74,32 +82,39 @@ I am a Front-End Developer working with React.js, Next.js and TypeScript, with f
 | **Framework & Core** | [Next.js 15](https://nextjs.org/) (App Router), [React](https://react.dev/), [TypeScript](https://www.typescriptlang.org/) |
 | **Styling & Theming** | [Styled-Components](https://styled-components.com/) with SSR registry, CSS Grid/Flexbox |
 | **Motion & Graphics** | [Motion](https://motion.dev/) (Framer Motion), HTML5 Canvas 2D Context |
-| **State & Data Fetching** | React Context API, [TanStack React Query](https://tanstack.com/query), [Axios](https://axios-http.com/) |
-| **Icons & UI Assets** | React Icons, Iconify, custom SVGs via `@svgr/webpack` |
+| **State & Data Fetching** | React Context API, [TanStack React Query](https://tanstack.com/query) |
+| **Icons & UI Assets** | React Icons, custom SVGs via `@svgr/webpack` |
 | **Tooling & Code Quality** | Prettier, ESLint, TypeScript Strict Mode |
+| **Testing & CI** | [Vitest](https://vitest.dev/), [React Testing Library](https://testing-library.com/), [Playwright](https://playwright.dev/), [axe](https://github.com/dequelabs/axe-core), GitHub Actions |
 
 ---
 
 ## 📂 Project Structure
 
 ```bash
+├── .github/workflows/      # CI pipeline
+├── e2e/                    # Playwright flows, page and accessibility checks
 ├── public/                 # Static assets (images, logos, robots.txt, sitemaps)
 ├── src/
-│   ├── app/                # Next.js App Router (pages, layout, metadata)
-│   ├── components/         # Reusable UI components & section modules
-│   │   ├── FloatingParticles/ # Canvas/DOM ambient particles
-│   │   ├── Navbar/         # Responsive navigation & controls
-│   │   ├── Pages/          # Page-specific views (Home, Projects, Cases, Skills, Contact)
-│   │   └── ThemeToggle/    # Dark/Light mode theme switchers
-│   ├── config/             # Projects data, skills catalogue, and site settings
-│   ├── contexts/           # Global contexts (LanguageContext, ThemeContext)
-│   ├── hooks/              # Custom reusable React hooks
-│   ├── libs/               # Registry helpers (styled-components SSR collector)
-│   ├── styles/             # Global styles, typography, theme tokens & design system
-│   └── types/              # TypeScript definitions & data models
-├── next-sitemap.config.js  # Dynamic sitemap configuration
-└── LICENSE                 # Open-source MIT License with personal branding exclusion
+│   ├── app/                # Next.js App Router (pages, layouts, metadata)
+│   ├── components/         # Reusable UI components
+│   │   └── Pages/          # Page-specific views (Home, Projects, Cases, Skills...)
+│   ├── config/             # Profile facts, navigation, icon and category maps
+│   ├── contexts/           # Language, theme, cursor and accessibility
+│   ├── hooks/              # Custom hooks (focus trap, filters, contact form...)
+│   ├── libs/               # Query client, SSR registry, canvas orb
+│   ├── locales/            # Translations (pt, en, es, fr, ru)
+│   ├── mock/               # Content as JSON, one file per domain
+│   ├── services/           # Data access: the only layer that reads mock/ or calls APIs
+│   ├── styles/             # Theme, tokens and global styles
+│   ├── test/               # Test setup and code convention tests
+│   ├── types/              # Data contracts
+│   └── utils/              # Pure functions
+├── next-sitemap.config.js  # Sitemap configuration
+└── LICENSE                 # MIT License with personal branding exclusion
 ```
+
+Data flows one way: `mock/*.json` or API → `services` → React Query → components. Replacing a JSON file with a real API only changes its service.
 
 ---
 
@@ -108,8 +123,8 @@ I am a Front-End Developer working with React.js, Next.js and TypeScript, with f
 To run this project locally on your machine:
 
 ### Prerequisites
-- Node.js **18.18+** or **20+**
-- Package manager: `yarn` or `npm`
+- Node.js **22** (the version used in CI)
+- `yarn` 1.x
 
 ### Installation
 
@@ -122,8 +137,6 @@ To run this project locally on your machine:
 2. **Install dependencies:**
    ```bash
    yarn install
-   # or
-   npm install
    ```
 
 3. **Set up environment variables:**
@@ -135,12 +148,28 @@ To run this project locally on your machine:
 4. **Start the development server:**
    ```bash
    yarn dev
-   # or
-   npm run dev
    ```
 
 5. **Open in browser:**
    Navigate to [http://localhost:3000](http://localhost:3000) to view the application.
+
+---
+
+## ✅ Tests & CI
+
+| Command | What it checks |
+|---|---|
+| `yarn lint` | ESLint, including the 300-line limit per file |
+| `yarn typecheck` | TypeScript in strict mode |
+| `yarn test` | Unit, component, content and code convention tests |
+| `yarn test:coverage` | Same tests with a coverage report in `coverage/` |
+| `yarn build && yarn test:e2e` | User flows, all routes and accessibility, against the production build |
+
+The convention tests in `src/test/conventions.test.ts` read the source code and fail when a project rule is broken: hover effects, underlines, side accent borders, colors or font sizes outside the theme, or data read outside the services. The content tests check that the 5 languages have the same keys and that every image referenced in the data exists.
+
+Playwright downloads its browser with `npx playwright install chromium`. To use an installed browser instead, set `PW_CHANNEL=chrome` or `PW_CHANNEL=msedge`. Third-party APIs are mocked in the tests.
+
+GitHub Actions runs all of this on every pull request and on every push to `main`.
 
 ---
 

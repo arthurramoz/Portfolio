@@ -10,9 +10,6 @@ export const liteMedia = `@media ${LITE_QUERY}`;
  */
 export const solidOnLite = css`
   ${liteMedia} {
-    &,
-    &:hover {
-      background: ${({ theme }) => theme.colors.glassSolid};
-    }
+    background: ${({ theme }) => theme.colors.glassSolid};
   }
 `;

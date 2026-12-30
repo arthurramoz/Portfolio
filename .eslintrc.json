@@ -4,12 +4,11 @@
     "browser": true
   },
   "extends": [
+    "airbnb",
     "plugin:react/recommended",
     "plugin:@typescript-eslint/recommended",
-    "plugin:prettier/recommended",
     "next/core-web-vitals",
-    "airbnb",
-    "typescript"
+    "plugin:prettier/recommended"
   ],
   "parser": "@typescript-eslint/parser",
   "parserOptions": {
@@ -21,7 +20,6 @@
   },
   "plugins": [
     "react",
-    "typescript",
     "@typescript-eslint",
     "prettier"
   ],
@@ -93,11 +91,49 @@
         "namedComponents": "arrow-function",
         "unnamedComponents": "arrow-function"
       }
+    ],
+    "max-lines": [
+      "error",
+      {
+        "max": 300
+      }
+    ],
+    "@next/next/no-img-element": "off",
+    "react/no-danger": "off",
+    "jsx-a11y/label-has-associated-control": [
+      "error",
+      {
+        "assert": "either"
+      }
     ]
   },
   "settings": {
     "import/resolver": {
       "typescript": {}
     }
-  }
+  },
+  "root": true,
+  "overrides": [
+    {
+      "files": [
+        "**/*.test.ts",
+        "**/*.test.tsx",
+        "e2e/**",
+        "*.config.*",
+        "src/test/**"
+      ],
+      "rules": {
+        "import/no-extraneous-dependencies": "off",
+        "max-lines": "off",
+        "no-await-in-loop": "off"
+      }
+    }
+  ],
+  "ignorePatterns": [
+    "node_modules",
+    ".next",
+    "public",
+    "coverage",
+    "playwright-report"
+  ]
 }

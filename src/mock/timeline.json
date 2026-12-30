@@ -1,0 +1,82 @@
+[
+  {
+    "id": "2026-codotech",
+    "category": "work",
+    "company": "codotech",
+    "year": 2026,
+    "month": 7,
+    "titleKey": "timeline.2026.codotech",
+    "descriptionKey": "timeline.2026.codotech.desc",
+    "highlight": true,
+    "icon": "FiBriefcase"
+  },
+  {
+    "id": "2026-mestres-exit",
+    "category": "milestone",
+    "company": "mestres",
+    "year": 2026,
+    "month": 7,
+    "titleKey": "timeline.2026.mestres.exit",
+    "descriptionKey": "timeline.2026.mestres.exit.desc",
+    "highlight": true,
+    "icon": "FiCheckCircle"
+  },
+  {
+    "id": "2026-mestres-fullstack",
+    "category": "work",
+    "company": "mestres",
+    "year": 2026,
+    "month": 2,
+    "titleKey": "timeline.2026.mestres.fullstack",
+    "descriptionKey": "timeline.2026.mestres.fullstack.desc",
+    "highlight": true,
+    "icon": "FiServer"
+  },
+  {
+    "id": "2025-hired-junior",
+    "category": "work",
+    "company": "mestres",
+    "year": 2025,
+    "month": 10,
+    "titleKey": "timeline.2025.hired",
+    "descriptionKey": "timeline.2025.hired.desc",
+    "highlight": true,
+    "icon": "FiTrendingUp"
+  },
+  {
+    "id": "2024-mestres-intern",
+    "category": "work",
+    "company": "mestres",
+    "year": 2024,
+    "month": 10,
+    "titleKey": "timeline.2024.intern",
+    "descriptionKey": "timeline.2024.intern.desc",
+    "highlight": true,
+    "icon": "FiBriefcase"
+  },
+  {
+    "id": "2024-english",
+    "category": "education",
+    "year": 2024,
+    "titleKey": "timeline.2024.english",
+    "descriptionKey": "timeline.2024.english.desc",
+    "icon": "FiGlobe"
+  },
+  {
+    "id": "2023-fatec",
+    "category": "education",
+    "year": 2023,
+    "titleKey": "timeline.2023.fatec",
+    "descriptionKey": "timeline.2023.fatec.desc",
+    "highlight": true,
+    "icon": "FiBookOpen"
+  },
+  {
+    "id": "2022-first-code",
+    "category": "milestone",
+    "year": 2022,
+    "titleKey": "timeline.2022.code",
+    "descriptionKey": "timeline.2022.code.desc",
+    "icon": "FiCode"
+  }
+]

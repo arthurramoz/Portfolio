@@ -1,7 +1,8 @@
 import 'styled-components';
-import { theme } from '../styles/theme';
+import type { AppTheme } from '@/styles/theme';
 
 declare module 'styled-components' {
-  type ThemeType = typeof theme;
-  export interface DefaultTheme extends ThemeType {}
+  // O tema do projeto define o tipo de `theme` em todo styled-component
+  // eslint-disable-next-line @typescript-eslint/no-empty-interface
+  export interface DefaultTheme extends AppTheme {}
 }

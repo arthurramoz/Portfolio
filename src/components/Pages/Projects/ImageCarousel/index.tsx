@@ -2,6 +2,7 @@
 
 import { useCallback, useRef, useState } from 'react';
 import { FiChevronLeft, FiChevronRight } from 'react-icons/fi';
+import { useLanguage } from '@/contexts/LanguageContext';
 import {
   Counter,
   GalleryWrapper,
@@ -16,21 +17,14 @@ interface ImageCarouselProps {
   alt: string;
   /** Prints de celular: várias telas lado a lado */
   portrait?: boolean;
-  prevLabel?: string;
-  nextLabel?: string;
 }
 
 /**
  * Galeria com scroll-snap nativo: arrastar no toque, setas no desktop.
  * Sem timers nem animação em JS, e as imagens carregam sob demanda.
  */
-const ImageCarousel = ({
-  images,
-  alt,
-  portrait,
-  prevLabel = 'Previous image',
-  nextLabel = 'Next image',
-}: ImageCarouselProps) => {
+const ImageCarousel = ({ images, alt, portrait }: ImageCarouselProps) => {
+  const { t } = useLanguage();
   const trackRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef(0);
   const [current, setCurrent] = useState(0);
@@ -56,7 +50,14 @@ const ImageCarousel = ({
 
   return (
     <GalleryWrapper>
-      <Track ref={trackRef} $portrait={portrait} onScroll={handleScroll}>
+      <Track
+        ref={trackRef}
+        role="group"
+        aria-label={alt}
+        tabIndex={0}
+        $portrait={portrait}
+        onScroll={handleScroll}
+      >
         {images.map((src, index) => (
           <Slide key={src} $portrait={portrait}>
             <img
@@ -73,14 +74,14 @@ const ImageCarousel = ({
         <>
           <PrevButton
             type="button"
-            aria-label={prevLabel}
+            aria-label={t('projects.gallery.prev')}
             onClick={() => scrollByPage(-1)}
           >
             <FiChevronLeft size={20} aria-hidden="true" />
           </PrevButton>
           <NextButton
             type="button"
-            aria-label={nextLabel}
+            aria-label={t('projects.gallery.next')}
             onClick={() => scrollByPage(1)}
           >
             <FiChevronRight size={20} aria-hidden="true" />

@@ -1,3 +1,4 @@
+import { motion } from 'motion/react';
 import styled from 'styled-components';
 
 export const PageContainer = styled.div`
@@ -32,8 +33,6 @@ export const SidebarColumn = styled.div`
   }
 `;
 
-
-
 export const TimelineColumn = styled.div`
   flex: 1;
   display: flex;
@@ -41,42 +40,42 @@ export const TimelineColumn = styled.div`
   gap: 16px;
 `;
 
-export const Entry = styled.div`
+export const Entry = styled(motion.article)<{ $current: boolean }>`
   position: relative;
-  padding: 0 0 0 32px;
-  border-left: 1px solid ${({ theme }) => theme.colors.btnSecondaryBorder};
-  padding-bottom: 48px;
+  padding: 0 0 48px 32px;
 
-  &::before {
+  /* Linha do tempo e marcador da versão */
+  &::before,
+  &::after {
     content: '';
     position: absolute;
-    left: -5px;
+  }
+
+  &::before {
     top: 6px;
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
+    bottom: -6px;
+    left: 5px;
+    width: 1px;
     background: ${({ theme }) => theme.colors.btnSecondaryBorder};
   }
 
-  ${({ theme }) => theme.media.md} {
-    padding-left: 24px;
-    padding-bottom: 32px;
-  }
-`;
-
-export const EntryActive = styled(Entry)`
-  &::before {
+  &::after {
+    top: 5px;
+    left: 0;
     width: 11px;
     height: 11px;
-    left: -6px;
-    top: 5px;
-    background: ${({ theme }) => theme.colors.primary1};
-    box-shadow: 0 0 0 4px ${({ theme }) => theme.colors.primary1}20;
+    border-radius: 50%;
+    background: ${({ $current, theme }) =>
+      $current ? theme.colors.accentText : theme.colors.inputBorder};
+  }
+
+  ${({ theme }) => theme.media.md} {
+    padding: 0 0 32px 28px;
   }
 `;
 
-export const EntryDate = styled.span`
-  font-size: 13px;
+export const EntryDate = styled.time`
+  font-size: ${({ theme }) => theme.fontSizes.caption};
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -84,20 +83,20 @@ export const EntryDate = styled.span`
 `;
 
 export const EntryVersion = styled.h2`
-  font-size: 28px;
+  font-size: ${({ theme }) => theme.fontSizes.h3};
   font-weight: 800;
   letter-spacing: -0.02em;
   color: ${({ theme }) => theme.colors.title};
   margin: 8px 0 4px;
 
   ${({ theme }) => theme.media.sm} {
-    font-size: 22px;
+    font-size: ${({ theme }) => theme.fontSizes.h5};
   }
 `;
 
 export const EntryBadge = styled.span<{ $active?: boolean }>`
   display: inline-block;
-  font-size: 11px;
+  font-size: ${({ theme }) => theme.fontSizes.caption};
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -107,55 +106,32 @@ export const EntryBadge = styled.span<{ $active?: boolean }>`
   background: ${({ $active, theme }) =>
     $active ? `${theme.colors.primary1}20` : theme.colors.btnSecondaryBg};
   color: ${({ $active, theme }) =>
-    $active ? theme.colors.primary1 : theme.colors.subtitle};
+    $active ? theme.colors.accentText : theme.colors.subtitle};
 `;
 
 export const HighlightList = styled.ul`
-  list-style: none;
-  padding: 0;
-  margin: 0;
   display: flex;
   flex-direction: column;
   gap: 8px;
-`;
-
-export const HighlightItem = styled.li`
-  font-size: 16px;
+  margin: 0;
+  padding: 0 0 0 1.1em;
+  font-size: ${({ theme }) => theme.fontSizes.body};
   line-height: 1.6;
-  color: ${({ theme }) => theme.colors.text};
-
-  ${({ theme }) => theme.media.sm} {
-    font-size: 14px;
-  }
+  color: ${({ theme }) => theme.colors.subtitle};
 `;
 
-export const DevTimeAlert = styled.div`
+export const DevTime = styled.p`
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 14px 20px;
-  border-radius: 12px;
-  background: ${({ theme }) => theme.colors.primary1}10;
-  border: 1px solid ${({ theme }) => theme.colors.primary1}25;
-  margin-bottom: 8px;
+  gap: 10px;
+  min-height: 1.5em;
+  margin-bottom: 16px;
+  font-size: ${({ theme }) => theme.fontSizes.body};
+  line-height: 1.5;
+  color: ${({ theme }) => theme.colors.subtitle};
 
   svg {
     flex-shrink: 0;
-    color: ${({ theme }) => theme.colors.primary1};
-  }
-
-  span {
-    font-size: 14px;
-    line-height: 1.5;
-    color: ${({ theme }) => theme.colors.subtitle};
-  }
-
-  ${({ theme }) => theme.media.sm} {
-    padding: 12px 16px;
-    gap: 10px;
-
-    span {
-      font-size: 13px;
-    }
+    color: ${({ theme }) => theme.colors.accentText};
   }
 `;

@@ -4,7 +4,7 @@ export const GalleryWrapper = styled.div`
   position: relative;
   border-radius: 16px;
   overflow: hidden;
-  background: #0b0b0f;
+  background: ${({ theme }) => theme.onDark.canvas};
 `;
 
 export const Track = styled.div<{ $portrait?: boolean }>`
@@ -37,10 +37,10 @@ export const Slide = styled.div<{ $portrait?: boolean }>`
     aspect-ratio: ${({ $portrait }) => ($portrait ? 'auto' : '16 / 9')};
     object-fit: contain;
     border-radius: ${({ $portrait }) => ($portrait ? '18px' : '0')};
-    background: #0b0b0f;
+    background: ${({ theme }) => theme.onDark.canvas};
   }
 
-  @media (max-width: 640px) {
+  ${({ theme }) => theme.media.mobile} {
     img {
       height: ${({ $portrait }) => ($portrait ? '360px' : 'auto')};
     }
@@ -58,14 +58,9 @@ const NavButton = styled.button`
   justify-content: center;
   border-radius: 50%;
   border: none;
-  background: rgba(10, 10, 14, 0.8);
-  color: #fff;
+  background: ${({ theme }) => theme.onDark.overlay};
+  color: ${({ theme }) => theme.onDark.title};
   z-index: 1;
-  transition: background 0.2s ease;
-
-  &:hover {
-    background: rgba(10, 10, 14, 1);
-  }
 
   /* No toque, o gesto de arrastar ja navega */
   @media (hover: none) {
@@ -87,10 +82,10 @@ export const Counter = styled.span`
   bottom: 12px;
   padding: 4px 10px;
   border-radius: 999px;
-  font-size: 0.75rem;
+  font-size: ${({ theme }) => theme.fontSizes.caption};
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  color: #fff;
-  background: rgba(10, 10, 14, 0.8);
+  color: ${({ theme }) => theme.onDark.title};
+  background: ${({ theme }) => theme.onDark.overlay};
   pointer-events: none;
 `;

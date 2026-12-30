@@ -1,9 +1,11 @@
-'use client';
-
 import CoursesPage from '@/components/Pages/Courses';
+import Prefetch from '@/components/Prefetch';
+import { coursesQuery } from '@/services/queries';
 
-const Courses = () => {
-  return <CoursesPage />;
-};
+const CoursesRoute = () => (
+  <Prefetch queries={[coursesQuery]}>
+    <CoursesPage />
+  </Prefetch>
+);
 
-export default Courses;
+export default CoursesRoute;

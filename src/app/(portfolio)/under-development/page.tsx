@@ -1,7 +1,5 @@
-'use client';
+import UnderDevelopmentPage from '@/components/Pages/UnderDevelopment';
 
-import UnderDevelopment from '@/components/Pages/UnderDevelopment';
+const UnderDevelopmentRoute = () => <UnderDevelopmentPage />;
 
-export default function UnderDevelopmentPage() {
-  return <UnderDevelopment />;
-}
+export default UnderDevelopmentRoute;

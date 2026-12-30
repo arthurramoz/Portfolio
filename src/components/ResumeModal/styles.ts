@@ -5,7 +5,7 @@ import { motion } from 'motion/react';
 export const Backdrop = styled(motion.div)`
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.68);
+  background: ${({ theme }) => theme.onDark.scrim};
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   z-index: 100000;
@@ -31,8 +31,7 @@ export const ModalContainer = styled(motion.div)`
   border: 1px solid ${({ theme }) => theme.colors.navbarBorder};
   border-radius: 28px;
   padding: 32px 28px 28px;
-  box-shadow:
-    0 24px 64px rgba(0, 0, 0, 0.4),
+  box-shadow: ${({ theme }) => theme.shadows.dialog},
     0 0 0 1px ${({ theme }) => theme.colors.navbarGlassHighlight};
   display: flex;
   flex-direction: column;
@@ -50,7 +49,7 @@ export const ModalContainer = styled(motion.div)`
     overscroll-behavior: contain;
     overflow-y: auto;
     border-bottom: none;
-    box-shadow: 0 -12px 48px rgba(0, 0, 0, 0.45);
+    box-shadow: ${({ theme }) => theme.shadows.dialog};
   }
 `;
 
@@ -92,23 +91,23 @@ export const HeaderIconWrap = styled.div`
   border-radius: 10px;
   background: ${({ theme }) => theme.colors.primary1}18;
   border: 1px solid ${({ theme }) => theme.colors.primary1}35;
-  color: ${({ theme }) => theme.colors.primary1};
+  color: ${({ theme }) => theme.colors.accentText};
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
 `;
 
-export const ModalTitle = styled.h3`
-  font-size: 1.25rem;
-  font-weight: 750;
+export const ModalTitle = styled.h2`
+  font-size: ${({ theme }) => theme.fontSizes.h5};
+  font-weight: 700;
   letter-spacing: -0.02em;
   color: ${({ theme }) => theme.colors.title};
   margin: 0;
 `;
 
 export const ModalSubtitle = styled.p`
-  font-size: 0.88rem;
+  font-size: ${({ theme }) => theme.fontSizes.caption};
   line-height: 1.5;
   color: ${({ theme }) => theme.colors.subtitle};
   margin: 0;
@@ -125,14 +124,7 @@ export const CloseButton = styled.button`
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
   flex-shrink: 0;
-
-  &:hover {
-    background: ${({ theme }) => theme.colors.btnPrimaryBg};
-    color: ${({ theme }) => theme.colors.btnPrimaryText};
-    transform: scale(1.05);
-  }
 
   &:active {
     transform: scale(0.95);
@@ -154,17 +146,8 @@ export const OptionCard = styled.a`
   text-decoration: none;
   background: ${({ theme }) => theme.colors.navbarBg};
   border: 1px solid ${({ theme }) => theme.colors.navbarBorder};
-  transition: background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   box-shadow: 0 2px 10px ${({ theme }) => theme.colors.navbarShadow};
   cursor: pointer;
-
-  &:hover {
-    transform: translateY(-2px);
-    border-color: ${({ theme }) => theme.colors.primary1};
-    box-shadow:
-      0 10px 24px ${({ theme }) => theme.colors.navbarShadowHover},
-      0 0 20px ${({ theme }) => theme.colors.primary1}22;
-  }
 
   &:active {
     transform: translateY(0);
@@ -173,15 +156,6 @@ export const OptionCard = styled.a`
   ${({ theme }) => theme.media.sm} {
     padding: 14px 16px;
   }
-`;
-
-export const OptionFlag = styled.img`
-  width: 34px;
-  height: 24px;
-  object-fit: cover;
-  border-radius: 4px;
-  flex-shrink: 0;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
 `;
 
 export const OptionDetails = styled.div`
@@ -193,14 +167,14 @@ export const OptionDetails = styled.div`
 `;
 
 export const OptionTitle = styled.span`
-  font-size: 0.98rem;
+  font-size: ${({ theme }) => theme.fontSizes.body};
   font-weight: 700;
   color: ${({ theme }) => theme.colors.title};
   line-height: 1.25;
 `;
 
 export const OptionMeta = styled.span`
-  font-size: 0.78rem;
+  font-size: ${({ theme }) => theme.fontSizes.caption};
   font-weight: 500;
   color: ${({ theme }) => theme.colors.subtitle};
   line-height: 1.2;
@@ -214,17 +188,10 @@ export const DownloadPill = styled.span`
   border-radius: 9999px;
   background: ${({ theme }) => theme.colors.primary1}18;
   border: 1px solid ${({ theme }) => theme.colors.primary1}35;
-  color: ${({ theme }) => theme.colors.primary1};
-  font-size: 0.8rem;
+  color: ${({ theme }) => theme.colors.accentText};
+  font-size: ${({ theme }) => theme.fontSizes.caption};
   font-weight: 700;
   flex-shrink: 0;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
-
-  ${OptionCard}:hover & {
-    background: ${({ theme }) => theme.colors.primary1};
-    color: #000000;
-    transform: scale(1.04);
-  }
 
   ${({ theme }) => theme.media.sm} {
     padding: 6px 10px;
@@ -235,7 +202,7 @@ export const DownloadPill = styled.span`
 `;
 
 export const ModalFooterNote = styled.p`
-  font-size: 0.76rem;
+  font-size: ${({ theme }) => theme.fontSizes.caption};
   color: ${({ theme }) => theme.colors.subtitle};
   opacity: 0.75;
   text-align: center;

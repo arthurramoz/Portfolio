@@ -1,9 +1,5 @@
-'use client';
-
 import ChangelogPage from '@/components/Pages/Changelog';
 
-const Changelog = () => {
-  return <ChangelogPage />;
-};
+const ChangelogRoute = () => <ChangelogPage />;
 
-export default Changelog;
+export default ChangelogRoute;

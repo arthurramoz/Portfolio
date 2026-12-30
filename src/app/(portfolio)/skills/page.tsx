@@ -1,9 +1,11 @@
-'use client';
-
 import SkillsPage from '@/components/Pages/Skills';
+import Prefetch from '@/components/Prefetch';
+import { skillsQuery } from '@/services/queries';
 
-const Skills = () => {
-  return <SkillsPage />;
-};
+const SkillsRoute = () => (
+  <Prefetch queries={[skillsQuery]}>
+    <SkillsPage />
+  </Prefetch>
+);
 
-export default Skills;
+export default SkillsRoute;

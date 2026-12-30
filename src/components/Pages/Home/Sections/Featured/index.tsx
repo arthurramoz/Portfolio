@@ -1,45 +1,52 @@
 'use client';
 
-import { useRouter } from 'next/navigation';
+import { useQuery } from '@tanstack/react-query';
 import { FiArrowRight } from 'react-icons/fi';
-import { useLanguage, type DictionaryKeys } from '@/contexts/LanguageContext';
-import { HOME_FEATURED_PROJECTS, type ProjectItem } from '@/config/projects';
+import ContentState from '@/components/ContentState';
 import ProjectCard from '@/components/Pages/Projects/ProjectCard';
 import { ProjectsGrid } from '@/components/Pages/Projects/styles';
+import { useLanguage } from '@/contexts/LanguageContext';
+import { selectHomeProjects } from '@/services/projects.service';
+import { projectsQuery } from '@/services/queries';
+import { getProjectHref } from '@/utils/projects';
 import { AllLink, Header, MobileAllLink, Section, Tag, Title } from './styles';
 
 const Featured = () => {
   const { t } = useLanguage();
-  const tr = (key: string) => t(key as DictionaryKeys);
-  const router = useRouter();
+  const query = useQuery({ ...projectsQuery, select: selectHomeProjects });
 
-  const openProject = (project: ProjectItem) => {
-    router.push(`/projetos?project=${encodeURIComponent(project.title)}`);
-  };
+  const allProjects = (
+    <>
+      {t('home.featured.cta')}
+      <FiArrowRight size={15} aria-hidden="true" />
+    </>
+  );
 
   return (
     <Section id="projects">
       <Header>
         <div>
-          <Tag>{tr('home.featured.tag')}</Tag>
-          <Title>{tr('home.featured.title')}</Title>
+          <Tag>{t('home.featured.tag')}</Tag>
+          <Title>{t('home.featured.title')}</Title>
         </div>
-        <AllLink href="/projetos">
-          {tr('home.featured.cta')}
-          <FiArrowRight size={15} aria-hidden="true" />
-        </AllLink>
+        <AllLink href="/projetos">{allProjects}</AllLink>
       </Header>
 
-      <ProjectsGrid>
-        {HOME_FEATURED_PROJECTS.map(project => (
-          <ProjectCard key={project.title} project={project} onOpen={openProject} />
-        ))}
-      </ProjectsGrid>
+      <ContentState query={query} empty={t('projects.empty')}>
+        {projects => (
+          <ProjectsGrid>
+            {projects.map(project => (
+              <ProjectCard
+                key={project.title}
+                project={project}
+                href={getProjectHref(project)}
+              />
+            ))}
+          </ProjectsGrid>
+        )}
+      </ContentState>
 
-      <MobileAllLink href="/projetos">
-        {tr('home.featured.cta')}
-        <FiArrowRight size={15} aria-hidden="true" />
-      </MobileAllLink>
+      <MobileAllLink href="/projetos">{allProjects}</MobileAllLink>
     </Section>
   );
 };

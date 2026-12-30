@@ -6,6 +6,7 @@ import {
   useEffect,
   useState,
   useCallback,
+  useMemo,
   ReactNode,
 } from 'react';
 
@@ -14,11 +15,17 @@ import enDict from '@/locales/en.json';
 import frDict from '@/locales/fr.json';
 import ruDict from '@/locales/ru.json';
 import esDict from '@/locales/es.json';
+import type { Language } from '@/types/language';
+import { detectLanguage } from '@/utils/language';
 
-export type Language = 'pt' | 'en' | 'fr' | 'ru' | 'es';
+export type { Language };
+
+const STORAGE_KEY = '@Portfolio:lang';
 
 type Dictionary = Record<string, string>;
 export type DictionaryKeys = keyof typeof ptDict;
+/** Chaves conhecidas têm autocompletar; as que vêm dos dados são `string`. */
+export type TranslationKey = DictionaryKeys | (string & Record<never, never>);
 
 const dictionaries: Record<Language, Dictionary> = {
   pt: ptDict,
@@ -35,17 +42,15 @@ const getTranslation = (dict: Dictionary, key: string) => {
 interface LanguageContextData {
   language: Language;
   isChangingLanguage: boolean;
-  toggleLanguage: () => void;
   setLanguage: (lang: Language) => void;
-  t: (key: DictionaryKeys) => string;
+  t: (key: TranslationKey) => string;
 }
 
 const LanguageContext = createContext<LanguageContextData>({
   language: 'pt',
   isChangingLanguage: false,
-  toggleLanguage: () => {},
-  setLanguage: () => {},
-  t: (key: DictionaryKeys) => getTranslation(dictionaries.pt, key),
+  setLanguage: () => undefined,
+  t: (key: TranslationKey) => getTranslation(dictionaries.pt, key),
 });
 
 export const LanguageProvider = ({ children }: { children: ReactNode }) => {
@@ -53,26 +58,17 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
   const [isChangingLanguage, setIsChangingLanguage] = useState(false);
 
   useEffect(() => {
-    const savedLanguage = localStorage.getItem('@Portfolio:lang') as Language;
-    let targetLang: Language = 'pt';
-
-    if (savedLanguage && dictionaries[savedLanguage]) {
-      targetLang = savedLanguage;
-    } else {
-      const preferred = navigator.languages?.length
-        ? navigator.languages
-        : [navigator.language];
-      const nav =
-        preferred.find(code => /^(pt|en|es|fr|ru)/i.test(code)) ?? preferred[0] ?? 'en';
-      if (nav.startsWith('fr')) targetLang = 'fr';
-      else if (nav.startsWith('ru')) targetLang = 'ru';
-      else if (nav.startsWith('es')) targetLang = 'es';
-      else if (nav.startsWith('pt')) targetLang = 'pt';
-      else targetLang = 'en';
-    }
-
-    setLanguageState(targetLang);
+    setLanguageState(
+      detectLanguage(
+        localStorage.getItem(STORAGE_KEY),
+        navigator.languages ?? [navigator.language],
+      ),
+    );
   }, []);
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
 
   const applyLanguage = useCallback(
     (newLang: Language) => {
@@ -80,37 +76,28 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
       setIsChangingLanguage(true);
       setTimeout(() => {
         setLanguageState(newLang);
-        localStorage.setItem('@Portfolio:lang', newLang);
+        localStorage.setItem(STORAGE_KEY, newLang);
         setIsChangingLanguage(false);
       }, 400);
     },
     [language],
   );
 
-  const toggleLanguage = useCallback(() => {
-    const newLang = language === 'pt' ? 'en' : 'pt';
-    applyLanguage(newLang);
-  }, [language, applyLanguage]);
-
   const t = useCallback(
-    (key: DictionaryKeys) => getTranslation(dictionaries[language], key),
+    (key: TranslationKey) => getTranslation(dictionaries[language], key),
     [language],
   );
 
+  const value = useMemo(
+    () => ({ language, isChangingLanguage, setLanguage: applyLanguage, t }),
+    [language, isChangingLanguage, applyLanguage, t],
+  );
+
   return (
-    <LanguageContext.Provider
-      value={{
-        language,
-        isChangingLanguage,
-        toggleLanguage,
-        setLanguage: applyLanguage,
-        t,
-      }}
-    >
+    <LanguageContext.Provider value={value}>
       {children}
     </LanguageContext.Provider>
   );
 };
 
 export const useLanguage = () => useContext(LanguageContext);
-

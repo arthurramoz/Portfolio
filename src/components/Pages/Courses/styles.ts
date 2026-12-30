@@ -1,6 +1,5 @@
 import styled from 'styled-components';
 
-
 export const FiltersSection = styled.div`
   display: flex;
   flex-direction: column;
@@ -12,7 +11,7 @@ export const FiltersSection = styled.div`
   }
 `;
 
-export const FilterGroup = styled.div`
+export const Group = styled.div`
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -22,7 +21,7 @@ export const FilterLabel = styled.button`
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 13px;
+  font-size: ${({ theme }) => theme.fontSizes.caption};
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -31,11 +30,6 @@ export const FilterLabel = styled.button`
   border: none;
   padding: 0;
   cursor: pointer;
-  transition: color 0.2s ease;
-
-  svg {
-    transition: transform 0.25s ease;
-  }
 `;
 
 export const FiltersRow = styled.div`
@@ -51,22 +45,16 @@ export const FilterChip = styled.button<{ $active: boolean }>`
     ${({ $active, theme }) =>
       $active ? theme.colors.primary1 : theme.colors.btnSecondaryBorder};
   background: ${({ $active, theme }) =>
-    $active ? theme.colors.primary1 + '18' : 'transparent'};
+    $active ? `${theme.colors.primary1}18` : 'transparent'};
   color: ${({ $active, theme }) =>
-    $active ? theme.colors.primary1 : theme.colors.text};
-  font-size: 14px;
+    $active ? theme.colors.accentText : theme.colors.text};
+  font-size: ${({ theme }) => theme.fontSizes.caption};
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease, opacity 0.25s ease;
-
-  &:hover {
-    border-color: ${({ theme }) => theme.colors.primary1};
-    color: ${({ theme }) => theme.colors.primary1};
-  }
 
   ${({ theme }) => theme.media.sm} {
     padding: 6px 14px;
-    font-size: 13px;
+    font-size: ${({ theme }) => theme.fontSizes.caption};
   }
 `;
 
@@ -76,7 +64,7 @@ export const CoursesList = styled.div`
   gap: 14px;
 `;
 
-export const CourseCard = styled.div`
+export const Card = styled.article`
   display: flex;
   align-items: center;
   gap: 20px;
@@ -84,12 +72,6 @@ export const CourseCard = styled.div`
   background: ${({ theme }) => theme.colors.btnSecondaryBg};
   border: 1px solid ${({ theme }) => theme.colors.btnSecondaryBorder};
   border-radius: 16px;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-
-  &:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 24px ${({ theme }) => theme.colors.btnPrimaryShadow};
-  }
 
   ${({ theme }) => theme.media.md} {
     flex-direction: column;
@@ -119,8 +101,8 @@ export const CourseInfo = styled.div`
   gap: 6px;
 `;
 
-export const CourseTitle = styled.h3`
-  font-size: 18px;
+export const CourseTitle = styled.h2`
+  font-size: ${({ theme }) => theme.fontSizes.lead};
   font-weight: 700;
   color: ${({ theme }) => theme.colors.title};
   line-height: 1.4;
@@ -128,23 +110,13 @@ export const CourseTitle = styled.h3`
   align-items: center;
   gap: 8px;
 
-  a {
-    color: ${({ theme }) => theme.colors.subtitle};
-    display: flex;
-    transition: color 0.2s ease;
-
-    &:hover {
-      color: ${({ theme }) => theme.colors.primary1};
-    }
-  }
-
   ${({ theme }) => theme.media.sm} {
-    font-size: 16px;
+    font-size: ${({ theme }) => theme.fontSizes.body};
   }
 `;
 
 export const CourseMeta = styled.span`
-  font-size: 14px;
+  font-size: ${({ theme }) => theme.fontSizes.caption};
   font-weight: 500;
   color: ${({ theme }) => theme.colors.text};
   display: flex;
@@ -153,12 +125,12 @@ export const CourseMeta = styled.span`
 `;
 
 export const PlatformBadge = styled.span`
-  font-size: 13px;
+  font-size: ${({ theme }) => theme.fontSizes.caption};
   font-weight: 600;
   padding: 6px 14px;
   border-radius: 8px;
   background: ${({ theme }) => theme.colors.primary1}15;
-  color: ${({ theme }) => theme.colors.primary1};
+  color: ${({ theme }) => theme.colors.accentText};
   white-space: nowrap;
 `;
 
@@ -170,7 +142,7 @@ export const SkillsRow = styled.div`
 `;
 
 export const SkillTag = styled.span`
-  font-size: 12px;
+  font-size: ${({ theme }) => theme.fontSizes.caption};
   font-weight: 600;
   padding: 4px 10px;
   border-radius: 6px;
@@ -178,9 +150,17 @@ export const SkillTag = styled.span`
   color: ${({ theme }) => theme.colors.text};
 `;
 
-export const CourseCount = styled.span`
-  font-size: 14px;
+/** Área de toque maior que o ícone. */
+export const CertificateLink = styled.a`
+  display: inline-flex;
+  flex-shrink: 0;
+  padding: 6px;
+  border-radius: 8px;
+  color: ${({ theme }) => theme.colors.accentText};
+`;
+
+export const EmptyMessage = styled.p`
+  padding: 48px 0;
+  font-size: ${({ theme }) => theme.fontSizes.body};
   color: ${({ theme }) => theme.colors.subtitle};
-  margin-bottom: 24px;
-  display: block;
 `;

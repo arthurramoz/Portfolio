@@ -19,7 +19,7 @@ export const GlobalStyle = createGlobalStyle`
   }
 
   html {
-    color-scheme: ${({ theme }) => (theme.colors.title === '#f0f0f2' ? 'dark' : 'light')};
+    color-scheme: ${({ theme }) => theme.mode};
     -webkit-tap-highlight-color: transparent;
   }
 
@@ -30,10 +30,6 @@ export const GlobalStyle = createGlobalStyle`
   /* Âncoras e o link de pular conteúdo não ficam sob a navbar fixa */
   section[id], main[id] {
     scroll-margin-top: 112px;
-  }
-
-  main:focus {
-    outline: none;
   }
 
   /* Cursor customizado so existe com mouse em tela larga */
@@ -73,14 +69,30 @@ export const GlobalStyle = createGlobalStyle`
     color: inherit;
   }
 
-  :focus-visible {
-    outline: 2px solid ${({ theme }) => theme.colors.accentText};
-    outline-offset: 3px;
+  /*
+   * O contorno padrão sai e o foco vira um anel com as cores do tema. O outline
+   * transparente só aparece no modo de alto contraste do sistema, que ignora
+   * box-shadow. O seletor repetido vence a sombra própria de cada componente.
+   */
+  :focus:focus {
+    outline: 2px solid transparent;
   }
 
-  input:focus-visible,
-  textarea:focus-visible {
-    outline: none;
+  :focus-visible:focus-visible {
+    box-shadow:
+      0 0 0 2px ${({ theme }) => theme.colors.glassSolid},
+      0 0 0 5px ${({ theme }) => theme.colors.focusRing};
+  }
+
+  input:focus-visible:focus-visible,
+  textarea:focus-visible:focus-visible {
+    border-color: ${({ theme }) => theme.colors.focusRing};
+    box-shadow: 0 0 0 2px ${({ theme }) => theme.colors.focusRing};
+  }
+
+  main:focus-visible:focus-visible,
+  [role='dialog']:focus-visible:focus-visible {
+    box-shadow: none;
   }
 
   h1, h2, h3 {
@@ -91,9 +103,10 @@ export const GlobalStyle = createGlobalStyle`
     font-family: inherit;
   }
 
-  @media (max-width: 640px) {
+  ${({ theme }) => theme.media.mobile} {
     main :is(h1, h2, h3, p, a) { overflow-wrap: anywhere; }
-    main :is(input, textarea, select) { font-size: max(1rem, 16px); }
+    main :is(input, textarea, select) { font-size: ${({ theme }) =>
+      theme.fontSizes.body}; }
     main img { max-width: 100%; }
   }
 

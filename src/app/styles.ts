@@ -13,8 +13,7 @@ export const Main = styled.main`
 
   /* Modo leve: brilho de fundo estatico, sem blur e sem animacao */
   ${liteMedia} {
-    background:
-      radial-gradient(
+    background: radial-gradient(
         90% 420px at 0% 0%,
         ${({ theme }) => theme.colors.primary2}2e 0%,
         transparent 70%

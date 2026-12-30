@@ -1,10 +1,11 @@
-'use client';
+import ProjectsContent from '@/components/Pages/Projects';
+import Prefetch from '@/components/Prefetch';
+import { projectsQuery } from '@/services/queries';
 
-import AllProjectsPage from '@/components/Pages/Projects';
-import { ALL_PROJECTS } from '@/config/projects';
-
-const ProjectsPage = () => {
-  return <AllProjectsPage projects={ALL_PROJECTS} />;
-};
+const ProjectsPage = () => (
+  <Prefetch queries={[projectsQuery]}>
+    <ProjectsContent />
+  </Prefetch>
+);
 
 export default ProjectsPage;

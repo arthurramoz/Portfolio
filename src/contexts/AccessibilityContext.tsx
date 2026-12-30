@@ -1,23 +1,45 @@
 'use client';
 
-import { createContext, useContext, useEffect, useState, ReactNode } from 'react';
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from 'react';
+import {
+  DEFAULT_PREFERENCES,
+  loadPreferences,
+  savePreferences,
+  type AccessibilityPreferences,
+} from '@/services/accessibility.service';
 
-interface AccessibilityContextData {
-  largeText: boolean;
-  reduceAnimations: boolean;
+interface AccessibilityContextData extends AccessibilityPreferences {
   /** Toggle do site OU prefers-reduced-motion do sistema */
   motionReduced: boolean;
   toggleLargeText: () => void;
   toggleReduceAnimations: () => void;
 }
 
-const AccessibilityContext = createContext<AccessibilityContextData>({} as AccessibilityContextData);
+const AccessibilityContext = createContext<AccessibilityContextData>({
+  ...DEFAULT_PREFERENCES,
+  motionReduced: false,
+  toggleLargeText: () => undefined,
+  toggleReduceAnimations: () => undefined,
+});
 
-export const AccessibilityProvider = ({ children }: { children: ReactNode }) => {
-  const [largeText, setLargeText] = useState(false);
-  const [reduceAnimations, setReduceAnimations] = useState(false);
-  const [mounted, setMounted] = useState(false);
+export const AccessibilityProvider = ({
+  children,
+}: {
+  children: ReactNode;
+}) => {
+  const [preferences, setPreferences] = useState(DEFAULT_PREFERENCES);
   const [systemReduced, setSystemReduced] = useState(false);
+  const { largeText, reduceAnimations } = preferences;
+
+  useEffect(() => setPreferences(loadPreferences()), []);
 
   useEffect(() => {
     const query = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -28,44 +50,33 @@ export const AccessibilityProvider = ({ children }: { children: ReactNode }) => 
   }, []);
 
   useEffect(() => {
-    setMounted(true);
-    const saved = localStorage.getItem('@Portfolio:accessibility');
-    if (saved) {
-      try {
-        const parsed = JSON.parse(saved);
-        setLargeText(!!parsed.largeText);
-        setReduceAnimations(!!parsed.reduceAnimations);
-      } catch {}
-    }
-  }, []);
+    const { classList } = document.documentElement;
+    classList.toggle('a11y-large-text', largeText);
+    classList.toggle('a11y-reduce-motion', reduceAnimations);
+  }, [largeText, reduceAnimations]);
 
-  useEffect(() => {
-    if (!mounted) return;
-    localStorage.setItem(
-      '@Portfolio:accessibility',
-      JSON.stringify({ largeText, reduceAnimations })
-    );
-  }, [largeText, reduceAnimations, mounted]);
+  const toggle = useCallback(
+    (key: keyof AccessibilityPreferences) => {
+      const next = { ...preferences, [key]: !preferences[key] };
+      setPreferences(next);
+      savePreferences(next);
+    },
+    [preferences],
+  );
 
-  useEffect(() => {
-    if (!mounted) return;
-    document.documentElement.classList.toggle('a11y-large-text', largeText);
-    document.documentElement.classList.toggle('a11y-reduce-motion', reduceAnimations);
-  }, [largeText, reduceAnimations, mounted]);
-
-  const toggleLargeText = () => setLargeText(prev => !prev);
-  const toggleReduceAnimations = () => setReduceAnimations(prev => !prev);
+  const value = useMemo(
+    () => ({
+      largeText,
+      reduceAnimations,
+      motionReduced: reduceAnimations || systemReduced,
+      toggleLargeText: () => toggle('largeText'),
+      toggleReduceAnimations: () => toggle('reduceAnimations'),
+    }),
+    [largeText, reduceAnimations, systemReduced, toggle],
+  );
 
   return (
-    <AccessibilityContext.Provider
-      value={{
-        largeText,
-        reduceAnimations,
-        motionReduced: reduceAnimations || systemReduced,
-        toggleLargeText,
-        toggleReduceAnimations,
-      }}
-    >
+    <AccessibilityContext.Provider value={value}>
       {children}
     </AccessibilityContext.Provider>
   );

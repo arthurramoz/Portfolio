@@ -1,9 +1,5 @@
-'use client';
+import ContactPage from '@/components/Pages/Contact';
 
-import Contact from '@/components/Pages/Contact';
+const ContactRoute = () => <ContactPage />;
 
-const ContactPage = () => {
-  return <Contact />;
-};
-
-export default ContactPage;
+export default ContactRoute;

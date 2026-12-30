@@ -43,7 +43,7 @@ export const PageTag = styled(motion.span)`
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-size: 13px;
+  font-size: ${({ theme }) => theme.fontSizes.caption};
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -59,7 +59,7 @@ export const PageTag = styled(motion.span)`
 `;
 
 export const PageHeading = styled(motion.h1)`
-  font-size: 3rem;
+  font-size: ${({ theme }) => theme.fontSizes.h1};
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: -0.03em;
@@ -67,26 +67,26 @@ export const PageHeading = styled(motion.h1)`
   color: ${({ theme }) => theme.colors.title};
 
   ${({ theme }) => theme.media.lg} {
-    font-size: 2.5rem;
+    font-size: ${({ theme }) => theme.fontSizes.h2};
   }
 
   ${({ theme }) => theme.media.md} {
-    font-size: 2rem;
+    font-size: ${({ theme }) => theme.fontSizes.h3};
   }
 `;
 
 export const PageDescription = styled(motion.p)`
-  font-size: 1.15rem;
+  font-size: ${({ theme }) => theme.fontSizes.lead};
   line-height: 1.55;
   color: ${({ theme }) => theme.colors.subtitle};
   font-weight: 400;
   max-width: 560px;
 
   ${({ theme }) => theme.media.lg} {
-    font-size: 1.05rem;
+    font-size: ${({ theme }) => theme.fontSizes.body};
   }
 
   ${({ theme }) => theme.media.md} {
-    font-size: 1rem;
+    font-size: ${({ theme }) => theme.fontSizes.body};
   }
 `;

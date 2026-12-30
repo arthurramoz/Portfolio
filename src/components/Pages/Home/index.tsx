@@ -1,3 +1,5 @@
+'use client';
+
 import { Center } from '../global';
 import Hero from './Sections/Hero';
 import Featured from './Sections/Featured';

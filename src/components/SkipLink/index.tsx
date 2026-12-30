@@ -12,7 +12,7 @@ const Anchor = styled.a`
   z-index: 10000;
   padding: 12px 20px;
   border-radius: 999px;
-  font-size: 1rem;
+  font-size: ${({ theme }) => theme.fontSizes.body};
   font-weight: 700;
   background: ${({ theme }) => theme.colors.btnPrimaryBg};
   color: ${({ theme }) => theme.colors.btnPrimaryText};
@@ -28,9 +28,7 @@ const SkipLink = () => {
   const { t } = useLanguage();
 
   return (
-    <Anchor href={`#${MAIN_CONTENT_ID}`}>
-      {t('a11y.skipToContent' as Parameters<typeof t>[0])}
-    </Anchor>
+    <Anchor href={`#${MAIN_CONTENT_ID}`}>{t('a11y.skipToContent')}</Anchor>
   );
 };
 

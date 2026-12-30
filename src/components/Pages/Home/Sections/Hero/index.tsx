@@ -1,41 +1,35 @@
 'use client';
 
 import { useState } from 'react';
-import { useLanguage } from '@/contexts/LanguageContext';
-import { useAccessibility } from '@/contexts/AccessibilityContext';
-import { FiDownload, FiMapPin, FiGlobe } from 'react-icons/fi';
-import {
-  CAREER_STATS,
-  PROFESSIONAL_NAME,
-  getExperienceLabel,
-} from '@/config/profile';
+import { FiArrowRight, FiDownload } from 'react-icons/fi';
 import ResumeModal from '@/components/ResumeModal';
-import InteractiveOrb from './InteractiveOrb';
+import { PROFESSIONAL_NAME } from '@/config/profile';
+import { useAccessibility } from '@/contexts/AccessibilityContext';
+import { useLanguage } from '@/contexts/LanguageContext';
 import {
   Actions,
-  ArrowDownIcon,
+  PrimaryButton,
+  ResumeButton,
+  SecondaryButton,
+} from './actions.styles';
+import HeroFacts from './HeroFacts';
+import InteractiveOrb from './InteractiveOrb';
+import {
+  Availability,
   Content,
   Description,
   Greeting,
-  Name,
-  PrimaryButton,
-  ResumeWrapper,
-  ResumeButton,
-  SecondaryButton,
-  Section,
-  TextBlock,
   InfoBlock,
-  Facts,
-  Fact,
-  Availability,
+  Name,
+  Section,
   StatusDot,
-  ProfileDetails,
+  TextBlock,
 } from './styles';
 
 const Hero = () => {
   const { t } = useLanguage();
   const { motionReduced } = useAccessibility();
-  const [isResumeModalOpen, setIsResumeModalOpen] = useState(false);
+  const [resumeOpen, setResumeOpen] = useState(false);
 
   return (
     <Section id="home">
@@ -43,7 +37,6 @@ const Hero = () => {
       <Content>
         <TextBlock>
           <Greeting>{t('hero.greeting')}</Greeting>
-
           <Name>{PROFESSIONAL_NAME}</Name>
 
           <InfoBlock>
@@ -51,62 +44,36 @@ const Hero = () => {
 
             <Availability>
               <StatusDot aria-hidden="true" />
-              {t('hero.status' as Parameters<typeof t>[0])}
+              {t('hero.status')}
             </Availability>
 
             <Actions>
               <PrimaryButton href="/contato">
                 {t('hero.btn.primary')}
-                <ArrowDownIcon size={18} aria-hidden="true" />
+                <FiArrowRight size={18} aria-hidden="true" />
               </PrimaryButton>
 
               <SecondaryButton href="/cases">
                 {t('hero.btn.secondary')}
               </SecondaryButton>
 
-              <ResumeWrapper>
-                <ResumeButton
-                  type="button"
-                  aria-haspopup="dialog"
-                  aria-expanded={isResumeModalOpen}
-                  aria-label={t('hero.btn.resume' as Parameters<typeof t>[0])}
-                  onClick={() => setIsResumeModalOpen(true)}
-                >
-                  <FiDownload size={16} aria-hidden="true" />
-                  {t('hero.btn.resume' as Parameters<typeof t>[0])}
-                </ResumeButton>
-              </ResumeWrapper>
+              <ResumeButton
+                type="button"
+                aria-haspopup="dialog"
+                aria-expanded={resumeOpen}
+                onClick={() => setResumeOpen(true)}
+              >
+                <FiDownload size={16} aria-hidden="true" />
+                {t('hero.btn.resume')}
+              </ResumeButton>
             </Actions>
 
-            <ProfileDetails>
-              <summary>{t('hero.details')}</summary>
-              <Facts>
-              <Fact>
-                <strong>{getExperienceLabel()}</strong>
-                {t('projects.impact.years' as Parameters<typeof t>[0])}
-              </Fact>
-              <Fact>
-                <strong>{CAREER_STATS.professionalProjects}</strong>
-                {t('profile.stats.professional' as Parameters<typeof t>[0])}
-              </Fact>
-              <Fact>
-                <FiMapPin size={14} aria-hidden="true" />
-                {t('hero.fact.location' as Parameters<typeof t>[0])}
-              </Fact>
-              <Fact>
-                <FiGlobe size={14} aria-hidden="true" />
-                {t('hero.fact.english' as Parameters<typeof t>[0])}
-              </Fact>
-              </Facts>
-            </ProfileDetails>
+            <HeroFacts />
           </InfoBlock>
         </TextBlock>
       </Content>
 
-      <ResumeModal
-        isOpen={isResumeModalOpen}
-        onClose={() => setIsResumeModalOpen(false)}
-      />
+      <ResumeModal isOpen={resumeOpen} onClose={() => setResumeOpen(false)} />
     </Section>
   );
 };

@@ -1,5 +1,6 @@
-import styled from 'styled-components';
 import { motion } from 'motion/react';
+import styled from 'styled-components';
+import { solidOnLite } from '@/styles/lite';
 
 export const ConsentBanner = styled(motion.div)`
   position: fixed;
@@ -7,13 +8,14 @@ export const ConsentBanner = styled(motion.div)`
   left: 24px;
   z-index: 99999;
   width: calc(100% - 48px);
-  max-width: 500px;
+  max-width: 400px;
   border-radius: 16px;
   border: 1px solid ${({ theme }) => theme.colors.btnSecondaryBorder};
   background: ${({ theme }) => theme.colors.navbarBg};
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.25);
+  ${solidOnLite}
+  box-shadow: ${({ theme }) => theme.shadows.floating};
   padding: 24px;
   display: flex;
   flex-direction: column;
@@ -34,8 +36,8 @@ export const Content = styled.div`
   gap: 6px;
 `;
 
-export const Title = styled.h3`
-  font-size: 15px;
+export const Title = styled.h2`
+  font-size: ${({ theme }) => theme.fontSizes.body};
   font-weight: 700;
   color: ${({ theme }) => theme.colors.title};
   display: flex;
@@ -44,7 +46,7 @@ export const Title = styled.h3`
 `;
 
 export const Description = styled.p`
-  font-size: 13px;
+  font-size: ${({ theme }) => theme.fontSizes.caption};
   line-height: 1.5;
   color: ${({ theme }) => theme.colors.text};
 `;
@@ -52,7 +54,6 @@ export const Description = styled.p`
 export const Actions = styled.div`
   display: flex;
   align-items: center;
-  justify-content: end;
   gap: 10px;
   width: 100%;
 
@@ -62,16 +63,15 @@ export const Actions = styled.div`
 `;
 
 export const DeclineButton = styled.button`
-  width: 140px;
-  height: 40px;
+  flex: 1;
+  padding: 10px 16px;
   border-radius: 10px;
   border: 1px solid ${({ theme }) => theme.colors.btnSecondaryBorder};
   background: transparent;
   color: ${({ theme }) => theme.colors.subtitle};
-  font-size: 13px;
+  font-size: ${({ theme }) => theme.fontSizes.caption};
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.2s ease-in-out, border-color 0.2s ease-in-out, color 0.2s ease-in-out, box-shadow 0.2s ease-in-out, transform 0.2s ease-in-out, opacity 0.2s ease-in-out;
 
   ${({ theme }) => theme.media.sm} {
     width: 100%;
@@ -79,29 +79,17 @@ export const DeclineButton = styled.button`
 `;
 
 export const AcceptButton = styled.button`
-  width: 140px;
-  height: 40px;
+  flex: 2;
+  padding: 10px 16px;
   border-radius: 10px;
   border: none;
   background: ${({ theme }) => theme.colors.primary1};
-  color: #ffffff;
-  font-size: 13px;
+  color: ${({ theme }) => theme.colors.ink};
+  font-size: ${({ theme }) => theme.fontSizes.caption};
   font-weight: 700;
   cursor: pointer;
-  transition: background-color 0.2s ease-in-out, border-color 0.2s ease-in-out, color 0.2s ease-in-out, box-shadow 0.2s ease-in-out, transform 0.2s ease-in-out, opacity 0.2s ease-in-out;
-
-  &:active {
-    transform: translateY(0);
-  }
 
   ${({ theme }) => theme.media.sm} {
     width: 100%;
   }
-`;
-
-export const CookieIcon = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: ${({ theme }) => theme.colors.primary1};
 `;

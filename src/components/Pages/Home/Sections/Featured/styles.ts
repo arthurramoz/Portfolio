@@ -29,7 +29,7 @@ export const Header = styled.div`
 
 export const Tag = styled.span`
   display: block;
-  font-size: 0.8rem;
+  font-size: ${({ theme }) => theme.fontSizes.caption};
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -38,14 +38,14 @@ export const Tag = styled.span`
 `;
 
 export const Title = styled.h2`
-  font-size: 2rem;
+  font-size: ${({ theme }) => theme.fontSizes.h3};
   font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 1.1;
   color: ${({ theme }) => theme.colors.title};
 
   ${({ theme }) => theme.media.md} {
-    font-size: 1.6rem;
+    font-size: ${({ theme }) => theme.fontSizes.h4};
   }
 `;
 
@@ -56,15 +56,10 @@ export const AllLink = styled(Link)`
   gap: 8px;
   padding: 10px 18px;
   border-radius: 999px;
-  font-size: 0.9rem;
+  font-size: ${({ theme }) => theme.fontSizes.caption};
   font-weight: 700;
   color: ${({ theme }) => theme.colors.title};
   border: 1px solid ${({ theme }) => theme.colors.btnSecondaryBorder};
-  transition: border-color 0.2s ease;
-
-  &:hover {
-    border-color: ${({ theme }) => theme.colors.title};
-  }
 
   ${({ theme }) => theme.media.sm} {
     display: none;

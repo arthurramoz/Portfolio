@@ -1,5 +1,5 @@
 import ThumbnailPage from '@/components/Pages/Thumbnail';
 
-export default function Thumbnail() {
-  return <ThumbnailPage />;
-}
+const ThumbnailRoute = () => <ThumbnailPage />;
+
+export default ThumbnailRoute;

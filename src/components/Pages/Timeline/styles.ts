@@ -9,66 +9,13 @@ const SPINE_SIZE = 36;
 const SPINE_SIZE_MOBILE = 32;
 const MOBILE_COLUMN = 32;
 
-export const FilterBar = styled(motion.div)`
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  margin-bottom: 64px;
-
-  ${({ theme }) => theme.media.md} {
-    justify-content: flex-start;
-    margin-bottom: 40px;
-  }
-`;
-
-export const FilterChip = styled.button<{ $active: boolean }>`
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: 36px;
-  padding: 0 16px;
-  border-radius: 9999px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  cursor: pointer;
-  border: 1px solid
-    ${({ $active, theme }) =>
-      $active ? theme.colors.btnPrimaryBg : theme.colors.navbarBorder};
-  background: ${({ $active, theme }) =>
-    $active ? theme.colors.btnPrimaryBg : theme.colors.navbarBg};
-  color: ${({ $active, theme }) =>
-    $active ? theme.colors.btnPrimaryText : theme.colors.navbarLinkInactive};
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  transition:
-    background 0.25s ease,
-    color 0.25s ease,
-    border-color 0.25s ease;
-
-  &:hover {
-    color: ${({ $active, theme }) =>
-      $active ? theme.colors.btnPrimaryText : theme.colors.navbarLinkActive};
-    border-color: ${({ $active, theme }) =>
-      $active ? theme.colors.btnPrimaryBg : theme.colors.btnSecondaryBorder};
-  }
-`;
-
-export const FilterDot = styled.span<{ $color: string }>`
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: ${({ $color }) => $color};
-`;
-
 export const TimelineWrapper = styled.div`
   position: relative;
   max-width: 1120px;
   margin: 0 auto;
 `;
 
-export const SpineTop = styled(motion.div)`
+export const SpineTop = styled.div`
   position: relative;
   z-index: 3;
   width: ${SPINE_SIZE}px;
@@ -124,8 +71,13 @@ export const SpineBeam = styled(motion.div)`
     ${({ theme }) => theme.colors.primary1} 0%,
     ${({ theme }) => theme.colors.primary2} 100%
   );
-  mask-image: linear-gradient(to bottom, #000 0%, #000 92%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 0%, black 92%, transparent 100%);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    black 0%,
+    black 92%,
+    transparent 100%
+  );
 
   ${({ theme }) => theme.media.md} {
     top: ${SPINE_SIZE_MOBILE}px;
@@ -181,18 +133,6 @@ export const NodeCell = styled.div`
   }
 `;
 
-export const CardCell = styled.div<{ $cardLeft: boolean }>`
-  grid-area: card;
-  justify-self: ${({ $cardLeft }) => ($cardLeft ? 'end' : 'start')};
-  width: 100%;
-  max-width: 500px;
-
-  ${({ theme }) => theme.media.md} {
-    justify-self: stretch;
-    max-width: none;
-  }
-`;
-
 export const DatePill = styled.span`
   display: inline-flex;
   align-items: center;
@@ -200,7 +140,7 @@ export const DatePill = styled.span`
   height: ${PILL_HEIGHT}px;
   padding: 0 18px;
   border-radius: 9999px;
-  font-size: 0.88rem;
+  font-size: ${({ theme }) => theme.fontSizes.caption};
   font-weight: 700;
   letter-spacing: -0.01em;
   white-space: nowrap;
@@ -210,134 +150,15 @@ export const DatePill = styled.span`
   ${({ theme }) => theme.media.md} {
     height: ${PILL_HEIGHT_MOBILE}px;
     padding: 0 14px;
-    font-size: 0.8rem;
+    font-size: ${({ theme }) => theme.fontSizes.caption};
   }
 `;
 
-export const PillDot = styled.span<{ $color: string }>`
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: ${({ $color }) => $color};
-`;
-
-export const NodeDot = styled.span<{ $color: string }>`
+export const NodeDot = styled.span`
   display: block;
   width: ${DOT_SIZE}px;
   height: ${DOT_SIZE}px;
   border-radius: 50%;
-  background: ${({ $color }) => $color};
-  box-shadow: 0 0 0 4px ${({ $color }) => $color}26;
-`;
-
-export const Card = styled.article<{ $color: string; $company?: 'mestres' | 'codotech' }>`
-  position: relative;
-  padding: 24px 26px;
-  border-radius: 20px;
-  background: ${({ theme }) => theme.colors.navbarBg};
-  border: 1px solid
-    ${({ $company, theme }) =>
-      $company === 'codotech'
-        ? 'rgba(255, 107, 0, 0.30)'
-        : $company === 'mestres'
-          ? 'rgba(33, 255, 181, 0.30)'
-          : theme.colors.navbarBorder};
-  box-shadow:
-    0 4px 20px ${({ theme }) => theme.colors.navbarShadow},
-    ${({ $company }) =>
-      $company === 'codotech'
-        ? '0 0 24px rgba(255, 107, 0, 0.08)'
-        : $company === 'mestres'
-          ? '0 0 24px rgba(33, 255, 181, 0.08)'
-          : 'none'};
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  transition:
-    transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.3s ease,
-    box-shadow 0.3s ease;
-
-  &:hover {
-    transform: translateY(-3px);
-    border-color: ${({ $company, $color }) =>
-      $company === 'codotech'
-        ? 'rgba(255, 107, 0, 0.65)'
-        : $company === 'mestres'
-          ? 'rgba(33, 255, 181, 0.65)'
-          : `${$color}4d`};
-    box-shadow:
-      0 12px 34px ${({ theme }) => theme.colors.navbarShadowHover},
-      ${({ $company }) =>
-        $company === 'codotech'
-          ? '0 0 32px rgba(255, 107, 0, 0.22)'
-          : $company === 'mestres'
-            ? '0 0 32px rgba(33, 255, 181, 0.22)'
-            : 'none'};
-  }
-
-  ${({ theme }) => theme.media.md} {
-    padding: 20px;
-  }
-`;
-
-export const CategoryTag = styled.span<{ $color: string }>`
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 22px;
-  margin-bottom: 12px;
-  font-size: 0.74rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: ${({ $color }) => $color};
-`;
-
-export const CardTitle = styled.h3`
-  font-size: 1.12rem;
-  font-weight: 700;
-  line-height: 1.35;
-  letter-spacing: -0.02em;
-  color: ${({ theme }) => theme.colors.title};
-  margin-bottom: 10px;
-
-  ${({ theme }) => theme.media.md} {
-    font-size: 1.02rem;
-  }
-`;
-
-export const CompanyAccent = styled.span<{ $company?: 'mestres' | 'codotech' }>`
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-weight: 800;
-  vertical-align: middle;
-  color: ${({ $company, theme }) =>
-    $company === 'codotech'
-      ? '#FF6B00'
-      : $company === 'mestres'
-        ? theme.colors.title === '#f0f0f2'
-          ? '#21FFB5'
-          : '#0AB580'
-        : theme.colors.accentText};
-  transition: color 0.2s ease;
-`;
-
-export const CompanyTitleLogo = styled.img<{ $company: 'mestres' | 'codotech' }>`
-  height: ${({ $company }) => ($company === 'codotech' ? '18px' : '16px')};
-  width: auto;
-  object-fit: contain;
-  vertical-align: middle;
-  display: inline-block;
-`;
-
-export const CardDescription = styled.p`
-  font-size: 0.92rem;
-  line-height: 1.7;
-  color: ${({ theme }) => theme.colors.text};
-
-  ${({ theme }) => theme.media.md} {
-    font-size: 0.88rem;
-    line-height: 1.62;
-  }
+  background: ${({ theme }) => theme.colors.accentText};
+  box-shadow: 0 0 0 4px ${({ theme }) => theme.colors.primary1}26;
 `;

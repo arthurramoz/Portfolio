@@ -1,0 +1,155 @@
+[
+  {
+    "labelKey": "skills.frontend",
+    "skills": [
+      {
+        "name": "React.js",
+        "color": "#61DAFB",
+        "level": 4,
+        "icon": "SiReact"
+      },
+      {
+        "name": "Next.js",
+        "color": "",
+        "level": 4,
+        "icon": "SiNextdotjs"
+      },
+      {
+        "name": "TypeScript",
+        "color": "#3178C6",
+        "level": 4,
+        "icon": "SiTypescript"
+      },
+      {
+        "name": "JavaScript",
+        "color": "#F7DF1E",
+        "level": 4,
+        "icon": "SiJavascript"
+      },
+      {
+        "name": "HTML5",
+        "color": "#E34F26",
+        "level": 4,
+        "icon": "SiHtml5"
+      },
+      {
+        "name": "CSS3",
+        "color": "#1572B6",
+        "level": 4,
+        "icon": "SiCss3"
+      },
+      {
+        "name": "Styled-Comp.",
+        "color": "#DB7093",
+        "level": 4,
+        "icon": "SiStyledcomponents"
+      },
+      {
+        "name": "Tailwind",
+        "color": "#06B6D4",
+        "level": 2,
+        "icon": "SiTailwindcss"
+      },
+      {
+        "name": "Webpack",
+        "color": "#8DD6F9",
+        "level": 3,
+        "icon": "SiWebpack"
+      },
+      {
+        "name": "Figma",
+        "color": "#F24E1E",
+        "level": 3,
+        "icon": "SiFigma"
+      }
+    ]
+  },
+  {
+    "labelKey": "skills.backend",
+    "skills": [
+      {
+        "name": "Node.js",
+        "color": "#339933",
+        "level": 4,
+        "icon": "SiNodedotjs"
+      },
+      {
+        "name": "Prisma",
+        "color": "",
+        "level": 3,
+        "icon": "SiPrisma"
+      },
+      {
+        "name": "PostgreSQL",
+        "color": "#4169E1",
+        "level": 3,
+        "icon": "SiPostgresql"
+      },
+      {
+        "name": "MySQL",
+        "color": "#4479A1",
+        "level": 2,
+        "icon": "SiMysql"
+      },
+      {
+        "name": "Firebase",
+        "color": "#FFCA28",
+        "level": 3,
+        "icon": "SiFirebase"
+      },
+      {
+        "name": "Strapi",
+        "color": "#4945FF",
+        "level": 3,
+        "icon": "SiStrapi"
+      },
+      {
+        "name": "Postman",
+        "color": "#FF6C37",
+        "level": 4,
+        "icon": "SiPostman"
+      }
+    ]
+  },
+  {
+    "labelKey": "skills.devops",
+    "skills": [
+      {
+        "name": "Git",
+        "color": "#F05032",
+        "level": 4,
+        "icon": "SiGit"
+      },
+      {
+        "name": "GitHub",
+        "color": "",
+        "level": 4,
+        "icon": "SiGithub"
+      },
+      {
+        "name": "AWS",
+        "color": "#FF9900",
+        "level": 2,
+        "icon": "SiAmazonaws"
+      },
+      {
+        "name": "Vercel",
+        "color": "",
+        "level": 4,
+        "icon": "SiVercel"
+      },
+      {
+        "name": "Netlify",
+        "color": "#00C7B7",
+        "level": 2,
+        "icon": "SiNetlify"
+      },
+      {
+        "name": "NPM",
+        "color": "#CB3837",
+        "level": 3,
+        "icon": "SiNpm"
+      }
+    ]
+  }
+]

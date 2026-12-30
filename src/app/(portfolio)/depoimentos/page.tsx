@@ -1,9 +1,11 @@
-'use client';
-
 import TestimonialsPage from '@/components/Pages/Testimonials';
+import Prefetch from '@/components/Prefetch';
+import { testimonialsQuery } from '@/services/queries';
 
-const Depoimentos = () => {
-  return <TestimonialsPage />;
-};
+const TestimonialsRoute = () => (
+  <Prefetch queries={[testimonialsQuery]}>
+    <TestimonialsPage />
+  </Prefetch>
+);
 
-export default Depoimentos;
+export default TestimonialsRoute;

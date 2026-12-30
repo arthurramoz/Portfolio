@@ -25,7 +25,7 @@
     <img src="https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
     <img src="https://img.shields.io/badge/styled--components-DB7093?style=for-the-badge&logo=styled-components&logoColor=white" alt="styled-components" />
     <img src="https://img.shields.io/badge/Motion-black?style=for-the-badge&logo=framer&logoColor=white" alt="Framer Motion" />
-    <img src="https://img.shields.io/badge/License-MIT-blue?style=for-the-badge" alt="License MIT" />
+    <img src="https://img.shields.io/badge/License-All%20Rights%20Reserved-blue?style=for-the-badge" alt="License: All Rights Reserved" />
   </p>
 
 </div>
@@ -111,7 +111,7 @@ I am a Front-End Developer working with React.js, Next.js and TypeScript, with f
 │   ├── types/              # Data contracts
 │   └── utils/              # Pure functions
 ├── next-sitemap.config.js  # Sitemap configuration
-└── LICENSE                 # MIT License with personal branding exclusion
+└── LICENSE                 # All rights reserved
 ```
 
 Data flows one way: `mock/*.json` or API → `services` → React Query → components. Replacing a JSON file with a real API only changes its service.
@@ -175,10 +175,9 @@ GitHub Actions runs all of this on every pull request and on every push to `main
 
 ## 📄 License
 
-This repository is distributed under the **MIT License**. See the [LICENSE](LICENSE) file for complete details.
+Copyright © 2026 Arthur Moreira Ramos. **All rights reserved.** See the [LICENSE](LICENSE) file for complete details.
 
-> **Note on Personal Assets:**  
-> The underlying code and architectural patterns are open source. However, all personal branding, imagery, case study write-ups, and logos are strictly copyrighted © Arthur Moreira Ramos.
+This code is public for viewing only. Copying, modifying, distributing or using it requires prior written permission.
 
 ---
 

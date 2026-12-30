@@ -110,7 +110,7 @@ export const StackChip = styled.span`
   background: ${({ theme }) => theme.colors.primary1}12;
   color: ${({ theme }) => theme.colors.primary1};
   border: 1px solid ${({ theme }) => theme.colors.primary1}30;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
 
   &:hover {
     background: ${({ theme }) => theme.colors.primary1}25;

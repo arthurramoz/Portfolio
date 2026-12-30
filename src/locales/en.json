@@ -435,5 +435,7 @@
   "project.qb.courier.desc": "Courier app: go online to receive deliveries, accept or decline orders and follow the route with Google Maps or Waze.",
   "profile.stats.professional": "professional projects",
   "profile.stats.production": "in production",
-  "profile.stats.apps": "mobile apps published"
+  "profile.stats.apps": "mobile apps published",
+  "contact.form.openWhatsapp": "Open WhatsApp again",
+  "a11y.skipToContent": "Skip to content"
 }

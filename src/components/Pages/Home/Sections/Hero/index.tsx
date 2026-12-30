@@ -34,12 +34,12 @@ import {
 
 const Hero = () => {
   const { t } = useLanguage();
-  const { reduceAnimations } = useAccessibility();
+  const { motionReduced } = useAccessibility();
   const [isResumeModalOpen, setIsResumeModalOpen] = useState(false);
 
   return (
     <Section id="home">
-      {!reduceAnimations && <InteractiveOrb />}
+      {!motionReduced && <InteractiveOrb />}
       <Content>
         <TextBlock>
           <Greeting>{t('hero.greeting')}</Greeting>

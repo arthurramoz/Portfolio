@@ -57,7 +57,7 @@ export const FilterChip = styled.button<{ $active: boolean }>`
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease, opacity 0.25s ease;
 
   &:hover {
     border-color: ${({ theme }) => theme.colors.primary1};

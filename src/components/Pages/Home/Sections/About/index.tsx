@@ -117,7 +117,7 @@ const About = () => {
             <motion.div variants={itemVariants}>
               <LocationCard>
                 <LocationPin>
-                  <FiMapPin size={28} />
+                  <FiMapPin size={28} aria-hidden="true" />
                 </LocationPin>
                 <LocationInfo>
                   <LocationCountry>Brasil</LocationCountry>

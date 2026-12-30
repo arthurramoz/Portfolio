@@ -179,7 +179,7 @@ export const ProfileLink = styled.a`
   border: 1px solid ${({ theme }) => theme.colors.btnSecondaryBorder};
   background: transparent;
   text-decoration: none;
-  transition: all 0.25s ease;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease, opacity 0.25s ease;
 
   &:hover {
     color: ${({ theme }) => theme.colors.title};

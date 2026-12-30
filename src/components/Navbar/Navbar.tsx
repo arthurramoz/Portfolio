@@ -1,5 +1,9 @@
 'use client';
 
+import { buttonRoleProps } from '@/utils/a11y';
+import { useFocusTrap } from '@/hooks/useFocusTrap';
+
+import Link from 'next/link';
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useRouter, usePathname } from 'next/navigation';
@@ -84,13 +88,13 @@ import {
 } from './styles';
 import Switch from '@/components/Switch';
 
+const MotionLink = motion.create(Link);
+
 const HOME_MAIN = { key: 'nav.home' as const, id: 'home' };
 
 const HOME_SECTIONS = [
-  { key: 'whatsnew.badge' as const, id: 'novidade' },
-  { key: 'who.title' as const, id: 'sobre-mim' },
-  { key: 'about.title' as const, id: 'sobre' },
-  { key: 'exp.title' as const, id: 'experiencia' },
+  { key: 'home.featured.tag' as const, id: 'projects' },
+  { key: 'about.title' as const, id: 'sobre-mim' },
   { key: 'github.viewProfile' as const, id: 'github' },
 ];
 
@@ -136,6 +140,13 @@ const Navbar = () => {
   const [isProfileOpen, setIsProfileOpen] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [isMobileLangOpen, setIsMobileLangOpen] = useState(false);
+  const drawerRef = useFocusTrap<HTMLDivElement>(
+    isMobileOpen && !isMobileLangOpen,
+    () => setIsMobileOpen(false),
+  );
+  const languageModalRef = useFocusTrap<HTMLDivElement>(isMobileLangOpen, () =>
+    setIsMobileLangOpen(false),
+  );
   const [isMobileHomeOpen, setIsMobileHomeOpen] = useState(false);
   const [isMobileProjectsSubOpen, setIsMobileProjectsSubOpen] = useState(false);
   const [isMobileProfileSubOpen, setIsMobileProfileSubOpen] = useState(false);
@@ -335,7 +346,7 @@ const Navbar = () => {
             */}
             <NavLink
               $selected={isProjectsPage}
-              onClick={() => router.push('/projetos')}
+              as={Link} href="/projetos"
             >
               {t('nav.projects')}
               {isProjectsPage && (
@@ -348,7 +359,7 @@ const Navbar = () => {
 
             <NavLink
               $selected={isTimelinePage}
-              onClick={() => router.push('/jornada')}
+              as={Link} href="/jornada"
             >
               {t('nav.timeline' as Parameters<typeof t>[0])}
               {isTimelinePage && (
@@ -361,7 +372,7 @@ const Navbar = () => {
 
             <NavLink
               $selected={isCasesPage}
-              onClick={() => router.push('/cases')}
+              as={Link} href="/cases"
             >
               {t('nav.cases' as Parameters<typeof t>[0])}
               {isCasesPage && (
@@ -384,8 +395,7 @@ const Navbar = () => {
                   style={{
                     transform: isProfileOpen ? 'rotate(180deg)' : 'rotate(0deg)',
                     transition: 'transform 0.2s ease',
-                  }}
-                />
+                  }} aria-hidden="true" />
                 {isProfilePage && (
                   <ActiveNavIndicator
                     layoutId="navbar-indicator"
@@ -411,13 +421,12 @@ const Navbar = () => {
                     >
                       <ProjectsDropdownItem
                         $active={pathname === '/skills'}
-                        onClick={() => {
-                          router.push('/skills');
-                          setIsProfileOpen(false);
-                        }}
+                        as={Link}
+                        href="/skills"
+                        onClick={() => setIsProfileOpen(false)}
                       >
                         <ProjectsDropdownIcon $active={pathname === '/skills'}>
-                          <FiLayers size={18} />
+                          <FiLayers size={18} aria-hidden="true" />
                         </ProjectsDropdownIcon>
                         <ProjectsDropdownText>
                           <ProjectsDropdownName>{t('nav.skills' as Parameters<typeof t>[0])}</ProjectsDropdownName>
@@ -433,13 +442,12 @@ const Navbar = () => {
                     >
                       <ProjectsDropdownItem
                         $active={pathname === '/cursos'}
-                        onClick={() => {
-                          router.push('/cursos');
-                          setIsProfileOpen(false);
-                        }}
+                        as={Link}
+                        href="/cursos"
+                        onClick={() => setIsProfileOpen(false)}
                       >
                         <ProjectsDropdownIcon $active={pathname === '/cursos'}>
-                          <FiAward size={18} />
+                          <FiAward size={18} aria-hidden="true" />
                         </ProjectsDropdownIcon>
                         <ProjectsDropdownText>
                           <ProjectsDropdownName>{t('nav.courses')}</ProjectsDropdownName>
@@ -471,7 +479,7 @@ const Navbar = () => {
               aria-expanded={isMenuOpen}
               onClick={() => setIsMenuOpen(prev => !prev)}
             >
-              <FiSettings size={18} />
+              <FiSettings size={18} aria-hidden="true" />
             </SettingsButton>
 
             <AnimatePresence>
@@ -492,9 +500,9 @@ const Navbar = () => {
                     <SettingsItem onClick={toggleTheme}>
                       <SettingsItemIcon>
                         {themeMode === 'light' ? (
-                          <FiMoon size={16} />
+                          <FiMoon size={16} aria-hidden="true" />
                         ) : (
-                          <FiSun size={16} />
+                          <FiSun size={16} aria-hidden="true" />
                         )}
                       </SettingsItemIcon>
                       <DropdownLabel>{t('settings.theme')}</DropdownLabel>
@@ -514,13 +522,12 @@ const Navbar = () => {
                     <LanguageItemWrapper>
                       <SettingsItem as="div">
                         <SettingsItemIcon>
-                          <FiGlobe size={16} />
+                          <FiGlobe size={16} aria-hidden="true" />
                         </SettingsItemIcon>
                         <DropdownLabel>{t('settings.language')}</DropdownLabel>
                         <FiChevronDown
                           size={12}
-                          style={{ transform: 'rotate(-90deg)', opacity: 0.5 }}
-                        />
+                          style={{ transform: 'rotate(-90deg)', opacity: 0.5 }} aria-hidden="true" />
                       </SettingsItem>
 
                       <LanguageSubmenu>
@@ -549,13 +556,12 @@ const Navbar = () => {
                     transition={{ delay: 0.08, duration: 0.2, ease: 'easeOut' }}
                   >
                     <SettingsItem
-                      onClick={() => {
-                        router.push('/configuracoes');
-                        setIsMenuOpen(false);
-                      }}
+                      as={Link}
+                      href="/configuracoes"
+                      onClick={() => setIsMenuOpen(false)}
                     >
                       <SettingsItemIcon>
-                        <FiSliders size={16} />
+                        <FiSliders size={16} aria-hidden="true" />
                       </SettingsItemIcon>
                       <DropdownLabel>{t('nav.settings')}</DropdownLabel>
                     </SettingsItem>
@@ -579,7 +585,8 @@ const Navbar = () => {
           </SettingsWrapper>
 
           <NavCta
-            onClick={() => router.push('/contato')}
+            as={MotionLink}
+            href="/contato"
             whileHover={{ scale: 1.04, y: -1 }}
             whileTap={{ scale: 0.97 }}
             transition={{ duration: 0.15 }}
@@ -593,7 +600,7 @@ const Navbar = () => {
             aria-expanded={isMobileOpen}
             onClick={() => setIsMobileOpen(true)}
           >
-            <FiMenu size={20} />
+            <FiMenu size={20} aria-hidden="true" />
           </HamburgerButton>
         </motion.div>
       </MotionNavbarContainer>
@@ -609,6 +616,11 @@ const Navbar = () => {
               onClick={() => setIsMobileOpen(false)}
             />
             <MobileDrawer
+              ref={drawerRef}
+              role="dialog"
+              aria-modal="true"
+              aria-label={t('nav.menu.open' as Parameters<typeof t>[0])}
+              tabIndex={-1}
               initial={{ opacity: 0, scale: 0.95, y: 30 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 30 }}
@@ -627,7 +639,7 @@ const Navbar = () => {
                     aria-label={t('nav.menu.close' as Parameters<typeof t>[0])}
                     onClick={() => setIsMobileOpen(false)}
                   >
-                    <FiX size={20} />
+                    <FiX size={20} aria-hidden="true" />
                   </MobileDrawerClose>
                 </MobileDrawerHeader>
 
@@ -641,7 +653,8 @@ const Navbar = () => {
                     <MobileNavLink>
                       <MobileNavLinkText
                         $active={isHomePage}
-                        onClick={() => setIsMobileHomeOpen(prev => !prev)}
+                        aria-expanded={isMobileHomeOpen}
+                        {...buttonRoleProps(() => setIsMobileHomeOpen(prev => !prev))}
                       >
                         <span style={{ display: 'flex', alignItems: 'center' }}>
                           {t('nav.home')}
@@ -652,8 +665,7 @@ const Navbar = () => {
                             transform: isMobileHomeOpen ? 'rotate(180deg)' : 'rotate(0deg)',
                             transition: 'transform 0.2s ease',
                             opacity: 0.6,
-                          }}
-                        />
+                          }} aria-hidden="true" />
                       </MobileNavLinkText>
                     </MobileNavLink>
 
@@ -674,7 +686,7 @@ const Navbar = () => {
                                 setIsMobileOpen(false);
                               }}
                             >
-                              {link.id === 'home' ? <FiHome size={16} /> : <FiInfo size={16} />}
+                              {link.id === 'home' ? <FiHome size={16} aria-hidden="true" /> : <FiInfo size={16} aria-hidden="true" />}
                               {t(link.key as Parameters<typeof t>[0])}
                             </MobileSubmenuLink>
                           ))}
@@ -687,10 +699,9 @@ const Navbar = () => {
                     <MobileNavLink>
                       <MobileNavLinkText
                         $active={isProjectsPage}
-                        onClick={() => {
-                          router.push('/projetos');
-                          setIsMobileOpen(false);
-                        }}
+                        as={Link}
+                        href="/projetos"
+                        onClick={() => setIsMobileOpen(false)}
                       >
                         <span style={{ display: 'flex', alignItems: 'center' }}>
                           {t('nav.projects')}
@@ -703,10 +714,9 @@ const Navbar = () => {
                     <MobileNavLink>
                       <MobileNavLinkText
                         $active={isTimelinePage}
-                        onClick={() => {
-                          router.push('/jornada');
-                          setIsMobileOpen(false);
-                        }}
+                        as={Link}
+                        href="/jornada"
+                        onClick={() => setIsMobileOpen(false)}
                       >
                         <span style={{ display: 'flex', alignItems: 'center' }}>
                           {t('nav.timeline' as Parameters<typeof t>[0])}
@@ -719,10 +729,9 @@ const Navbar = () => {
                     <MobileNavLink>
                       <MobileNavLinkText
                         $active={isCasesPage}
-                        onClick={() => {
-                          router.push('/cases');
-                          setIsMobileOpen(false);
-                        }}
+                        as={Link}
+                        href="/cases"
+                        onClick={() => setIsMobileOpen(false)}
                       >
                         <span style={{ display: 'flex', alignItems: 'center' }}>
                           {t('nav.cases' as Parameters<typeof t>[0])}
@@ -735,7 +744,8 @@ const Navbar = () => {
                     <MobileNavLink>
                       <MobileNavLinkText
                         $active={isProfilePage}
-                        onClick={() => setIsMobileProfileSubOpen(prev => !prev)}
+                        aria-expanded={isMobileProfileSubOpen}
+                        {...buttonRoleProps(() => setIsMobileProfileSubOpen(prev => !prev))}
                       >
                         <span style={{ display: 'flex', alignItems: 'center' }}>
                           {t('nav.profile' as Parameters<typeof t>[0])}
@@ -746,8 +756,7 @@ const Navbar = () => {
                             transform: isMobileProfileSubOpen ? 'rotate(180deg)' : 'rotate(0deg)',
                             transition: 'transform 0.2s ease',
                             opacity: 0.6,
-                          }}
-                        />
+                          }} aria-hidden="true" />
                       </MobileNavLinkText>
                     </MobileNavLink>
 
@@ -761,22 +770,20 @@ const Navbar = () => {
                         >
                           <MobileSubmenuLink
                             $active={pathname === '/skills'}
-                            onClick={() => {
-                              router.push('/skills');
-                              setIsMobileOpen(false);
-                            }}
+                            as={Link}
+                            href="/skills"
+                            onClick={() => setIsMobileOpen(false)}
                           >
-                            <FiLayers size={16} />
+                            <FiLayers size={16} aria-hidden="true" />
                             {t('nav.skills' as Parameters<typeof t>[0])}
                           </MobileSubmenuLink>
                           <MobileSubmenuLink
                             $active={pathname === '/cursos'}
-                            onClick={() => {
-                              router.push('/cursos');
-                              setIsMobileOpen(false);
-                            }}
+                            as={Link}
+                            href="/cursos"
+                            onClick={() => setIsMobileOpen(false)}
                           >
-                            <FiAward size={16} />
+                            <FiAward size={16} aria-hidden="true" />
                             {t('nav.courses')}
                           </MobileSubmenuLink>
                         </MobileSubmenuContainer>
@@ -788,10 +795,9 @@ const Navbar = () => {
                     <MobileNavLink>
                       <MobileNavLinkText
                         $active={pathname === '/contato'}
-                        onClick={() => {
-                          router.push('/contato');
-                          setIsMobileOpen(false);
-                        }}
+                        as={Link}
+                        href="/contato"
+                        onClick={() => setIsMobileOpen(false)}
                       >
                         <span style={{ display: 'flex', alignItems: 'center' }}>
                           {t('contact.tag' as Parameters<typeof t>[0])}
@@ -805,33 +811,39 @@ const Navbar = () => {
 
                 <MobileControlCenter>
                   <MobileControlRow>
-                    <ThemeToggleRow onClick={toggleTheme}>
+                    <ThemeToggleRow
+                      {...buttonRoleProps(toggleTheme)}
+                      role="switch"
+                      aria-checked={themeMode === 'dark'}
+                      aria-label={t('settings.theme')}
+                    >
                       <ThemeToggleLabel>
-                        {themeMode === 'light' ? <FiSun size={18} /> : <FiMoon size={18} />}
+                        {themeMode === 'light' ? <FiSun size={18} aria-hidden="true" /> : <FiMoon size={18} aria-hidden="true" />}
                       </ThemeToggleLabel>
                       <Switch active={themeMode === 'dark'} />
                     </ThemeToggleRow>
 
                     <MobileControlCard
                       $interactive
-                      onClick={() => setIsMobileLangOpen(true)}
+                      {...buttonRoleProps(() => setIsMobileLangOpen(true))}
+                      aria-label={t('settings.language')}
                       style={{ justifyContent: 'center' }}
                     >
                       <MobileControlCardLabel style={{ gap: 0 }}>
-                        <FiGlobe size={18} />
+                        <FiGlobe size={18} aria-hidden="true" />
                       </MobileControlCardLabel>
                     </MobileControlCard>
 
                     <MobileControlCard
                       $interactive
-                      onClick={() => {
-                        router.push('/configuracoes');
-                        setIsMobileOpen(false);
-                      }}
+                      as={Link}
+                      href="/configuracoes"
+                      aria-label={t('nav.settings' as Parameters<typeof t>[0])}
+                      onClick={() => setIsMobileOpen(false)}
                       style={{ justifyContent: 'center' }}
                     >
                       <MobileControlCardLabel style={{ gap: 0 }}>
-                        <FiSliders size={18} />
+                        <FiSliders size={18} aria-hidden="true" />
                       </MobileControlCardLabel>
                     </MobileControlCard>
                   </MobileControlRow>
@@ -848,6 +860,11 @@ const Navbar = () => {
                         onClick={() => setIsMobileLangOpen(false)}
                       />
                       <MobileLanguageModal
+                        ref={languageModalRef}
+                        role="dialog"
+                        aria-modal="true"
+                        aria-label={t('settings.language')}
+                        tabIndex={-1}
                         initial={{ opacity: 0, scale: 0.9, x: '-50%', y: '-50%' }}
                         animate={{ opacity: 1, scale: 1, x: '-50%', y: '-50%' }}
                         exit={{ opacity: 0, scale: 0.9, x: '-50%', y: '-50%' }}

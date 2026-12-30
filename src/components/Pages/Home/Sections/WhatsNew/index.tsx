@@ -144,7 +144,7 @@ const WhatsNew = () => {
               <motion.div variants={itemVariants}>
                 <ActionBtn onClick={() => router.push(cfg.ctaPath)}>
                   {t(cfg.ctaKey as Parameters<typeof t>[0])}
-                  <FiArrowRight size={16} />
+                  <FiArrowRight size={16} aria-hidden="true" />
                 </ActionBtn>
               </motion.div>
             </CardContent>
@@ -210,7 +210,7 @@ const WhatsNew = () => {
                       onClick={() => ACTIONS[feat.action!]?.(router)}
                     >
                       {t(feat.ctaKey as Parameters<typeof t>[0])}
-                      <FiArrowRight size={14} />
+                      <FiArrowRight size={14} aria-hidden="true" />
                     </FeatureBtn>
                   )}
                 </FeatureCard>

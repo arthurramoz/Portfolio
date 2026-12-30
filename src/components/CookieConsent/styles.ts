@@ -71,7 +71,7 @@ export const DeclineButton = styled.button`
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s ease-in-out;
+  transition: background-color 0.2s ease-in-out, border-color 0.2s ease-in-out, color 0.2s ease-in-out, box-shadow 0.2s ease-in-out, transform 0.2s ease-in-out, opacity 0.2s ease-in-out;
 
   ${({ theme }) => theme.media.sm} {
     width: 100%;
@@ -88,7 +88,7 @@ export const AcceptButton = styled.button`
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
-  transition: all 0.2s ease-in-out;
+  transition: background-color 0.2s ease-in-out, border-color 0.2s ease-in-out, color 0.2s ease-in-out, box-shadow 0.2s ease-in-out, transform 0.2s ease-in-out, opacity 0.2s ease-in-out;
 
   &:active {
     transform: translateY(0);

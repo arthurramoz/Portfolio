@@ -435,5 +435,7 @@
   "project.qb.courier.desc": "Application livreur : se mettre en ligne pour recevoir des livraisons, accepter ou refuser des commandes et suivre l’itinéraire avec Google Maps ou Waze.",
   "profile.stats.professional": "projets professionnels",
   "profile.stats.production": "en production",
-  "profile.stats.apps": "applications mobiles publiées"
+  "profile.stats.apps": "applications mobiles publiées",
+  "contact.form.openWhatsapp": "Rouvrir WhatsApp",
+  "a11y.skipToContent": "Aller au contenu"
 }

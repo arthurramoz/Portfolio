@@ -435,5 +435,7 @@
   "project.qb.courier.desc": "App del repartidor: conectarse para recibir entregas, aceptar o rechazar pedidos y seguir la ruta con Google Maps o Waze.",
   "profile.stats.professional": "proyectos profesionales",
   "profile.stats.production": "en producción",
-  "profile.stats.apps": "apps móviles publicadas"
+  "profile.stats.apps": "apps móviles publicadas",
+  "contact.form.openWhatsapp": "Abrir WhatsApp de nuevo",
+  "a11y.skipToContent": "Saltar al contenido"
 }

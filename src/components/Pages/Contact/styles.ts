@@ -96,7 +96,7 @@ export const InfoCard = styled(motion.a)`
   -webkit-backdrop-filter: blur(8px);
   border: 1px solid ${({ theme }) => theme.colors.navbarBorder};
   box-shadow: 0 2px 12px ${({ theme }) => theme.colors.navbarShadow};
-  transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+  transition: background-color 0.3s cubic-bezier(0.25, 0.1, 0.25, 1), border-color 0.3s cubic-bezier(0.25, 0.1, 0.25, 1), color 0.3s cubic-bezier(0.25, 0.1, 0.25, 1), box-shadow 0.3s cubic-bezier(0.25, 0.1, 0.25, 1), transform 0.3s cubic-bezier(0.25, 0.1, 0.25, 1), opacity 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
 
   &:hover {
     background: ${({ theme }) => theme.colors.navbarBgHover};
@@ -129,7 +129,7 @@ export const InfoCardIcon = styled.div<{ $color: string }>`
   background: ${({ $color }) => $color}15;
   border: 1px solid ${({ $color }) => $color}25;
   color: ${({ $color }) => $color};
-  transition: all 0.3s ease;
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease, opacity 0.3s ease;
 
   ${InfoCard}:hover & {
     background: ${({ $color }) => $color}25;
@@ -190,7 +190,7 @@ export const InfoCardArrow = styled.div`
   background: ${({ theme }) => theme.colors.navbarLinkBgHover};
   color: ${({ theme }) => theme.colors.text};
   flex-shrink: 0;
-  transition: all 0.3s ease;
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease, opacity 0.3s ease;
 
   ${InfoCard}:hover & {
     background: ${({ theme }) => theme.colors.primary1};
@@ -272,21 +272,21 @@ export const FormInput = styled.input`
   font-size: 1rem;
   font-family: inherit;
   outline: none;
-  transition: all 0.3s ease;
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease, opacity 0.3s ease;
 
   &::placeholder {
     color: ${({ theme }) => theme.colors.text};
     opacity: 0.6;
   }
 
-  &:focus {
+  &:focus-visible {
     border-color: ${({ theme }) => theme.colors.primary1};
     box-shadow: 0 0 0 3px ${({ theme }) => theme.colors.primary1}18;
   }
 
   ${({ theme }) => theme.media.md} {
     padding: 14px 18px;
-    font-size: 0.95rem;
+    font-size: 1rem;
     border-radius: 10px;
   }
 `;
@@ -303,21 +303,21 @@ export const FormTextarea = styled.textarea`
   font-family: inherit;
   outline: none;
   resize: vertical;
-  transition: all 0.3s ease;
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease, opacity 0.3s ease;
 
   &::placeholder {
     color: ${({ theme }) => theme.colors.text};
     opacity: 0.6;
   }
 
-  &:focus {
+  &:focus-visible {
     border-color: ${({ theme }) => theme.colors.primary1};
     box-shadow: 0 0 0 3px ${({ theme }) => theme.colors.primary1}18;
   }
 
   ${({ theme }) => theme.media.md} {
     padding: 14px 18px;
-    font-size: 0.95rem;
+    font-size: 1rem;
     min-height: 120px;
     border-radius: 10px;
   }
@@ -342,7 +342,7 @@ export const FormButton = styled(motion.button)`
   );
   background-size: 200% 200%;
   animation: ${shimmer} 3s ease-in-out infinite;
-  transition: all 0.3s ease;
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease, opacity 0.3s ease;
   box-shadow: 0 4px 16px ${({ theme }) => theme.colors.primary1}30;
 
   &:hover {
@@ -415,4 +415,11 @@ export const SuccessText = styled.p`
   ${({ theme }) => theme.media.md} {
     font-size: 0.95rem;
   }
+`;
+
+/** Caso o navegador bloqueie a nova aba, o visitante abre o WhatsApp por aqui */
+export const WhatsAppFallback = styled.a`
+  font-size: 1rem;
+  font-weight: 700;
+  color: ${({ theme }) => theme.colors.accentText};
 `;

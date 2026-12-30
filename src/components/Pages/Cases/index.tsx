@@ -1,5 +1,6 @@
 'use client';
 
+
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { FiChevronDown, FiAlertCircle, FiCpu, FiTrendingUp } from 'react-icons/fi';
@@ -122,6 +123,7 @@ const CasesPage = () => {
               $accentColor={cs.accentColor}
               variants={cardVariants}
             >
+              {/* Atalho de clique; o controle acessível é o ExpandButton abaixo */}
               <CaseHeader onClick={() => toggleExpand(cs.id)}>
                 <CaseHeaderTop>
                   <CaseIconWrap $accentColor={cs.accentColor}>
@@ -172,6 +174,7 @@ const CasesPage = () => {
               <AnimatePresence initial={false}>
                 {isExpanded && (
                   <CaseBody
+                    id={`case-${cs.id}`}
                     initial={{ height: 0, opacity: 0 }}
                     animate={{ height: 'auto', opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}
@@ -213,6 +216,8 @@ const CasesPage = () => {
               <ExpandButton
                 $accentColor={cs.accentColor}
                 onClick={() => toggleExpand(cs.id)}
+                aria-expanded={isExpanded}
+                aria-controls={`case-${cs.id}`}
               >
                 <span>
                   {isExpanded
@@ -223,8 +228,7 @@ const CasesPage = () => {
                   size={18}
                   style={{
                     transform: isExpanded ? 'rotate(180deg)' : 'rotate(0deg)',
-                  }}
-                />
+                  }} aria-hidden="true" />
               </ExpandButton>
             </CaseCard>
           );

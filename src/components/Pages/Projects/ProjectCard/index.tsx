@@ -79,7 +79,10 @@ const ProjectCard = ({ project, onOpen, featured, priority }: ProjectCardProps) 
           <img
             src={image}
             alt={project.title}
+            width={1280}
+            height={960}
             loading={priority ? 'eager' : 'lazy'}
+            fetchPriority={priority ? 'high' : 'auto'}
             decoding="async"
           />
         ) : (

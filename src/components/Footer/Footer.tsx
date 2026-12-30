@@ -1,5 +1,8 @@
 'use client';
 
+import { buttonRoleProps } from '@/utils/a11y';
+
+import Link from 'next/link';
 import { useState } from 'react';
 import { PROFESSIONAL_NAME } from '@/config/profile';
 import { useRouter } from 'next/navigation';
@@ -89,20 +92,21 @@ const Footer = () => {
             {t('nav.home')}
           </FooterLink>
 
-          <FooterLink type="button" onClick={() => router.push('/projetos')}>
+          <FooterLink as={Link} href="/projetos">
             {t('nav.projects')}
           </FooterLink>
 
-          <FooterLink type="button" onClick={() => router.push('/jornada')}>
+          <FooterLink as={Link} href="/jornada">
             {t('nav.timeline' as Parameters<typeof t>[0])}
           </FooterLink>
 
-          <FooterLink type="button" onClick={() => router.push('/cases')}>
+          <FooterLink as={Link} href="/cases">
             {t('nav.cases' as Parameters<typeof t>[0])}
           </FooterLink>
 
           <FooterSubLabel
-            onClick={() => setAboutOpen(prev => !prev)}
+            {...buttonRoleProps(() => setAboutOpen(prev => !prev))}
+            aria-expanded={aboutOpen}
             style={{ cursor: 'pointer' }}
           >
             {t('nav.profile' as Parameters<typeof t>[0])} {aboutOpen ? '−' : '+'}
@@ -122,17 +126,17 @@ const Footer = () => {
                   gap: '16px',
                 }}
               >
-                <FooterLink onClick={() => router.push('/skills')}>
+                <FooterLink as={Link} href="/skills">
                   {t('nav.skills' as Parameters<typeof t>[0])}
                 </FooterLink>
-                <FooterLink onClick={() => router.push('/cursos')}>
+                <FooterLink as={Link} href="/cursos">
                   {t('nav.courses')}
                 </FooterLink>
               </motion.div>
             )}
           </AnimatePresence>
 
-          <FooterLink onClick={() => router.push('/contato')}>
+          <FooterLink as={Link} href="/contato">
             {t('nav.cta')}
           </FooterLink>
         </FooterColumn>
@@ -140,11 +144,11 @@ const Footer = () => {
         <FooterColumn>
           <ColumnTitle>{t('footer.contact')}</ColumnTitle>
           <ContactItem>
-            <FiMail size={15} />
+            <FiMail size={15} aria-hidden="true" />
             arthurmoreiraramosdev@gmail.com
           </ContactItem>
           <ContactItem>
-            <FiPhone size={15} />
+            <FiPhone size={15} aria-hidden="true" />
             (11) 94100-6962
           </ContactItem>
         </FooterColumn>
@@ -162,7 +166,7 @@ const Footer = () => {
               </VersionItem>
             ))}
           </VersionList>
-          <FooterLink onClick={() => router.push('/changelog')}>
+          <FooterLink as={Link} href="/changelog">
             {t('footer.changelog.viewAll')}
           </FooterLink>
         </FooterColumn>

@@ -122,7 +122,7 @@ export const TabButton = styled.button<TabButtonProps>`
   font-weight: 600;
   border: none;
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease, opacity 0.25s ease;
   color: ${({ $active, theme }) =>
     $active ? '#fff' : theme.colors.navbarLinkInactive};
   background: ${({ $active, theme }) =>
@@ -221,7 +221,7 @@ export const SocialLink = styled.a`
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.25s ease;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease, opacity 0.25s ease;
   opacity: 0.6;
 `;
 

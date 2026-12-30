@@ -5,6 +5,8 @@ import { createContext, useContext, useEffect, useState, ReactNode } from 'react
 interface AccessibilityContextData {
   largeText: boolean;
   reduceAnimations: boolean;
+  /** Toggle do site OU prefers-reduced-motion do sistema */
+  motionReduced: boolean;
   toggleLargeText: () => void;
   toggleReduceAnimations: () => void;
 }
@@ -15,6 +17,15 @@ export const AccessibilityProvider = ({ children }: { children: ReactNode }) => 
   const [largeText, setLargeText] = useState(false);
   const [reduceAnimations, setReduceAnimations] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const [systemReduced, setSystemReduced] = useState(false);
+
+  useEffect(() => {
+    const query = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => setSystemReduced(query.matches);
+    update();
+    query.addEventListener('change', update);
+    return () => query.removeEventListener('change', update);
+  }, []);
 
   useEffect(() => {
     setMounted(true);
@@ -47,7 +58,13 @@ export const AccessibilityProvider = ({ children }: { children: ReactNode }) => 
 
   return (
     <AccessibilityContext.Provider
-      value={{ largeText, reduceAnimations, toggleLargeText, toggleReduceAnimations }}
+      value={{
+        largeText,
+        reduceAnimations,
+        motionReduced: reduceAnimations || systemReduced,
+        toggleLargeText,
+        toggleReduceAnimations,
+      }}
     >
       {children}
     </AccessibilityContext.Provider>

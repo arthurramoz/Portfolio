@@ -69,7 +69,8 @@ const itemVariants = {
 };
 
 const GitHub = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const numberFormat = new Intl.NumberFormat(language);
   const { commits } = useGitHubCommits();
 
   const [contributions, setContributions] = useState<ContributionDay[]>([]);
@@ -172,7 +173,7 @@ const GitHub = () => {
                 rel="noopener noreferrer"
               >
                 {t('github.viewProfile' as Parameters<typeof t>[0])}
-                <FiExternalLink size={13} />
+                <FiExternalLink size={13} aria-hidden="true" />
               </ProfileLink>
             </CardHeader>
 
@@ -186,7 +187,7 @@ const GitHub = () => {
                 </StatLabel>
               </StatBox>
               <StatBox>
-                <StatValue>{yearlyTotal.toLocaleString() || '...'}</StatValue>
+                <StatValue>{numberFormat.format(yearlyTotal) || '…'}</StatValue>
                 <StatLabel>
                   {t('github.lastYear' as Parameters<typeof t>[0])}
                 </StatLabel>
@@ -206,7 +207,7 @@ const GitHub = () => {
                 </GraphLabel>
                 {!graphLoading && (
                   <GraphCount>
-                    {yearlyTotal.toLocaleString()}{' '}
+                    {numberFormat.format(yearlyTotal)}{' '}
                     {t('github.inLastYear' as Parameters<typeof t>[0])}
                   </GraphCount>
                 )}

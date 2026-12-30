@@ -110,7 +110,7 @@ const SettingsPage = () => {
       >
         <RedirectLeft>
           <RedirectIconWrap>
-            {themeMode === 'dark' ? <FiMoon size={20} /> : <FiSun size={20} />}
+            {themeMode === 'dark' ? <FiMoon size={20} aria-hidden="true" /> : <FiSun size={20} aria-hidden="true" />}
           </RedirectIconWrap>
           <RedirectInfo>
             <RedirectTitle>{t('settings.theme')}</RedirectTitle>
@@ -134,7 +134,7 @@ const SettingsPage = () => {
       >
         <RedirectLeft>
           <RedirectIconWrap>
-            <FiMousePointer size={20} />
+            <FiMousePointer size={20} aria-hidden="true" />
           </RedirectIconWrap>
           <RedirectInfo>
             <RedirectTitle>{t('settings.cursor' as Parameters<typeof t>[0])}</RedirectTitle>
@@ -157,7 +157,7 @@ const SettingsPage = () => {
       >
         <LangCardHeader onClick={() => setLangOpen(o => !o)} id="settings-language-toggle">
           <RedirectLeft>
-            <RedirectIconWrap><FiGlobe size={20} /></RedirectIconWrap>
+            <RedirectIconWrap><FiGlobe size={20} aria-hidden="true" /></RedirectIconWrap>
             <RedirectInfo>
               <RedirectTitle>{t('settings.language')}</RedirectTitle>
               <RedirectDesc>
@@ -166,7 +166,7 @@ const SettingsPage = () => {
             </RedirectInfo>
           </RedirectLeft>
           <LangChevron $open={langOpen}>
-            <FiChevronDown size={18} />
+            <FiChevronDown size={18} aria-hidden="true" />
           </LangChevron>
         </LangCardHeader>
 
@@ -211,13 +211,13 @@ const SettingsPage = () => {
         id="settings-changelog-redirect"
       >
         <RedirectLeft>
-          <RedirectIconWrap><FiGitBranch size={20} /></RedirectIconWrap>
+          <RedirectIconWrap><FiGitBranch size={20} aria-hidden="true" /></RedirectIconWrap>
           <RedirectInfo>
             <RedirectTitle>{t('settings.versions.title')}</RedirectTitle>
             <RedirectDesc>{t('changelog.description')}</RedirectDesc>
           </RedirectInfo>
         </RedirectLeft>
-        <RedirectArrow><FiArrowRight size={18} /></RedirectArrow>
+        <RedirectArrow><FiArrowRight size={18} aria-hidden="true" /></RedirectArrow>
       </DirectRedirectCard>
 
       <DirectRedirectCard
@@ -229,13 +229,13 @@ const SettingsPage = () => {
         id="settings-wip-redirect"
       >
         <RedirectLeft>
-          <RedirectIconWrap><FiCode size={20} /></RedirectIconWrap>
+          <RedirectIconWrap><FiCode size={20} aria-hidden="true" /></RedirectIconWrap>
           <RedirectInfo>
             <RedirectTitle>{t('settings.wip.title')}</RedirectTitle>
             <RedirectDesc>{t('settings.wip.desc')}</RedirectDesc>
           </RedirectInfo>
         </RedirectLeft>
-        <RedirectArrow><FiArrowRight size={18} /></RedirectArrow>
+        <RedirectArrow><FiArrowRight size={18} aria-hidden="true" /></RedirectArrow>
       </DirectRedirectCard>
     </SettingsPageWrapper>
   );

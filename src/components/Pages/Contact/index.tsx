@@ -31,6 +31,7 @@ import {
   FormGroup,
   FormInput,
   FormTextarea,
+  WhatsAppFallback,
   FormButton,
   SuccessMessage,
   SuccessIcon,
@@ -98,6 +99,7 @@ const Contact = () => {
     message: '',
   });
   const [status, setStatus] = useState<'idle' | 'sending' | 'success'>('idle');
+  const [whatsappLink, setWhatsappLink] = useState('');
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -136,7 +138,8 @@ const Contact = () => {
     const text = `${intro}\n\n${nameLabel}: ${formState.name}\n${messageLabel}: ${formState.message}`;
     const whatsappUrl = `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
 
-    window.open(whatsappUrl, '_blank');
+    setWhatsappLink(whatsappUrl);
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
 
     setStatus('success');
     setFormState({ name: '', message: '' });
@@ -200,7 +203,7 @@ const Contact = () => {
                     </InfoCardValue>
                   </InfoCardContent>
                   <InfoCardArrow>
-                    <FiArrowUpRight size={16} />
+                    <FiArrowUpRight size={16} aria-hidden="true" />
                   </InfoCardArrow>
                 </InfoCard>
               );
@@ -232,11 +235,16 @@ const Contact = () => {
                     delay: 0.15,
                   }}
                 >
-                  <FiCheck size={32} />
+                  <FiCheck size={32} aria-hidden="true" />
                 </SuccessIcon>
-                <SuccessText>
+                <SuccessText role="status" aria-live="polite">
                   {t('contact.form.success' as Parameters<typeof t>[0])}
                 </SuccessText>
+                {whatsappLink && (
+                  <WhatsAppFallback href={whatsappLink} target="_blank" rel="noopener noreferrer">
+                    {t('contact.form.openWhatsapp' as Parameters<typeof t>[0])}
+                  </WhatsAppFallback>
+                )}
                 <FormButton
                   onClick={handleReset}
                   whileHover={{ scale: 1.02 }}
@@ -319,7 +327,7 @@ const Contact = () => {
                       ) : (
                         <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
                           {t('contact.form.submit' as Parameters<typeof t>[0])}
-                          <FiSend size={16} />
+                          <FiSend size={16} aria-hidden="true" />
                         </span>
                       )}
                     </FormButton>

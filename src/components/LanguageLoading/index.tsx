@@ -20,7 +20,7 @@ const LanguageLoading = () => {
         >
           <LoadingContent>
             <IconWrapper>
-              <FiGlobe size={28} />
+              <FiGlobe size={28} aria-hidden="true" />
             </IconWrapper>
             <Spinner />
             <LoadingLabel>Translating…</LoadingLabel>

@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useCallback } from 'react';
+import { useEffect } from 'react';
+import { useFocusTrap } from '@/hooks/useFocusTrap';
 import { AnimatePresence } from 'motion/react';
 import { FiDownload, FiX, FiFileText } from 'react-icons/fi';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -37,27 +38,18 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 export const ResumeModal = ({ isOpen, onClose }: ResumeModalProps) => {
   const { t, language } = useLanguage();
 
-  const handleKeyDown = useCallback(
-    (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        onClose();
-      }
-    },
-    [onClose],
-  );
+  const dialogRef = useFocusTrap<HTMLDivElement>(isOpen, onClose);
 
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isOpen) return undefined;
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    document.addEventListener('keydown', handleKeyDown);
 
     return () => {
       document.body.style.overflow = previousOverflow;
-      document.removeEventListener('keydown', handleKeyDown);
     };
-  }, [isOpen, handleKeyDown]);
+  }, [isOpen]);
 
   const getSubtitle = () => {
     switch (language) {
@@ -116,11 +108,13 @@ export const ResumeModal = ({ isOpen, onClose }: ResumeModalProps) => {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
           onClick={onClose}
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="resume-modal-title"
         >
           <ModalContainer
+            ref={dialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="resume-modal-title"
+            tabIndex={-1}
             initial={{ opacity: 0, y: 30, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 30, scale: 0.96 }}
@@ -133,7 +127,7 @@ export const ResumeModal = ({ isOpen, onClose }: ResumeModalProps) => {
               <HeaderContent>
                 <HeaderTitleRow>
                   <HeaderIconWrap aria-hidden="true">
-                    <FiFileText size={18} />
+                    <FiFileText size={18} aria-hidden="true" />
                   </HeaderIconWrap>
                   <ModalTitle id="resume-modal-title">
                     {t('hero.btn.resume' as TranslationKey)}
@@ -148,7 +142,7 @@ export const ResumeModal = ({ isOpen, onClose }: ResumeModalProps) => {
                 aria-label="Fechar modal"
                 title="Fechar"
               >
-                <FiX size={18} />
+                <FiX size={18} aria-hidden="true" />
               </CloseButton>
             </ModalHeader>
 

@@ -168,7 +168,7 @@ const TimelinePage = () => {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.45, delay: 0.2, ease: EASE }}
         >
-          <FiChevronDown size={18} />
+          <FiChevronDown size={18} aria-hidden="true" />
         </SpineTop>
 
         <SpineRail />

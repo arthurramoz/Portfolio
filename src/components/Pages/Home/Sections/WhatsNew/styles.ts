@@ -142,7 +142,7 @@ export const ActionBtn = styled.button`
   font-weight: 700;
   cursor: pointer;
   box-shadow: 0 4px 16px rgba(15, 23, 42, 0.25);
-  transition: all 0.25s ease;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease, opacity 0.25s ease;
 
   &:hover {
     background: #1e293b;
@@ -452,7 +452,7 @@ export const FeatureBtn = styled.button`
   cursor: pointer;
   margin-top: 6px;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
-  transition: all 0.25s cubic-bezier(0.25, 0.1, 0.25, 1);
+  transition: background-color 0.25s cubic-bezier(0.25, 0.1, 0.25, 1), border-color 0.25s cubic-bezier(0.25, 0.1, 0.25, 1), color 0.25s cubic-bezier(0.25, 0.1, 0.25, 1), box-shadow 0.25s cubic-bezier(0.25, 0.1, 0.25, 1), transform 0.25s cubic-bezier(0.25, 0.1, 0.25, 1), opacity 0.25s cubic-bezier(0.25, 0.1, 0.25, 1);
 
   &:hover {
     background: #0f172a;

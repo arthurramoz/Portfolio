@@ -201,8 +201,7 @@ const CoursesPage = () => {
                     transform: platformsOpen
                       ? 'rotate(180deg)'
                       : 'rotate(0deg)',
-                  }}
-                />
+                  }} aria-hidden="true" />
               </FilterLabel>
               <AnimatePresence>
                 {platformsOpen && (
@@ -249,8 +248,7 @@ const CoursesPage = () => {
                   size={14}
                   style={{
                     transform: skillsOpen ? 'rotate(180deg)' : 'rotate(0deg)',
-                  }}
-                />
+                  }} aria-hidden="true" />
               </FilterLabel>
               <AnimatePresence>
                 {skillsOpen && (
@@ -314,7 +312,7 @@ const CoursesPage = () => {
                           target="_blank"
                           rel="noopener noreferrer"
                         >
-                          <FiLinkedin size={15} />
+                          <FiLinkedin size={15} aria-hidden="true" />
                         </a>
                       </CourseTitle>
                       <CourseMeta>

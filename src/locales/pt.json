@@ -435,5 +435,7 @@
   "project.qb.courier.desc": "App do entregador: ficar online para receber entregas, aceitar ou recusar pedidos e seguir a rota pelo Google Maps ou Waze.",
   "profile.stats.professional": "projetos profissionais",
   "profile.stats.production": "em produção",
-  "profile.stats.apps": "apps mobile publicados"
+  "profile.stats.apps": "apps mobile publicados",
+  "contact.form.openWhatsapp": "Abrir o WhatsApp novamente",
+  "a11y.skipToContent": "Pular para o conteúdo"
 }

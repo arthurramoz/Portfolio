@@ -218,7 +218,7 @@ export const Tag = styled(motion.span)`
   border: 1px solid rgba(255, 255, 255, 0.08);
   color: rgba(255, 255, 255, 0.55);
   backdrop-filter: blur(8px);
-  transition: all 0.3s ease;
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease, opacity 0.3s ease;
 `;
 
 const floatAnimations = [float1, float2, float3];

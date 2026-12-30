@@ -39,7 +39,7 @@ const Pagination = ({ currentPage, totalPages, onPageChange }: PaginationProps) 
         disabled={currentPage === 1}
         onClick={() => onPageChange(currentPage - 1)}
       >
-        <FiChevronLeft size={18} />
+        <FiChevronLeft size={18} aria-hidden="true" />
       </NavButton>
 
       {visiblePages[0] > 1 && (
@@ -85,7 +85,7 @@ const Pagination = ({ currentPage, totalPages, onPageChange }: PaginationProps) 
         disabled={currentPage === totalPages}
         onClick={() => onPageChange(currentPage + 1)}
       >
-        <FiChevronRight size={18} />
+        <FiChevronRight size={18} aria-hidden="true" />
       </NavButton>
     </PaginationContainer>
   );

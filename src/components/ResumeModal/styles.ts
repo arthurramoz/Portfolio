@@ -125,7 +125,7 @@ export const CloseButton = styled.button`
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
   flex-shrink: 0;
 
   &:hover {
@@ -154,7 +154,7 @@ export const OptionCard = styled.a`
   text-decoration: none;
   background: ${({ theme }) => theme.colors.navbarBg};
   border: 1px solid ${({ theme }) => theme.colors.navbarBorder};
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   box-shadow: 0 2px 10px ${({ theme }) => theme.colors.navbarShadow};
   cursor: pointer;
 
@@ -218,7 +218,7 @@ export const DownloadPill = styled.span`
   font-size: 0.8rem;
   font-weight: 700;
   flex-shrink: 0;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
 
   ${OptionCard}:hover & {
     background: ${({ theme }) => theme.colors.primary1};

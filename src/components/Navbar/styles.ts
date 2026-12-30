@@ -178,7 +178,7 @@ export const HamburgerButton = styled.button`
   background: transparent;
   color: ${({ theme }) => theme.colors.navbarLinkActive};
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease, opacity 0.25s ease;
 
   &:hover {
     background: ${({ theme }) => theme.colors.navbarLinkBgHover};
@@ -287,7 +287,7 @@ export const MobileDrawerClose = styled.button`
   background: rgba(255, 255, 255, 0.06);
   color: ${({ theme }) => theme.colors.navbarLinkActive};
   cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 
   &:hover {
@@ -375,7 +375,7 @@ export const MobileSubmenuLink = styled.button<{ $active?: boolean }>`
   cursor: pointer;
   text-align: left;
   border-radius: 10px;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 
   &:hover {
     background: rgba(255, 255, 255, 0.08);
@@ -413,7 +413,7 @@ export const MobileControlCard = styled.div<{ $interactive?: boolean }>`
   align-items: center;
   justify-content: space-between;
   cursor: ${({ $interactive }) => ($interactive ? 'pointer' : 'default')};
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 
   &:hover {
     background: rgba(255, 255, 255, 0.08);
@@ -493,7 +493,7 @@ export const ThemeToggleRow = styled.div`
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid ${({ theme }) => theme.colors.navbarBorder}30;
   cursor: pointer;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 
   &:hover {
     background: rgba(255, 255, 255, 0.08);
@@ -530,7 +530,7 @@ export const SettingsButton = styled.button`
   background: transparent;
   color: ${({ theme }) => theme.colors.navbarLinkInactive};
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease, opacity 0.25s ease;
 
   &:hover {
     color: ${({ theme }) => theme.colors.navbarLinkActive};
@@ -587,7 +587,7 @@ export const ProjectsDropdownItem = styled.button<ProjectItemProps>`
   box-shadow: ${({ $active, theme }) =>
     $active ? `inset 0 0 0 1px ${theme.colors.primary1}33` : 'none'};
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
   text-align: left;
 
   &::after {
@@ -602,7 +602,7 @@ export const ProjectsDropdownItem = styled.button<ProjectItemProps>`
     box-shadow: 0 0 8px ${({ theme }) => theme.colors.primary1}99;
     opacity: ${({ $active }) => ($active ? 1 : 0)};
     transform: translateY(-50%) scale(${({ $active }) => ($active ? 1 : 0.4)});
-    transition: all 0.2s ease;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
   }
 
   &:hover {
@@ -625,7 +625,7 @@ export const ProjectsDropdownIcon = styled.div<ProjectItemProps>`
       : `${theme.colors.navbarLinkBgHover}`};
   color: ${({ $active, theme }) =>
     $active ? theme.colors.primary1 : theme.colors.navbarLinkInactive};
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
 
   ${ProjectsDropdownItem}:hover & {
     background: linear-gradient(
@@ -700,7 +700,7 @@ export const SettingsItem = styled.button`
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
   text-align: left;
 
   &:hover {
@@ -718,7 +718,7 @@ export const SettingsItemIcon = styled.div`
   flex-shrink: 0;
   background: ${({ theme }) => theme.colors.navbarLinkBgHover};
   color: ${({ theme }) => theme.colors.navbarLinkInactive};
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
 
   ${SettingsItem}:hover & {
     background: linear-gradient(
@@ -794,7 +794,7 @@ export const LanguageSubmenu = styled.div`
   opacity: 0;
   visibility: hidden;
   transform: translateX(8px);
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
   z-index: 110;
 
   &::after {
@@ -841,7 +841,7 @@ export const LanguageOption = styled.button<LanguageOptionProps>`
   font-size: 13px;
   font-weight: ${({ $active }) => ($active ? 600 : 500)};
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
   text-align: left;
 
   &:hover {
@@ -866,7 +866,7 @@ export const PortfolioSubmenu = styled.div`
   opacity: 0;
   visibility: hidden;
   transform: translateX(6px);
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
   z-index: 110;
 
   &::before {

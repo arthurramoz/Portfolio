@@ -435,5 +435,7 @@
   "project.qb.courier.desc": "Приложение курьера: выход на линию для получения доставок, принятие или отклонение заказов и маршрут через Google Maps или Waze.",
   "profile.stats.professional": "коммерческих проектов",
   "profile.stats.production": "в продакшене",
-  "profile.stats.apps": "опубликованных мобильных приложения"
+  "profile.stats.apps": "опубликованных мобильных приложения",
+  "contact.form.openWhatsapp": "Открыть WhatsApp снова",
+  "a11y.skipToContent": "Перейти к содержимому"
 }

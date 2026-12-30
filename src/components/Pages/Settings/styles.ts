@@ -192,7 +192,7 @@ export const LanguageCard = styled.button<{ $active: boolean }>`
   background: ${({ $active, theme }) =>
     $active ? `${theme.colors.primary1}12` : 'transparent'};
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
   text-align: left;
 
   &:hover {
@@ -333,7 +333,7 @@ export const RedirectCard = styled.button`
   border: 1.5px solid ${({ theme }) => theme.colors.navbarBorder};
   background: transparent;
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease, opacity 0.25s ease;
   text-align: left;
   gap: 16px;
 

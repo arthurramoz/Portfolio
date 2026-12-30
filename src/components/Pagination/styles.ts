@@ -28,7 +28,7 @@ export const PageButton = styled.button<{ $active: boolean }>`
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
 
   &:hover:not(:disabled) {
     border-color: ${({ theme }) => theme.colors.primary1};
@@ -61,7 +61,7 @@ export const NavButton = styled.button`
   color: ${({ theme }) => theme.colors.text};
   font-size: 16px;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
 
   &:hover:not(:disabled) {
     border-color: ${({ theme }) => theme.colors.primary1};

@@ -20,27 +20,27 @@ import CookieConsent from '@/components/CookieConsent';
 import LanguageLoading from '@/components/LanguageLoading';
 
 const InnerLayout = ({ children }: PropsWithChildren) => {
-  const { reduceAnimations } = useAccessibility();
+  const { reduceAnimations, motionReduced } = useAccessibility();
   const { cursorMode } = useCursor();
 
   useEffect(() => {
-    if (reduceAnimations) {
+    if (motionReduced) {
       document.documentElement.classList.remove('modern-cursor');
     } else if (cursorMode === 'modern') {
       document.documentElement.classList.add('modern-cursor');
     }
-  }, [reduceAnimations, cursorMode]);
+  }, [motionReduced, cursorMode]);
 
   return (
-    <MotionConfig reducedMotion={reduceAnimations ? 'always' : 'never'}>
+    <MotionConfig reducedMotion={reduceAnimations ? 'always' : 'user'}>
       <GlobalStyle />
       <NextNProgress
         color={lightTheme.colors.primary1}
         options={{ easing: 'ease', speed: 500 }}
       />
-      {!reduceAnimations && <CustomCursor />}
+      {!motionReduced && <CustomCursor />}
       <div style={{ position: 'relative', minHeight: '100vh' }}>
-        {!reduceAnimations && <CursorGlow />}
+        {!motionReduced && <CursorGlow />}
         {children}
       </div>
       <AccessibilityWidget />

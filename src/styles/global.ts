@@ -18,6 +18,24 @@ export const GlobalStyle = createGlobalStyle`
     cursor: pointer;
   }
 
+  html {
+    color-scheme: ${({ theme }) => (theme.colors.title === '#f0f0f2' ? 'dark' : 'light')};
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  a, button, [role='button'], [role='switch'], input, textarea, select, label {
+    touch-action: manipulation;
+  }
+
+  /* Âncoras e o link de pular conteúdo não ficam sob a navbar fixa */
+  section[id], main[id] {
+    scroll-margin-top: 112px;
+  }
+
+  main:focus {
+    outline: none;
+  }
+
   /* Cursor customizado so existe com mouse em tela larga */
   @media (hover: hover) and (pointer: fine) and (min-width: 1025px) {
     html.modern-cursor, html.modern-cursor body {

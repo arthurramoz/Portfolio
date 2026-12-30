@@ -77,7 +77,7 @@ const TestimonialsPage = () => {
           transition={{ delay: 0.12, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
         >
           <EmptyIcon>
-            <FiMessageSquare size={28} />
+            <FiMessageSquare size={28} aria-hidden="true" />
           </EmptyIcon>
           <EmptyText>
             {t('testimonials.empty' as Parameters<typeof t>[0])}

@@ -59,7 +59,11 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
     if (savedLanguage && dictionaries[savedLanguage]) {
       targetLang = savedLanguage;
     } else {
-      const nav = navigator.language;
+      const preferred = navigator.languages?.length
+        ? navigator.languages
+        : [navigator.language];
+      const nav =
+        preferred.find(code => /^(pt|en|es|fr|ru)/i.test(code)) ?? preferred[0] ?? 'en';
       if (nav.startsWith('fr')) targetLang = 'fr';
       else if (nav.startsWith('ru')) targetLang = 'ru';
       else if (nav.startsWith('es')) targetLang = 'es';

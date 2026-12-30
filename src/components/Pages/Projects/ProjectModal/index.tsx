@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
+import { useFocusTrap } from '@/hooks/useFocusTrap';
 import { FiClock, FiExternalLink, FiX, FiZap } from 'react-icons/fi';
 import { useLanguage, type DictionaryKeys } from '@/contexts/LanguageContext';
 import type { ProjectItem } from '@/config/projects';
@@ -33,23 +34,15 @@ interface ProjectModalProps {
 const ProjectModal = ({ project, onClose }: ProjectModalProps) => {
   const { t } = useLanguage();
   const tr = (key: string) => t(key as DictionaryKeys);
-  const closeRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useFocusTrap<HTMLDivElement>(true, onClose);
 
   useEffect(() => {
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose();
-    };
-
     const previousOverflow = document.body.style.overflow;
-    document.addEventListener('keydown', handleKeyDown);
     document.body.style.overflow = 'hidden';
-    closeRef.current?.focus();
-
     return () => {
-      document.removeEventListener('keydown', handleKeyDown);
       document.body.style.overflow = previousOverflow;
     };
-  }, [onClose]);
+  }, []);
 
   const galleryLabels = {
     prevLabel: tr('projects.gallery.prev'),
@@ -62,17 +55,22 @@ const ProjectModal = ({ project, onClose }: ProjectModalProps) => {
         if (event.target === event.currentTarget) onClose();
       }}
     >
-      <ModalContent role="dialog" aria-modal="true" aria-label={project.title}>
+      <ModalContent
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label={project.title}
+        tabIndex={-1}
+      >
         <ModalHeader>
           {project.logo && <Logo src={project.logo} alt="" />}
           <ModalTitle>{project.title}</ModalTitle>
           <ModalCloseButton
-            ref={closeRef}
             type="button"
             aria-label={tr('projects.modal.close')}
             onClick={onClose}
           >
-            <FiX size={18} />
+            <FiX size={18} aria-hidden="true" />
           </ModalCloseButton>
         </ModalHeader>
 

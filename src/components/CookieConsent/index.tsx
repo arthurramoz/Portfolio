@@ -76,7 +76,7 @@ const DeclineButton = styled.button`
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s ease-in-out;
+  transition: background-color 0.2s ease-in-out, border-color 0.2s ease-in-out, color 0.2s ease-in-out, box-shadow 0.2s ease-in-out, transform 0.2s ease-in-out, opacity 0.2s ease-in-out;
 
   &:hover {
     background: ${({ theme }) => theme.colors.btnSecondaryBg};
@@ -98,7 +98,7 @@ const AcceptButton = styled.button`
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
-  transition: all 0.2s ease-in-out;
+  transition: background-color 0.2s ease-in-out, border-color 0.2s ease-in-out, color 0.2s ease-in-out, box-shadow 0.2s ease-in-out, transform 0.2s ease-in-out, opacity 0.2s ease-in-out;
   box-shadow: 0 4px 12px ${({ theme }) => theme.colors.primary1}33;
 
   &:hover {

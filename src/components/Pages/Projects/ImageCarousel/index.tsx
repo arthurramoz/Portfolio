@@ -76,14 +76,14 @@ const ImageCarousel = ({
             aria-label={prevLabel}
             onClick={() => scrollByPage(-1)}
           >
-            <FiChevronLeft size={20} />
+            <FiChevronLeft size={20} aria-hidden="true" />
           </PrevButton>
           <NextButton
             type="button"
             aria-label={nextLabel}
             onClick={() => scrollByPage(1)}
           >
-            <FiChevronRight size={20} />
+            <FiChevronRight size={20} aria-hidden="true" />
           </NextButton>
           {!portrait && (
             <Counter>

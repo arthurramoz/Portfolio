@@ -111,7 +111,7 @@ const UnderDevelopment = () => {
                   <WipDot />
                   {diffDays !== null
                     ? `Faltam ${diffDays} dias`
-                    : 'Calculando...'}
+                    : 'Calculando…'}
                 </WipBadge>
               </motion.div>
 

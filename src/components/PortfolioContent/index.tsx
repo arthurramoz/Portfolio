@@ -4,6 +4,7 @@ import { PropsWithChildren } from 'react';
 import { BlobCenter, BlobLeft, BlobRight, Main } from '@/app/styles';
 import { useAccessibility } from '@/contexts/AccessibilityContext';
 import { useLiteMode } from '@/hooks/useLiteMode';
+import { MAIN_CONTENT_ID } from '@/components/SkipLink';
 
 /**
  * Fundo do portfólio. No desktop, três blobs animados; no celular e com
@@ -12,11 +13,11 @@ import { useLiteMode } from '@/hooks/useLiteMode';
  */
 const PortfolioContent = ({ children }: PropsWithChildren) => {
   const lite = useLiteMode();
-  const { reduceAnimations } = useAccessibility();
-  const showBlobs = !lite && !reduceAnimations;
+  const { motionReduced } = useAccessibility();
+  const showBlobs = !lite && !motionReduced;
 
   return (
-    <Main>
+    <Main id={MAIN_CONTENT_ID} tabIndex={-1}>
       {showBlobs && (
         <>
           <BlobLeft

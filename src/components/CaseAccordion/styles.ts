@@ -70,7 +70,6 @@ export const Toggle = styled.span<{ $open: boolean }>`
 `;
 
 export const Panels = styled.div`
-  overflow: hidden;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
@@ -82,13 +81,13 @@ export const Panels = styled.div`
 `;
 
 export const Panel = styled.section`
-  margin-bottom: 26px;
   padding: 26px;
   border-radius: 22px;
   background: ${({ theme }) => theme.colors.cardBg};
   color: ${({ theme }) => theme.colors.title};
   transition: transform 0.6s ${CSS_SPRING};
 
+  h3,
   h4 {
     margin-bottom: 8px;
     font-size: ${({ theme }) => theme.fontSizes.h5};
@@ -112,16 +111,72 @@ export const Panel = styled.section`
   }
 
   ${({ theme }) => theme.media.tablet} {
-    margin-bottom: 0;
     padding: 20px;
-
-    &:last-child {
-      margin-bottom: 22px;
-    }
   }
 `;
 
-export const PanelsClip = styled.div<{ $open: boolean }>`
+export const Body = styled.div`
+  overflow: hidden;
+
+  > :last-child {
+    margin-bottom: 26px;
+  }
+`;
+
+export const Domain = styled.span`
+  display: block;
+  margin-bottom: 6px;
+  font-size: ${({ theme }) => theme.fontSizes.body};
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: ${({ theme }) => theme.colors.accentText};
+`;
+
+export const Summary = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px 56px;
+  margin-bottom: 28px;
+
+  > p {
+    max-width: 44ch;
+    font-size: ${({ theme }) => theme.fontSizes.h5};
+    font-weight: 500;
+    line-height: 1.45;
+  }
+`;
+
+export const Metrics = styled.dl`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 40px;
+
+  dt {
+    font-size: ${({ theme }) => theme.fontSizes.small};
+    color: ${({ theme }) => theme.colors.subtitle};
+  }
+
+  dd {
+    font-size: ${({ theme }) => theme.fontSizes.h5};
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+`;
+
+export const Technologies = styled.ul`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin-top: 20px;
+  list-style: none;
+  font-size: ${({ theme }) => theme.fontSizes.body};
+  font-weight: 600;
+  color: ${({ theme }) => theme.colors.subtitle};
+`;
+
+export const Clip = styled.div<{ $open: boolean }>`
   display: grid;
   grid-template-rows: ${({ $open }) => ($open ? '1fr' : '0fr')};
   visibility: ${({ $open }) => ($open ? 'visible' : 'hidden')};

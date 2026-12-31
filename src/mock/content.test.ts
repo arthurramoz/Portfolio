@@ -11,7 +11,6 @@ import {
   getCaseStudies,
   getCourses,
   getSkills,
-  getTestimonials,
   getTimeline,
   getVersions,
 } from '@/services/content.service';
@@ -52,7 +51,6 @@ describe('traduções', () => {
       getCaseStudies(),
       getTimeline(),
       getSkills(),
-      getTestimonials(),
     ]);
     const used = Array.from(
       JSON.stringify(data).matchAll(/"\w*Key":"([^"]+)"/g),

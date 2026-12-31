@@ -4,11 +4,6 @@ import CaseStudies from './Sections/Cases';
 import Journey from './Sections/Journey';
 import Orbit from './Sections/Orbit';
 
-vi.stubGlobal(
-  'ResizeObserver',
-  vi.fn(() => ({ observe: vi.fn(), disconnect: vi.fn() })),
-);
-
 describe('órbita da home', () => {
   it('cada projeto é um link com nome que abre os detalhes ali mesmo', async () => {
     const { user } = renderApp(<Orbit />);

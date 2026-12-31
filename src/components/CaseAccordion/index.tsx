@@ -5,12 +5,17 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { SPRING_POP } from '@/styles/motion';
 import type { CaseStudy } from '@/types/content';
 import {
+  Body,
   Case,
   CaseButton,
   CaseHeading,
+  Clip,
+  Domain,
+  Metrics,
   Panel,
   Panels,
-  PanelsClip,
+  Summary,
+  Technologies,
   Toggle,
 } from './styles';
 
@@ -24,16 +29,19 @@ interface CaseAccordionProps {
   study: CaseStudy;
   fromRight?: boolean;
   defaultOpen?: boolean;
+  detailed?: boolean;
 }
 
 const CaseAccordion = ({
   study,
   fromRight = false,
   defaultOpen = false,
+  detailed = false,
 }: CaseAccordionProps) => {
   const { t } = useLanguage();
   const [open, setOpen] = useState(defaultOpen);
   const panelId = useId();
+  const PartTitle = detailed ? 'h3' : 'h4';
 
   return (
     <Case
@@ -42,28 +50,53 @@ const CaseAccordion = ({
       viewport={{ once: true }}
       transition={SPRING_POP}
     >
-      <CaseHeading>
+      <CaseHeading as={detailed ? 'h2' : 'h3'}>
         <CaseButton
           type="button"
           aria-expanded={open}
           aria-controls={panelId}
           onClick={() => setOpen(previous => !previous)}
         >
-          {t(study.titleKey)}
+          <span>
+            {detailed && <Domain>{t(study.domainKey)}</Domain>}
+            {t(study.titleKey)}
+          </span>
           <Toggle $open={open} aria-hidden="true" />
         </CaseButton>
       </CaseHeading>
 
-      <PanelsClip id={panelId} $open={open}>
-        <Panels>
-          {PARTS.map(({ labelKey, textKey }) => (
-            <Panel key={labelKey}>
-              <h4>{t(labelKey)}</h4>
-              <p>{t(study[textKey])}</p>
-            </Panel>
-          ))}
-        </Panels>
-      </PanelsClip>
+      <Clip id={panelId} $open={open}>
+        <Body>
+          {detailed && (
+            <Summary>
+              <p>{t(study.summaryKey)}</p>
+              <Metrics>
+                {study.metrics.map(({ labelKey, valueKey }) => (
+                  <div key={labelKey}>
+                    <dt>{t(labelKey)}</dt>
+                    <dd>{t(valueKey)}</dd>
+                  </div>
+                ))}
+              </Metrics>
+            </Summary>
+          )}
+          <Panels>
+            {PARTS.map(({ labelKey, textKey }) => (
+              <Panel key={labelKey}>
+                <PartTitle>{t(labelKey)}</PartTitle>
+                <p>{t(study[textKey])}</p>
+              </Panel>
+            ))}
+          </Panels>
+          {detailed && (
+            <Technologies>
+              {study.tags.map(tag => (
+                <li key={tag}>{tag}</li>
+              ))}
+            </Technologies>
+          )}
+        </Body>
+      </Clip>
     </Case>
   );
 };

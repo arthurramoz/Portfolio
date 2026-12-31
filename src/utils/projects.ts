@@ -32,6 +32,9 @@ const mediaRank = (project: ProjectItem) => {
   return project.images?.length ? 1 : 2;
 };
 
+const isShowcase = ({ featured, cover }: ProjectItem) =>
+  Boolean(featured && cover);
+
 export const groupProjects = (
   projects: ProjectItem[],
   filter: ProjectFilter,
@@ -41,8 +44,8 @@ export const groupProjects = (
     .sort((a, b) => mediaRank(a) - mediaRank(b));
 
   return {
-    featured: visible.filter(project => project.featured),
-    others: visible.filter(project => !project.featured),
+    showcase: visible.filter(isShowcase),
+    others: visible.filter(project => !isShowcase(project)),
   };
 };
 

@@ -1,15 +1,14 @@
 'use client';
 
-import Image from 'next/image';
+import PhotoCircle from '@/components/Portrait';
 import SceneTitle from '@/components/SceneTitle';
-import { getExperienceLabel, PROFESSIONAL_NAME } from '@/config/profile';
+import { getExperienceLabel } from '@/config/profile';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useStillScene } from '@/hooks/useStillScene';
 import { SPRING_POP } from '@/styles/motion';
 import {
   Bio,
   Facts,
-  Photo,
   Portrait,
   Section,
   Stack,
@@ -56,19 +55,7 @@ const About = () => {
           <p>{t('who.bio.p1')}</p>
           <p>{t('about.p1')}</p>
         </Bio>
-        <Photo
-          initial={{ opacity: 0, y: 160, rotate: -6, scale: 0.8 }}
-          whileInView={{ opacity: 1, y: 0, rotate: 0, scale: 1 }}
-          viewport={{ once: true }}
-          transition={SPRING_POP}
-        >
-          <Image
-            src="/me/1.jpg"
-            alt={PROFESSIONAL_NAME}
-            fill
-            sizes="(max-width: 900px) 90vw, 45vw"
-          />
-        </Photo>
+        <PhotoCircle />
       </Portrait>
 
       <Facts>

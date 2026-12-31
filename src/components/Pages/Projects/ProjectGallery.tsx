@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import Pill from '@/components/Pill';
 import { PROJECT_FILTERS, type ProjectFilter } from '@/config/projects';
 import { useLanguage } from '@/contexts/LanguageContext';
 import type { ProjectItem } from '@/types/project';
@@ -9,38 +10,38 @@ import {
   findProjectByName,
   groupProjects,
 } from '@/utils/projects';
-import ProjectCard from './ProjectCard';
 import ProjectModal from './ProjectModal';
-import {
-  FilterBar,
-  FilterButton,
-  ProjectsGrid,
-  Section,
-  SectionLabel,
-} from './styles';
+import ProjectRow from './ProjectRow';
+import ProjectStack from './ProjectStack';
+import { FilterBar, List, SectionTitle } from './styles';
 
-const PRIORITY_CARDS = 3;
+interface Selection {
+  project: ProjectItem;
+  origin?: HTMLElement;
+}
 
 const ProjectGallery = ({ projects }: { projects: ProjectItem[] }) => {
   const { t } = useLanguage();
-  const [selected, setSelected] = useState<ProjectItem | null>(null);
+  const [selection, setSelection] = useState<Selection | null>(null);
   const [filter, setFilter] = useState<ProjectFilter>('all');
 
   useEffect(() => {
     const name = new URLSearchParams(window.location.search).get('project');
-    const match = name && findProjectByName(projects, name);
-    if (match) setSelected(match);
+    const project = name && findProjectByName(projects, name);
+    if (project) setSelection({ project });
   }, [projects]);
 
-  const closeModal = useCallback(() => setSelected(null), []);
+  const open = useCallback(
+    (project: ProjectItem, origin?: HTMLElement) =>
+      setSelection({ project, origin }),
+    [],
+  );
+  const close = useCallback(() => setSelection(null), []);
 
-  const sections = useMemo(() => {
-    const { featured, others } = groupProjects(projects, filter);
-    return [
-      { labelKey: 'projects.section.featured', items: featured },
-      { labelKey: 'projects.section.more', items: others },
-    ].filter(({ items }) => items.length > 0);
-  }, [projects, filter]);
+  const { showcase, others } = useMemo(
+    () => groupProjects(projects, filter),
+    [projects, filter],
+  );
 
   return (
     <>
@@ -51,7 +52,7 @@ const ProjectGallery = ({ projects }: { projects: ProjectItem[] }) => {
         }))
           .filter(({ count }) => count > 0)
           .map(({ key, count }) => (
-            <FilterButton
+            <Pill
               key={key}
               type="button"
               aria-pressed={filter === key}
@@ -60,28 +61,40 @@ const ProjectGallery = ({ projects }: { projects: ProjectItem[] }) => {
             >
               {t(`projects.filter.${key}`)}
               <span>{count}</span>
-            </FilterButton>
+            </Pill>
           ))}
       </FilterBar>
 
-      {sections.map(({ labelKey, items }, section) => (
-        <Section key={labelKey}>
-          <SectionLabel>{t(labelKey)}</SectionLabel>
-          <ProjectsGrid>
-            {items.map((project, index) => (
-              <ProjectCard
-                key={project.title}
+      {showcase.length > 0 && (
+        <section>
+          <SectionTitle>{t('projects.section.featured')}</SectionTitle>
+          <ProjectStack key={filter} projects={showcase} onOpen={open} />
+        </section>
+      )}
+
+      {others.length > 0 && (
+        <section>
+          <SectionTitle>{t('projects.section.more')}</SectionTitle>
+          <List>
+            {others.map((project, index) => (
+              <ProjectRow
+                key={`${filter}-${project.title}`}
                 project={project}
-                onOpen={setSelected}
-                featured={project.featured}
-                priority={section === 0 && index < PRIORITY_CARDS}
+                fromRight={index % 2 === 1}
+                onOpen={open}
               />
             ))}
-          </ProjectsGrid>
-        </Section>
-      ))}
+          </List>
+        </section>
+      )}
 
-      {selected && <ProjectModal project={selected} onClose={closeModal} />}
+      {selection && (
+        <ProjectModal
+          project={selection.project}
+          origin={selection.origin}
+          onClose={close}
+        />
+      )}
     </>
   );
 };

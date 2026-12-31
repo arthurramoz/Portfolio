@@ -42,26 +42,6 @@ export const Bio = styled.div`
   }
 `;
 
-export const Photo = styled(motion.div)`
-  position: relative;
-  justify-self: end;
-  width: min(100%, 68svh);
-  aspect-ratio: 1;
-  overflow: hidden;
-  border-radius: 50%;
-  background: ${({ theme }) => theme.colors.ink};
-
-  img {
-    object-fit: cover;
-    object-position: 50% 24%;
-  }
-
-  ${({ theme }) => theme.media.tablet} {
-    justify-self: start;
-    width: min(100%, 420px);
-  }
-`;
-
 export const Facts = styled.ul`
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

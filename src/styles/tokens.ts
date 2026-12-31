@@ -28,7 +28,6 @@ export const fontSizes = {
   h1: '3rem',
   display: '3.5rem',
   fluid: 'clamp(1.75rem, 8vw, 2.25rem)',
-  watermark: 'clamp(6rem, 18vw, 16rem)',
   heroName: 'min(11.5vw, 21svh)',
   heroNameCompact: 'min(18vw, 13svh)',
   gallery: 'clamp(2.4rem, 4.7vw, 5rem)',
@@ -39,6 +38,8 @@ export const fontSizes = {
   year: 'clamp(2.5rem, 4.6vw, 4.25rem)',
   row: 'clamp(1.5rem, 3.4vw, 3rem)',
   overlay: 'clamp(2.5rem, 5.2vw, 5rem)',
+  channel: 'clamp(1.25rem, 2.3vw, 2rem)',
+  menu: 'min(13vw, 9svh)',
 } as const;
 
 export const palette = {
@@ -86,9 +87,4 @@ export const shadows = {
 export const layout = {
   max: '1440px',
   gutter: 'max(clamp(20px, 4vw, 64px), calc(50% - 680px))',
-  pagePadding: {
-    default: '140px 40px 96px',
-    lg: '120px 24px 64px',
-    sm: '128px clamp(20px, 6vw, 32px) 72px',
-  },
 } as const;

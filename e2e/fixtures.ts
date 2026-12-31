@@ -47,12 +47,7 @@ export const ROUTES = [
   '/home',
   '/projetos',
   '/cases',
-  '/jornada',
-  '/skills',
-  '/cursos',
+  '/sobre',
   '/contato',
-  '/configuracoes',
   '/changelog',
-  '/depoimentos',
-  '/under-development',
 ];

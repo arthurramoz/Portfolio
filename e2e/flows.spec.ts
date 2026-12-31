@@ -66,16 +66,19 @@ test('contato abre o WhatsApp com o texto pronto', async ({
   await expect(page.locator('main').getByRole('status')).toBeVisible();
 });
 
-test('o idioma escolhido vale depois de recarregar', async ({ page }) => {
-  await page.goto('/configuracoes');
-  const main = page.locator('main');
-  await main.getByRole('button', { name: /Português/ }).click();
-  await main.getByRole('button', { name: /English/ }).click();
+test('o idioma escolhido vale depois de recarregar', async ({
+  page,
+  isMobile,
+}) => {
+  await page.goto('/sobre');
+  const menu = isMobile ? /abrir menu/i : /configurações/i;
+  await page.locator('header').getByRole('button', { name: menu }).click();
+  await page.getByRole('button', { name: 'English' }).click();
 
   await expect(page.locator('html')).toHaveAttribute('lang', /^en/);
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('lang', /^en/);
-  await expect(page.locator('h1')).toHaveText(/settings/i);
+  await expect(page.locator('h1')).toHaveText(/about me/i);
 });
 
 test('teclado: pular para o conteúdo', async ({ page }) => {

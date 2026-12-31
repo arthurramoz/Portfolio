@@ -1,47 +1,52 @@
 import styled, { css } from 'styled-components';
+import { motion } from 'motion/react';
 
-export const ContactFormWrapper = styled.form`
+export const FormPanel = styled(motion.div)`
+  padding: clamp(24px, 3vw, 44px);
+  border-radius: 36px;
+  background: ${({ theme }) => theme.colors.primary1};
+  color: ${({ theme }) => theme.colors.ink};
+
+  ${({ theme }) => theme.media.tablet} {
+    border-radius: 28px;
+  }
+`;
+
+export const Form = styled.form`
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  width: 100%;
-  padding: 40px;
-  border-radius: 24px;
-  background: ${({ theme }) => theme.colors.cardBg};
-  border: 1px solid ${({ theme }) => theme.colors.btnSecondaryBorder};
-
-  ${({ theme }) => theme.media.lg} {
-    max-width: 580px;
-    margin: 0 auto;
-  }
-
-  ${({ theme }) => theme.media.md} {
-    padding: 24px 20px;
-    border-radius: 20px;
-  }
+  align-items: flex-start;
+  gap: 22px;
 `;
 
 export const Field = styled.div`
   display: flex;
   flex-direction: column;
   gap: 8px;
+  width: 100%;
 `;
 
 export const FieldLabel = styled.label`
-  font-size: ${({ theme }) => theme.fontSizes.body};
-  font-weight: 700;
-  color: ${({ theme }) => theme.colors.title};
+  font-size: ${({ theme }) => theme.fontSizes.h5};
+  font-weight: 800;
+  letter-spacing: -0.02em;
 `;
 
 const control = css`
   width: 100%;
-  padding: 16px 18px;
-  border-radius: 12px;
-  border: 1px solid ${({ theme }) => theme.colors.inputBorder};
-  background: ${({ theme }) => theme.colors.inputBg};
-  font-size: ${({ theme }) => theme.fontSizes.body};
+  padding: 18px 22px;
+  border: 2px solid ${({ theme }) => theme.colors.ink};
+  border-radius: 18px;
+  background: ${({ theme }) => theme.colors.white};
+  color: ${({ theme }) => theme.colors.ink};
+  color-scheme: light;
+  font-size: ${({ theme }) => theme.fontSizes.lead};
   font-weight: 400;
-  color: ${({ theme }) => theme.colors.title};
+
+  &&&:focus-visible {
+    border-color: ${({ theme }) => theme.colors.ink};
+    box-shadow: 0 0 0 4px ${({ theme }) => theme.colors.ink};
+  }
 `;
 
 export const FormInput = styled.input`
@@ -50,65 +55,33 @@ export const FormInput = styled.input`
 
 export const FormTextarea = styled.textarea`
   ${control}
-  min-height: 160px;
+  min-height: 190px;
   resize: vertical;
 `;
 
-const button = css`
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 16px 28px;
-  border-radius: 14px;
-  font-size: ${({ theme }) => theme.fontSizes.body};
-  font-weight: 700;
-`;
-
-export const FormButton = styled.button`
-  ${button}
-  border: none;
-  background: ${({ theme }) => theme.colors.navbarCtaBg};
-  color: ${({ theme }) => theme.colors.navbarCtaText};
-`;
-
-export const SecondaryButton = styled.button`
-  ${button}
-  border: 1px solid ${({ theme }) => theme.colors.inputBorder};
-  background: transparent;
-  color: ${({ theme }) => theme.colors.title};
-`;
-
-export const WhatsAppLink = styled.a`
-  ${button}
-  background: ${({ theme }) => theme.colors.navbarCtaBg};
-  color: ${({ theme }) => theme.colors.navbarCtaText};
-`;
-
-export const SuccessMessage = styled.div`
+export const Success = styled.div`
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
-  gap: 16px;
-  min-height: 300px;
-  text-align: center;
+  gap: 24px;
+  min-height: 380px;
+
+  > p {
+    max-width: 30ch;
+    font-size: ${({ theme }) => theme.fontSizes.h4};
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+  }
 `;
 
-export const SuccessIcon = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 64px;
-  height: 64px;
+export const SuccessIcon = styled(motion.div)`
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
   border-radius: 50%;
-  background: ${({ theme }) => theme.colors.primary1}1f;
-  color: ${({ theme }) => theme.colors.accentText};
-`;
-
-export const SuccessText = styled.p`
-  max-width: 340px;
-  font-size: ${({ theme }) => theme.fontSizes.body};
-  line-height: 1.6;
-  color: ${({ theme }) => theme.colors.title};
+  background: ${({ theme }) => theme.colors.ink};
+  color: ${({ theme }) => theme.colors.primary1};
 `;

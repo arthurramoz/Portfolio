@@ -51,9 +51,11 @@ I am a Front-End Developer working with React.js, Next.js and TypeScript, with f
   - 🇷🇺 **Russian (ru)**
 - Language switching on the client with the choice saved in `localStorage`. Page metadata is defined per route in Portuguese.
 
-### 🎨 Fluid Micro-Interactions & Canvas Visuals
-- **Interactive 3D Wave Orb:** Custom Canvas-based interactive particle mesh with cursor proximity physics and real-time animation loops.
-- **Micro-Animations:** Fluid enter/exit transitions and staggered orchestrations powered by `motion/react`.
+### 🎨 Motion
+- **Project orbit:** 12 projects circle the name in 3D, can be dragged, and settle into a gallery on scroll.
+- **Bouncing journey:** a ball climbs the career steps, driven by scroll.
+- **Skill pit:** each skill is a ball with its own physics, written without a physics library.
+- Every animation has a still version for reduced motion.
 
 ### 🌓 Dual Theme Architecture (Light & Dark Mode)
 - Dynamic theme switching via `styled-components` `ThemeProvider`.
@@ -61,7 +63,7 @@ I am a Front-End Developer working with React.js, Next.js and TypeScript, with f
 
 ### 📱 Responsive Layouts
 - Layouts for desktop, tablet and mobile, with lighter effects on phones.
-- Custom mobile drawer navigation, tactile touch interactions, and fluid typography.
+- Full-screen mobile menu, tactile touch interactions, and fluid typography.
 
 ### 🔍 Production-Ready SEO & Web Standards
 - Dynamic XML Sitemaps generated via `next-sitemap`.
@@ -81,7 +83,7 @@ I am a Front-End Developer working with React.js, Next.js and TypeScript, with f
 |---|---|
 | **Framework & Core** | [Next.js 15](https://nextjs.org/) (App Router), [React](https://react.dev/), [TypeScript](https://www.typescriptlang.org/) |
 | **Styling & Theming** | [Styled-Components](https://styled-components.com/) with SSR registry, CSS Grid/Flexbox |
-| **Motion & Graphics** | [Motion](https://motion.dev/) (Framer Motion), HTML5 Canvas 2D Context |
+| **Motion & Graphics** | [Motion](https://motion.dev/) (Framer Motion), CSS 3D transforms, custom physics |
 | **State & Data Fetching** | React Context API, [TanStack React Query](https://tanstack.com/query) |
 | **Icons & UI Assets** | React Icons, custom SVGs via `@svgr/webpack` |
 | **Tooling & Code Quality** | Prettier, ESLint, TypeScript Strict Mode |
@@ -98,11 +100,11 @@ I am a Front-End Developer working with React.js, Next.js and TypeScript, with f
 ├── src/
 │   ├── app/                # Next.js App Router (pages, layouts, metadata)
 │   ├── components/         # Reusable UI components
-│   │   └── Pages/          # Page-specific views (Home, Projects, Cases, Skills...)
+│   │   └── Pages/          # Page-specific views (Home, Projects, Cases, About, Contact)
 │   ├── config/             # Profile facts, navigation, icon and category maps
 │   ├── contexts/           # Language, theme, cursor and accessibility
 │   ├── hooks/              # Custom hooks (focus trap, filters, contact form...)
-│   ├── libs/               # Query client, SSR registry, canvas orb
+│   ├── libs/               # Query client, SSR registry, orbit, journey and ball physics
 │   ├── locales/            # Translations (pt, en, es, fr, ru)
 │   ├── mock/               # Content as JSON, one file per domain
 │   ├── services/           # Data access: the only layer that reads mock/ or calls APIs

@@ -1,52 +1,6 @@
 import { screen, waitFor, within } from '@testing-library/react';
 import { renderApp } from '@/test/render';
-import type { ProjectItem } from '@/types/project';
 import ProjectsPage from './index';
-import ProjectCard from './ProjectCard';
-
-const project: ProjectItem = {
-  title: 'Loja Teste',
-  context: 'personal',
-  descriptionKey: 'Uma loja de teste',
-  tags: ['React', 'Next.js', 'TypeScript', 'Node.js', 'Prisma', 'Docker'],
-  link: 'https://exemplo.com',
-  year: 2026,
-  projectType: 'ecommerce',
-  platformType: 'web',
-};
-
-describe('ProjectCard', () => {
-  it('abre pelo teclado e devolve o projeto', async () => {
-    const onOpen = vi.fn();
-    const { user } = renderApp(
-      <ProjectCard project={project} onOpen={onOpen} />,
-    );
-
-    await user.tab();
-    expect(screen.getByRole('button', { name: 'Loja Teste' })).toHaveFocus();
-    await user.keyboard('{Enter}');
-
-    expect(onOpen).toHaveBeenCalledWith(project);
-  });
-
-  it('com href vira link, e o site publicado abre em nova aba', () => {
-    renderApp(<ProjectCard project={project} href="/projetos?project=x" />);
-
-    expect(screen.getByRole('link', { name: 'Loja Teste' })).toHaveAttribute(
-      'href',
-      '/projetos?project=x',
-    );
-    const live = screen.getByRole('link', { name: /: Loja Teste/ });
-    expect(live).toHaveAttribute('target', '_blank');
-    expect(live).toHaveAttribute('rel', expect.stringContaining('noopener'));
-  });
-
-  it('resume as tecnologias que não cabem', () => {
-    renderApp(<ProjectCard project={project} href="/x" />);
-    expect(screen.getByText('+2')).toBeInTheDocument();
-    expect(screen.queryByText('Docker')).not.toBeInTheDocument();
-  });
-});
 
 describe('página de projetos', () => {
   const cards = () => screen.getAllByRole('article').length;
@@ -63,6 +17,20 @@ describe('página de projetos', () => {
       Number(within(landing).getByText(/^\d+$/).textContent),
     );
     expect(cards()).toBeLessThan(total);
+  });
+
+  it('abre pelo teclado', async () => {
+    const { user } = renderApp(<ProjectsPage />);
+    (await screen.findByRole('button', { name: 'Pop Gov' })).focus();
+    await user.keyboard('{Enter}');
+    expect(screen.getByRole('dialog', { name: 'Pop Gov' })).toBeInTheDocument();
+  });
+
+  it('o site publicado abre em nova aba', async () => {
+    renderApp(<ProjectsPage />);
+    const live = await screen.findByRole('link', { name: /: Dra. Solange/ });
+    expect(live).toHaveAttribute('target', '_blank');
+    expect(live).toHaveAttribute('rel', expect.stringContaining('noopener'));
   });
 
   it('abre o modal, fecha com Esc e devolve o foco', async () => {

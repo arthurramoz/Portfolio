@@ -2,25 +2,13 @@
 
 import { useEffect, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { motion } from 'motion/react';
-import { FiClock } from 'react-icons/fi';
 import ContentState from '@/components/ContentState';
-import { PageDescription, PageHeading } from '@/components/Pages/global';
+import PageHeader from '@/components/PageHeader';
+import { PageWrapper } from '@/components/Pages/global';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { versionsQuery } from '@/services/queries';
-import { fadeUpItem, staggerContainer } from '@/styles/motion';
 import { formatDate, formatElapsed } from '@/utils/format';
-import {
-  DevTime,
-  Entry,
-  EntryBadge,
-  EntryDate,
-  EntryVersion,
-  HighlightList,
-  PageContainer,
-  SidebarColumn,
-  TimelineColumn,
-} from './styles';
+import { DevTime, Entry, EntryTitle, HighlightList } from './styles';
 
 const PROJECT_START = new Date(2026, 0, 14);
 
@@ -31,53 +19,43 @@ const ChangelogPage = () => {
   useEffect(() => setNow(new Date()), []);
 
   return (
-    <PageContainer>
-      <SidebarColumn>
-        <PageHeading>{t('changelog.title')}</PageHeading>
-        <PageDescription>{t('changelog.description')}</PageDescription>
-      </SidebarColumn>
-
-      <TimelineColumn>
+    <PageWrapper>
+      <PageHeader
+        title={t('changelog.title')}
+        description={t('changelog.description')}
+      >
         <DevTime>
-          <FiClock size={18} aria-hidden="true" />
           {now &&
             t('changelog.devtime').replace(
               '{time}',
               formatElapsed(language, PROJECT_START, now),
             )}
         </DevTime>
+      </PageHeader>
 
-        <ContentState query={query} empty={null}>
-          {versions => (
-            <motion.div
-              variants={staggerContainer}
-              initial="hidden"
-              animate="visible"
-            >
-              {versions.map(({ version, date, label, highlights }, index) => {
-                const current = index === 0;
-                return (
-                  <Entry key={version} $current={current} variants={fadeUpItem}>
-                    <EntryDate dateTime={date}>
-                      {formatDate(language, date)}
-                    </EntryDate>
-                    <EntryVersion>{version}</EntryVersion>
-                    <EntryBadge $active={current}>
-                      {current ? t('changelog.current') : label}
-                    </EntryBadge>
-                    <HighlightList>
-                      {(highlights[language] ?? highlights.pt).map(text => (
-                        <li key={text}>{text}</li>
-                      ))}
-                    </HighlightList>
-                  </Entry>
-                );
-              })}
-            </motion.div>
-          )}
-        </ContentState>
-      </TimelineColumn>
-    </PageContainer>
+      <ContentState query={query} empty={null}>
+        {versions => (
+          <div>
+            {versions.map(({ version, date, label, highlights }, index) => (
+              <Entry key={version}>
+                <EntryTitle $current={index === 0}>
+                  <h2>{version}</h2>
+                  <strong>
+                    {index === 0 ? t('changelog.current') : label}
+                  </strong>
+                  <time dateTime={date}>{formatDate(language, date)}</time>
+                </EntryTitle>
+                <HighlightList>
+                  {(highlights[language] ?? highlights.pt).map(text => (
+                    <li key={text}>{text}</li>
+                  ))}
+                </HighlightList>
+              </Entry>
+            ))}
+          </div>
+        )}
+      </ContentState>
+    </PageWrapper>
   );
 };
 

@@ -1,12 +1,10 @@
-import { screen, waitFor } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import { renderApp } from '@/test/render';
 import CasesPage from './Cases';
 import Contact from './Contact';
-import CoursesPage from './Courses';
+import AboutPage from './About';
+import CoursesSection from './About/Courses';
 import GitHub from './Home/Sections/GitHub';
-import SettingsPage from './Settings';
-import TestimonialsPage from './Testimonials';
-import TimelinePage from './Timeline';
 
 describe('Contato', () => {
   it('abre o WhatsApp com a mensagem e oferece o link de reserva', async () => {
@@ -37,7 +35,7 @@ describe('Contato', () => {
 
 describe('Cursos', () => {
   it('filtra por organização e volta para a primeira página', async () => {
-    const { user } = renderApp(<CoursesPage />);
+    const { user } = renderApp(<CoursesSection />);
     await screen.findAllByRole('article');
     await user.click(screen.getByRole('button', { name: '2' }));
 
@@ -53,63 +51,37 @@ describe('Cursos', () => {
   });
 });
 
-describe('Jornada', () => {
-  it('filtra por categoria', async () => {
-    const { user } = renderApp(<TimelinePage />);
-    const total = (await screen.findAllByRole('article')).length;
-    const chips = screen
-      .getAllByRole('button')
-      .filter(button => button.hasAttribute('aria-pressed'));
+describe('Sobre', () => {
+  it('junta jornada completa, habilidades e cursos, com atalhos', async () => {
+    renderApp(<AboutPage />);
 
-    await user.click(chips[chips.length - 1]);
+    ['Minha Jornada', 'Habilidades', 'Cursos'].forEach(name => {
+      const id = screen
+        .getByRole('link', { name })
+        .getAttribute('href')
+        ?.slice(1);
+      expect(
+        screen.getByRole('heading', { level: 2, name }).closest('section'),
+      ).toHaveAttribute('id', id);
+    });
 
-    await waitFor(() =>
-      expect(screen.getAllByRole('article').length).toBeLessThan(total),
-    );
+    expect(await screen.findByText(/CodoTech$/)).toBeInTheDocument();
+    expect(
+      await screen.findByText('Tailwind', { selector: 'li' }),
+    ).toBeInTheDocument();
   });
 });
 
 describe('Cases', () => {
-  it('expande um caso por vez no próprio card', async () => {
+  it('mostra os dados do caso e abre outro sem fechar o primeiro', async () => {
     const { user } = renderApp(<CasesPage />);
     const [first, second] = await screen.findAllByRole('button');
-    await user.click(first);
     expect(first).toHaveAttribute('aria-expanded', 'true');
     expect(second).toHaveAttribute('aria-expanded', 'false');
-  });
-});
 
-describe('Depoimentos', () => {
-  it('mostra o estado vazio sem inventar depoimentos', async () => {
-    renderApp(<TestimonialsPage />);
-    await waitFor(() =>
-      expect(screen.queryByRole('status')).not.toBeInTheDocument(),
-    );
-    expect(screen.queryByRole('figure')).not.toBeInTheDocument();
-  });
-});
-
-describe('Configurações', () => {
-  it('troca o idioma da página e guarda a escolha', async () => {
-    const { user } = renderApp(<SettingsPage />);
-    const heading = screen.getByRole('heading', { level: 1 });
-    const before = heading.textContent;
-
-    await user.click(screen.getByRole('button', { name: /Português/ }));
-    await user.click(screen.getByRole('button', { name: /English/ }));
-
-    await waitFor(() => expect(heading.textContent).not.toBe(before));
-    expect(localStorage.getItem('@Portfolio:lang')).toBe('en');
-    expect(document.documentElement).toHaveAttribute('lang', 'en');
-  });
-
-  it('troca o tema', async () => {
-    const { user } = renderApp(<SettingsPage />);
-    const [theme] = screen.getAllByRole('switch');
-    expect(theme).toBeChecked();
-    await user.click(theme);
-    expect(theme).not.toBeChecked();
-    expect(localStorage.getItem('@Portfolio:theme')).toBe('light');
+    await user.click(second);
+    expect(second).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getAllByText('Factory Pattern')).toHaveLength(1);
   });
 });
 

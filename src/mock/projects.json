@@ -1,40 +1,5 @@
 [
   {
-    "title": "AVS",
-    "context": "professional",
-    "descriptionKey": "project.avs.desc",
-    "featured": true,
-    "year": 2026,
-    "month": 8,
-    "projectType": "saas",
-    "platformType": "web",
-    "images": [
-      "/projects/avs/1.webp",
-      "/projects/avs/2.webp",
-      "/projects/avs/3.webp",
-      "/projects/avs/4.webp",
-      "/projects/avs/5.webp",
-      "/projects/avs/6.webp",
-      "/projects/avs/7.webp",
-      "/projects/avs/8.webp",
-      "/projects/avs/9.webp"
-    ],
-    "tags": [
-      "Next.js 15",
-      "React 18",
-      "TypeScript",
-      "Styled-Components",
-      "React Query",
-      "Recharts",
-      "Axios",
-      "Yup",
-      "React Hook Form"
-    ],
-    "roleKey": "project.avs.role",
-    "durationKey": "project.avs.duration",
-    "highlightKey": "project.avs.highlight"
-  },
-  {
     "title": "Certeza que Tem",
     "context": "professional",
     "homeOrder": 1,
@@ -244,137 +209,6 @@
     ]
   },
   {
-    "title": "X-Mandu",
-    "context": "professional",
-    "descriptionKey": "project.xmandu.desc",
-    "featured": true,
-    "year": 2024,
-    "month": 1,
-    "projectType": "ecommerce",
-    "platformType": "web",
-    "tags": [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "Styled-Components",
-      "MUI",
-      "Chart.js",
-      "Swiper",
-      "QRCode"
-    ],
-    "roleKey": "project.xmandu.role",
-    "durationKey": "project.xmandu.duration",
-    "highlightKey": "project.xmandu.highlight",
-    "platforms": [
-      {
-        "title": "X-Mandu Web Prestador",
-        "descriptionKey": "project.xmandu.prestador.desc",
-        "tags": [
-          "Next.js 15",
-          "React 18",
-          "TypeScript",
-          "Styled-Components",
-          "Chart.js",
-          "Lucide",
-          "QRCode"
-        ],
-        "roleKey": "project.xmandu.prestador.role",
-        "featuresKey": "project.xmandu.prestador.features"
-      },
-      {
-        "title": "X-Mandu Web Lojista",
-        "descriptionKey": "project.xmandu.lojista.desc",
-        "tags": [
-          "Next.js 15",
-          "React 19",
-          "TypeScript",
-          "Styled-Components",
-          "MUI 6",
-          "Chart.js",
-          "Swiper"
-        ],
-        "roleKey": "project.xmandu.lojista.role",
-        "featuresKey": "project.xmandu.lojista.features"
-      },
-      {
-        "title": "X-Mandu Web Master",
-        "descriptionKey": "project.xmandu.master.desc",
-        "tags": [
-          "Next.js 15",
-          "React 18",
-          "TypeScript",
-          "Styled-Components",
-          "Chart.js",
-          "react-to-print"
-        ],
-        "roleKey": "project.xmandu.master.role",
-        "featuresKey": "project.xmandu.master.features"
-      }
-    ]
-  },
-  {
-    "title": "Pop Gov",
-    "context": "professional",
-    "descriptionKey": "project.popgov.desc",
-    "featured": true,
-    "year": 2025,
-    "month": 11,
-    "projectType": "dashboard",
-    "platformType": "web",
-    "images": [
-      "/projects/popgov/1.webp",
-      "/projects/popgov/2.webp",
-      "/projects/popgov/3.webp",
-      "/projects/popgov/4.webp",
-      "/projects/popgov/5.webp",
-      "/projects/popgov/6.webp",
-      "/projects/popgov/7.webp"
-    ],
-    "tags": [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "Styled-Components",
-      "Recharts",
-      "jsPDF",
-      "html2canvas",
-      "react-dropzone",
-      "Swiper"
-    ],
-    "roleKey": "project.popgov.role",
-    "durationKey": "project.popgov.duration",
-    "highlightKey": "project.popgov.highlight"
-  },
-  {
-    "title": "Edugest",
-    "context": "professional",
-    "descriptionKey": "project.edugest.desc",
-    "year": 2025,
-    "month": 10,
-    "projectType": "dashboard",
-    "platformType": "web",
-    "images": [
-      "/projects/edugest/1.webp",
-      "/projects/edugest/2.webp",
-      "/projects/edugest/3.webp",
-      "/projects/edugest/4.webp",
-      "/projects/edugest/5.webp"
-    ],
-    "tags": [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "Styled-Components",
-      "Radix UI",
-      "Recharts",
-      "Chart.js",
-      "React Query"
-    ],
-    "roleKey": "project.edugest.role",
-    "durationKey": "project.edugest.duration",
-    "highlightKey": "project.edugest.highlight"
-  },
-  {
     "title": "Impulsse",
     "context": "professional",
     "descriptionKey": "project.impulsse.desc",
@@ -396,166 +230,6 @@
     "roleKey": "project.impulsse.role",
     "durationKey": "project.impulsse.duration",
     "highlightKey": "project.impulsse.highlight"
-  },
-  {
-    "title": "GoTasks",
-    "context": "professional",
-    "descriptionKey": "project.gotasks.desc",
-    "featured": true,
-    "year": 2025,
-    "month": 11,
-    "projectType": "landing",
-    "platformType": "web",
-    "images": [
-      "/projects/gotasks/1.webp",
-      "/projects/gotasks/2.webp",
-      "/projects/gotasks/3.webp",
-      "/projects/gotasks/4.webp"
-    ],
-    "tags": [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "Styled-Components",
-      "QRCode"
-    ],
-    "roleKey": "project.gotasks.role",
-    "durationKey": "project.gotasks.duration",
-    "highlightKey": "project.gotasks.highlight"
-  },
-  {
-    "title": "GTI",
-    "context": "professional",
-    "descriptionKey": "project.gti.desc",
-    "featured": true,
-    "year": 2025,
-    "month": 1,
-    "projectType": "saas",
-    "platformType": "web",
-    "tags": [
-      "Next.js",
-      "React",
-      "React Native",
-      "Expo",
-      "TypeScript",
-      "Styled-Components",
-      "Tailwind CSS",
-      "MUI",
-      "ApexCharts",
-      "Chart.js",
-      "Framer Motion",
-      "React Query"
-    ],
-    "roleKey": "project.gti.role",
-    "durationKey": "project.gti.duration",
-    "highlightKey": "project.gti.highlight",
-    "platforms": [
-      {
-        "title": "GTI Web Centro de Distribuição",
-        "descriptionKey": "project.gti.cd.desc",
-        "tags": [
-          "Next.js 15",
-          "React 18",
-          "TypeScript",
-          "Styled-Components",
-          "Tailwind CSS",
-          "ApexCharts",
-          "React Query"
-        ],
-        "roleKey": "project.gti.cd.role",
-        "featuresKey": "project.gti.cd.features"
-      },
-      {
-        "title": "GTI Web Ponto de Coleta",
-        "descriptionKey": "project.gti.ponto.desc",
-        "tags": [
-          "Next.js 15",
-          "React 18",
-          "TypeScript",
-          "Styled-Components",
-          "Framer Motion",
-          "React Query",
-          "React Select"
-        ],
-        "roleKey": "project.gti.ponto.role",
-        "featuresKey": "project.gti.ponto.features"
-      },
-      {
-        "title": "GTI Web Master",
-        "descriptionKey": "project.gti.master.desc",
-        "tags": [
-          "Next.js 15",
-          "React 18",
-          "TypeScript",
-          "Styled-Components",
-          "MUI 6",
-          "Chart.js",
-          "React Query"
-        ],
-        "roleKey": "project.gti.master.role",
-        "featuresKey": "project.gti.master.features"
-      },
-      {
-        "title": "GTI Web Seller",
-        "descriptionKey": "project.gti.seller.desc",
-        "tags": [
-          "Next.js 15",
-          "React 19",
-          "TypeScript",
-          "Tailwind CSS 4",
-          "Recharts",
-          "Framer Motion"
-        ],
-        "roleKey": "project.gti.seller.role",
-        "featuresKey": "project.gti.seller.features"
-      },
-      {
-        "title": "GTI App Entregador & Motorista",
-        "descriptionKey": "project.gti.app.desc",
-        "tags": [
-          "React Native",
-          "Expo 54",
-          "Expo Router",
-          "TypeScript",
-          "React Query",
-          "Camera",
-          "SecureStore"
-        ],
-        "roleKey": "project.gti.app.role",
-        "featuresKey": "project.gti.app.features"
-      }
-    ]
-  },
-  {
-    "title": "Meu Acesso",
-    "context": "professional",
-    "descriptionKey": "project.meuacesso.desc",
-    "featured": true,
-    "year": 2025,
-    "month": 12,
-    "projectType": "landing",
-    "platformType": "web",
-    "images": [
-      "/projects/meuacesso/1.webp",
-      "/projects/meuacesso/2.webp",
-      "/projects/meuacesso/3.webp",
-      "/projects/meuacesso/4.webp",
-      "/projects/meuacesso/5.webp",
-      "/projects/meuacesso/6.webp",
-      "/projects/meuacesso/7.webp",
-      "/projects/meuacesso/8.webp"
-    ],
-    "tags": [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "Styled-Components",
-      "Framer Motion",
-      "Credit Card UI"
-    ],
-    "roleKey": "project.meuacesso.role",
-    "durationKey": "project.meuacesso.duration",
-    "highlightKey": "project.meuacesso.highlight"
   },
   {
     "title": "Dra. Solange",
@@ -667,7 +341,8 @@
       "Firebase",
       "Framer Motion",
       "Gamification"
-    ]
+    ],
+    "featured": true
   },
   {
     "title": "ElevenLabs",
@@ -696,7 +371,8 @@
       "CSS",
       "Styled-Components"
     ],
-    "link": "https://project-eleven-lab.vercel.app/conversational-ai/dashboard"
+    "link": "https://project-eleven-lab.vercel.app/conversational-ai/dashboard",
+    "featured": true
   },
   {
     "title": "Portfólio v1",

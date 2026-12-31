@@ -52,7 +52,7 @@ I am a Front-End Developer working with React.js, Next.js and TypeScript, with f
 - Language switching on the client with the choice saved in `localStorage`. Page metadata is defined per route in Portuguese.
 
 ### 🎨 Motion
-- **Project orbit:** 12 projects circle the name in 3D, can be dragged, and settle into a gallery on scroll.
+- **Project orbit:** the projects circle the name in 3D, can be dragged, and settle into a gallery on scroll.
 - **Bouncing journey:** a ball climbs the career steps, driven by scroll.
 - **Skill pit:** each skill is a ball with its own physics, written without a physics library.
 - Every animation has a still version for reduced motion.

@@ -22,8 +22,8 @@ export const TAGS = [
 
 export const SCREENS: Screen[] = [
   {
-    src: '/projects/popgov/1.png',
-    alt: 'PopGov',
+    src: '/projects/queimando-bacon/1.webp',
+    alt: 'Queimando o Bacon',
     width: 280,
     height: 175,
     position: { top: '6%', left: '4%' },
@@ -38,16 +38,16 @@ export const SCREENS: Screen[] = [
     rotation: 5,
   },
   {
-    src: '/projects/gotasks/1.png',
-    alt: 'GoTasks',
+    src: '/projects/advogada/1.webp',
+    alt: 'Dra. Solange',
     width: 240,
     height: 150,
     position: { top: '38%', left: '2%' },
     rotation: -4,
   },
   {
-    src: '/projects/edugest/1.png',
-    alt: 'EduGest',
+    src: '/projects/elementa/7.webp',
+    alt: 'Elementa',
     width: 250,
     height: 155,
     position: { top: '35%', right: '3%' },

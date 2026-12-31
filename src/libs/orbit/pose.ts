@@ -39,6 +39,8 @@ export const CARD_RATIO = 0.75;
 const CARD_MAX = 330;
 const COMPACT_CARD_MAX = 220;
 const RING_SPACING = 1.13;
+const MIN_RING_SLOTS = 11;
+const FEW_CARDS = 8;
 const BACK_OPACITY = 0.22;
 const HEADING_SHARE = 0.27;
 const HEADING_MAX = 390;
@@ -62,7 +64,9 @@ export const getOrbitMetrics = ({
 
   return {
     cardWidth,
-    radius: (cardWidth * count * RING_SPACING) / (2 * Math.PI),
+    radius:
+      (cardWidth * Math.max(count, MIN_RING_SLOTS) * RING_SPACING) /
+      (2 * Math.PI),
     tilt: compact ? 0.42 : 0.36,
     centerY: height * (compact ? 0.2 : 0.1),
   };
@@ -76,7 +80,8 @@ export const getGridMetrics = ({
   compact,
   headingBottom = 0,
 }: OrbitStage): GridMetrics => {
-  const columns = compact ? 3 : 4;
+  const fullColumns = compact ? 3 : 4;
+  const columns = count > FEW_CARDS ? fullColumns : fullColumns - 1;
   const gap = compact ? 8 : 16;
   const rows = Math.ceil(count / columns);
   const content = width - gutter * 2;

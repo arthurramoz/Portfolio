@@ -21,9 +21,11 @@ describe('página de projetos', () => {
 
   it('abre pelo teclado', async () => {
     const { user } = renderApp(<ProjectsPage />);
-    (await screen.findByRole('button', { name: 'Pop Gov' })).focus();
+    (await screen.findByRole('button', { name: 'Portfólio v1' })).focus();
     await user.keyboard('{Enter}');
-    expect(screen.getByRole('dialog', { name: 'Pop Gov' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('dialog', { name: 'Portfólio v1' }),
+    ).toBeInTheDocument();
   });
 
   it('o site publicado abre em nova aba', async () => {

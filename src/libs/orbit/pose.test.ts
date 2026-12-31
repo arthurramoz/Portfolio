@@ -43,9 +43,16 @@ describe('órbita dos projetos', () => {
     }
   });
 
+  it('com poucos projetos o anel continua largo, sem fechar no nome', () => {
+    const few = getOrbitMetrics({ ...desktop, count: 5 });
+    expect(few.radius).toBeGreaterThan(few.cardWidth * 1.8);
+  });
+
   it.each([
     ['computador', desktop],
     ['celular', phone],
+    ['computador com poucos projetos', { ...desktop, count: 7 }],
+    ['celular com poucos projetos', { ...phone, count: 7 }],
   ])('a galeria cabe na tela do %s', (_, stage) => {
     const { cardWidth } = getOrbitMetrics(stage);
     const grid = getGridMetrics(stage);

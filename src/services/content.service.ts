@@ -24,3 +24,6 @@ export const getTestimonials = async (): Promise<Testimonial[]> =>
 
 export const getVersions = async (): Promise<VersionEntry[]> =>
   (await import('@/mock/versions.json')).default;
+
+export const selectOldestFirst = (entries: TimelineEntry[]): TimelineEntry[] =>
+  [...entries].reverse();

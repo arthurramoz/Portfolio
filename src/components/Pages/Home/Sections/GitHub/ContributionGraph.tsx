@@ -3,6 +3,7 @@
 import { useMemo } from 'react';
 import type { UseQueryResult } from '@tanstack/react-query';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { SPRING_POP } from '@/styles/motion';
 import type { GitHubContributions } from '@/types/github';
 import { groupByWeek } from '@/utils/contributions';
 import { formatNumber } from '@/utils/format';
@@ -15,12 +16,23 @@ import {
   GraphNote,
   GraphScroll,
   GraphSection,
+  GraphTotal,
   Grid,
   Legend,
   LoadingBar,
 } from './graph.styles';
 
 const LEVELS = [0, 1, 2, 3, 4];
+
+const graphWave = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.014 } },
+};
+
+const weekPop = {
+  hidden: { opacity: 0, y: 60, scaleY: 0.2 },
+  visible: { opacity: 1, y: 0, scaleY: 1, transition: SPRING_POP },
+};
 
 interface ContributionGraphProps {
   query: UseQueryResult<GitHubContributions>;
@@ -51,13 +63,18 @@ const ContributionGraph = ({ query }: ContributionGraphProps) => {
     <GraphSection>
       <GraphHeader>
         <GraphLabel>{t('github.contributions')}</GraphLabel>
-        <GraphNote>{summary}</GraphNote>
+        <GraphTotal>{summary}</GraphTotal>
       </GraphHeader>
 
       <GraphScroll role="img" aria-label={summary}>
-        <Grid>
+        <Grid
+          variants={graphWave}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
+        >
           {weeks.map(week => (
-            <Column key={week[0].date}>
+            <Column key={week[0].date} variants={weekPop}>
               {week.map(day => (
                 <Cell key={day.date} $level={day.level} />
               ))}

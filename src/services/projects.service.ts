@@ -1,4 +1,5 @@
 import type { ProjectItem } from '@/types/project';
+import { getProjectImage } from '@/utils/projects';
 
 const byMostRecent = (a: ProjectItem, b: ProjectItem) =>
   b.year * 100 + (b.month ?? 0) - (a.year * 100 + (a.month ?? 0));
@@ -11,7 +12,14 @@ export const getProjects = async (): Promise<ProjectItem[]> => {
     .sort(byMostRecent);
 };
 
-export const selectHomeProjects = (projects: ProjectItem[]): ProjectItem[] =>
+const homeRank = ({ homeOrder }: ProjectItem) => homeOrder ?? Infinity;
+
+export const selectShowcaseProjects = (
+  projects: ProjectItem[],
+): ProjectItem[] =>
   projects
-    .filter(project => project.homeOrder !== undefined)
-    .sort((a, b) => (a.homeOrder ?? 0) - (b.homeOrder ?? 0));
+    .filter(project => getProjectImage(project))
+    .sort((a, b) => {
+      const [first, second] = [homeRank(a), homeRank(b)];
+      return first === second ? 0 : first - second;
+    });

@@ -4,6 +4,7 @@ import { FiArrowRight, FiExternalLink } from 'react-icons/fi';
 import { PROJECT_TYPE_ICONS } from '@/config/projects';
 import { useLanguage } from '@/contexts/LanguageContext';
 import type { ProjectItem } from '@/types/project';
+import { getProjectImage } from '@/utils/projects';
 import ProjectFacts from '../ProjectFacts';
 import { Logo, Tag } from '../shared.styles';
 import {
@@ -44,7 +45,7 @@ const ProjectCard = ({
   priority,
 }: ProjectCardProps) => {
   const { t } = useLanguage();
-  const image = project.cover ?? project.images?.[0];
+  const image = getProjectImage(project);
   const TypeIcon = PROJECT_TYPE_ICONS[project.projectType];
   const extraTags = project.tags.length - MAX_TAGS;
 

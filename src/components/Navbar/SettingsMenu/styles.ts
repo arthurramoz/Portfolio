@@ -14,18 +14,18 @@ export const SettingsButton = styled.button`
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
-  border: 1px solid ${({ theme }) => theme.colors.navbarBorder};
+  border: none;
   background: transparent;
-  color: ${({ theme }) => theme.colors.navbarLinkInactive};
+  color: ${({ theme }) => theme.onDark.title};
   cursor: pointer;
 `;
 
 export const SettingsDropdown = styled(motion.div)`
   position: absolute;
-  top: calc(100% + 8px);
+  top: calc(100% + 16px);
   right: 0;
   min-width: 220px;
   padding: 6px;

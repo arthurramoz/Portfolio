@@ -1,122 +1,121 @@
+import { motion } from 'motion/react';
 import styled from 'styled-components';
+import SceneSection from '@/components/SceneSection';
+import { OVERLAP } from '@/libs/journey/path';
 
-export const PhotoBioWrapper = styled.div`
-  display: flex;
-  align-items: flex-start;
-  gap: 64px;
-
-  ${({ theme }) => theme.media.lg} {
-    flex-direction: column;
-    gap: 36px;
-  }
-`;
-
-export const PhotoWrap = styled.div`
-  flex-shrink: 0;
-  width: 320px;
-  height: 400px;
-  border-radius: 24px;
-  overflow: hidden;
-
-  img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center top;
-  }
-
-  ${({ theme }) => theme.media.lg} {
-    width: 100%;
-    max-width: 360px;
-    height: 340px;
-    margin: 0 auto;
-  }
-
-  ${({ theme }) => theme.media.sm} {
-    max-width: 300px;
-    height: 300px;
-    border-radius: 20px;
-  }
-`;
-
-export const BioColumn = styled.div`
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 22px;
-  min-width: 0;
-`;
-
-export const BioParagraph = styled.p`
-  max-width: 68ch;
-  font-size: ${({ theme }) => theme.fontSizes.lead};
-  line-height: 1.7;
-  color: ${({ theme }) => theme.colors.subtitle};
-
-  ${({ theme }) => theme.media.md} {
-    font-size: ${({ theme }) => theme.fontSizes.body};
-  }
-`;
-
-export const Location = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin-top: 12px;
-`;
-
-export const LocationPin = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 52px;
-  height: 52px;
-  flex-shrink: 0;
-  border-radius: 50%;
+export const Section = styled(SceneSection)<{ $overlap: boolean }>`
+  position: relative;
+  z-index: 1;
+  margin-top: ${({ $overlap }) => ($overlap ? `-${OVERLAP}svh` : '0')};
   background: ${({ theme }) => theme.colors.primary1};
   color: ${({ theme }) => theme.colors.ink};
+  scroll-margin-top: 24px;
+  ${({ $overlap }) => $overlap && 'padding-top: 72px;'}
 `;
 
-export const LocationCity = styled.strong`
-  display: block;
-  font-size: ${({ theme }) => theme.fontSizes.lead};
-  font-weight: 700;
-  line-height: 1.3;
-  color: ${({ theme }) => theme.colors.title};
-`;
+export const Portrait = styled.div`
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  align-items: center;
+  gap: 5vw;
 
-export const LocationState = styled.span`
-  font-size: ${({ theme }) => theme.fontSizes.body};
-  color: ${({ theme }) => theme.colors.subtitle};
-`;
-
-export const StacksBlock = styled.div`
-  margin-top: 32px;
-
-  ${({ theme }) => theme.media.sm} {
-    margin-top: 24px;
+  ${({ theme }) => theme.media.tablet} {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
   }
 `;
 
-export const StacksLabel = styled.h3`
-  margin-bottom: 12px;
-  font-size: ${({ theme }) => theme.fontSizes.body};
-  font-weight: 700;
-  color: ${({ theme }) => theme.colors.title};
+export const Bio = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  p {
+    max-width: 58ch;
+    font-size: ${({ theme }) => theme.fontSizes.lead};
+    font-weight: 500;
+    line-height: 1.55;
+  }
+
+  p:first-of-type {
+    margin-top: 12px;
+  }
 `;
 
-export const StacksRow = styled.div`
+export const Photo = styled(motion.div)`
+  position: relative;
+  justify-self: end;
+  width: min(100%, 68svh);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 50%;
+  background: ${({ theme }) => theme.colors.ink};
+
+  img {
+    object-fit: cover;
+    object-position: 50% 24%;
+  }
+
+  ${({ theme }) => theme.media.tablet} {
+    justify-self: start;
+    width: min(100%, 420px);
+  }
+`;
+
+export const Facts = styled.ul`
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 72px;
+  list-style: none;
+
+  li {
+    padding: 22px 26px;
+    border-radius: 22px;
+    background: ${({ theme }) => theme.colors.primary2};
+    font-size: ${({ theme }) => theme.fontSizes.h5};
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  ${({ theme }) => theme.media.tablet} {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    margin-top: 40px;
+  }
+`;
+
+export const Stacks = styled.div`
+  margin-top: 56px;
+
+  h3 {
+    margin-bottom: 16px;
+    font-size: ${({ theme }) => theme.fontSizes.h5};
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+`;
+
+export const StackList = styled(motion.ul)`
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+  list-style: none;
 `;
 
-export const StackChip = styled.span`
-  padding: 6px 14px;
-  border-radius: 8px;
-  font-size: ${({ theme }) => theme.fontSizes.caption};
-  font-weight: 600;
-  background: ${({ theme }) => theme.colors.navbarLinkBgActive};
-  color: ${({ theme }) => theme.colors.title};
+export const Stack = styled(motion.li)`
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: ${({ theme }) => theme.colors.ink};
+  color: ${({ theme }) => theme.colors.white};
+  font-size: ${({ theme }) => theme.fontSizes.h5};
+  font-weight: 700;
+  letter-spacing: -0.02em;
+
+  ${({ theme }) => theme.media.tablet} {
+    padding: 8px 16px;
+    font-size: ${({ theme }) => theme.fontSizes.body};
+  }
 `;

@@ -1,4 +1,4 @@
-import { screen, within } from '@testing-library/react';
+import { screen, waitFor, within } from '@testing-library/react';
 import { renderApp } from '@/test/render';
 import type { ProjectItem } from '@/types/project';
 import ProjectsPage from './index';
@@ -77,7 +77,9 @@ describe('página de projetos', () => {
     expect(document.body.style.overflow).toBe('hidden');
 
     await user.keyboard('{Escape}');
-    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    await waitFor(() =>
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument(),
+    );
     expect(opener).toHaveFocus();
     expect(document.body.style.overflow).toBe('');
   });

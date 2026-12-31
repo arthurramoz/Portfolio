@@ -14,14 +14,19 @@ export const Nav = styled.nav`
 
 const navItem = css<{ $active?: boolean }>`
   position: relative;
-  padding: 12px 16px;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 18px;
   border-radius: 9999px;
-  font-size: ${({ theme }) => theme.fontSizes.body};
+  font-size: ${({ theme }) => theme.fontSizes.small};
   font-weight: 600;
+  white-space: nowrap;
   background: none;
   border: none;
   color: ${({ $active, theme }) =>
-    $active ? theme.colors.navbarLinkActive : theme.colors.navbarLinkInactive};
+    $active ? theme.colors.ink : theme.onDark.title};
   cursor: pointer;
   user-select: none;
 `;
@@ -32,8 +37,6 @@ export const NavLink = styled(Link)<{ $active?: boolean }>`
 
 export const NavToggle = styled.button<{ $active?: boolean }>`
   ${navItem}
-  display: flex;
-  align-items: center;
   gap: 4px;
 `;
 
@@ -41,10 +44,7 @@ export const ActiveNavIndicator = styled(motion.span)`
   position: absolute;
   inset: 0;
   border-radius: 9999px;
-  background: ${({ theme }) => theme.colors.navbarLinkBgActive};
-  border: 1px solid ${({ theme }) => theme.colors.navbarBorder};
-  box-shadow: inset 0 1px 0 0
-    ${({ theme }) => theme.colors.navbarGlassHighlight};
+  background: ${({ theme }) => theme.colors.white};
   z-index: -1;
 `;
 
@@ -58,7 +58,7 @@ export const MenuAnchor = styled.div`
 
 export const Menu = styled(motion.div)`
   position: absolute;
-  top: calc(100% + 8px);
+  top: calc(100% + 16px);
   left: 50%;
   margin-left: -130px;
   min-width: 260px;

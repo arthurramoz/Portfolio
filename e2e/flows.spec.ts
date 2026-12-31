@@ -2,16 +2,22 @@ import { expect, test } from './fixtures';
 
 test('da home ao detalhe do projeto', async ({ page }) => {
   await page.goto('/home');
-  await page
-    .getByRole('link', { name: 'Certeza que Tem', exact: true })
-    .click();
-
+  const project = page.getByRole('link', {
+    name: 'Certeza que Tem',
+    exact: true,
+  });
   const dialog = page.getByRole('dialog', { name: 'Certeza que Tem' });
-  await expect(dialog).toBeVisible();
-  await expect(page).toHaveURL(/\/projetos\?project=/);
 
+  await project.focus();
+  await page.keyboard.press('Enter');
+  await expect(dialog).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(dialog).toBeHidden();
+  await expect(project).toBeFocused();
+
+  await page.goto((await project.getAttribute('href')) ?? '');
+  await expect(page).toHaveURL(/\/projetos\?project=/);
+  await expect(dialog).toBeVisible();
 });
 
 test('filtra os projetos', async ({ page }) => {

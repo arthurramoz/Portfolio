@@ -49,7 +49,6 @@ const lightColors = {
   navbarGlassHighlight: 'rgba(255, 255, 255, 0.85)',
   navbarGlassShadow:
     '0 10px 36px rgba(0, 0, 0, 0.06), inset 0 1px 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 1px 0 rgba(0, 0, 0, 0.03)',
-  orb: '#1e1e23',
   brandInk: '#0B1220',
   brandDot: '#0A7F98',
   navbarLinkActive: 'rgba(26, 26, 26, 1)',
@@ -105,7 +104,6 @@ const darkColors: ThemeColors = {
   navbarGlassHighlight: 'rgba(255, 255, 255, 0.16)',
   navbarGlassShadow:
     '0 12px 40px rgba(0, 0, 0, 0.42), inset 0 1px 1px 0 rgba(255, 255, 255, 0.18), inset 0 -1px 1px 0 rgba(0, 0, 0, 0.3)',
-  orb: '#dcf0f5',
   brandInk: '#FFFFFF',
   brandDot: '#48CAE4',
   navbarLinkActive: 'rgba(255, 255, 255, 0.98)',

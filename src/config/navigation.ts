@@ -8,6 +8,7 @@ export interface NavItem {
 }
 
 export const HOME_PATH = '/home';
+export const CONTACT_PATH = '/contato';
 
 export const MAIN_LINKS: NavItem[] = [
   { href: '/projetos', labelKey: 'nav.projects' },

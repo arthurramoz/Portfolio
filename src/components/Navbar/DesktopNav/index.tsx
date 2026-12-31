@@ -3,7 +3,7 @@
 import type { ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { HOME_PATH, MAIN_LINKS } from '@/config/navigation';
+import { MAIN_LINKS } from '@/config/navigation';
 import ActiveIndicator from './ActiveIndicator';
 import ProfileMenu from './ProfileMenu';
 import { LinkGroup, Nav, NavLink } from './styles';
@@ -32,9 +32,6 @@ const DesktopNav = () => {
   return (
     <Nav>
       <LinkGroup>
-        <NavEntry href={HOME_PATH} active={pathname === HOME_PATH}>
-          {t('nav.home')}
-        </NavEntry>
         {MAIN_LINKS.map(({ href, labelKey }) => (
           <NavEntry key={href} href={href} active={pathname.startsWith(href)}>
             {t(labelKey)}

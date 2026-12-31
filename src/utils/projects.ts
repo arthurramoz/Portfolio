@@ -24,6 +24,9 @@ export const findProjectByName = (projects: ProjectItem[], name: string) => {
   return match?.project;
 };
 
+export const getProjectImage = ({ cover, images }: ProjectItem) =>
+  cover ?? images?.[0];
+
 const mediaRank = (project: ProjectItem) => {
   if (project.cover) return 0;
   return project.images?.length ? 1 : 2;

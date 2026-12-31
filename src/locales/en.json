@@ -42,7 +42,6 @@
   "projects.type.saas": "SaaS",
   "projects.type.other": "Other",
   "project.cqt.duration": "7 months",
-  "project.impulsse.duration": "2 months",
   "project.lawhub.duration": "3 months",
   "project.localizemais.duration": "2 months",
   "project.medconfere.duration": "2 months",
@@ -66,9 +65,6 @@
   "project.cqt.seller.desc": "Seller panel with 43 components: advanced dashboard, complete order management, store profile, product registration, labels, drivers, campaigns and reports.",
   "project.cqt.seller.role": "Integration and Backend (took over after dev left)",
   "project.cqt.seller.features": "Dashboard, Orders, Store, Products, Labels, Drivers, Campaigns, Reports, PIX, Inventory, Returns, PDF",
-  "project.impulsse.desc": "Occupational health platform and CRM with 19 modules, including a chatbot, rich text editor, financial management and NextAuth authentication.",
-  "project.impulsse.role": "Bug fixes and integrations",
-  "project.impulsse.highlight": "19 service modules",
   "project.lawhub.desc": "LegalTech platform for legal management with embedded PDF viewer, contract management, lawsuits and financials. Integration from scratch with Framer Motion animations.",
   "project.lawhub.role": "Integration from scratch + bug fixes",
   "project.lawhub.highlight": "Embedded PDF viewer",
@@ -295,5 +291,9 @@
   "content.retry": "Try again",
   "language.loading": "Translating…",
   "nav.about": "About",
-  "settings.cursor.toggle": "Arthur's cursor"
+  "settings.cursor.toggle": "Arthur's cursor",
+  "project.visor.desc": "Interactive page that reveals a racing helmet as you move the cursor or your finger. The effect uses WebGL with a custom shader, no 3D library, and the real Interlagos circuit is drawn in the background. It has 3 color palettes and saves your choices in the browser. The pilot is fictional, with AI-generated photos.",
+  "project.visor.role": "Design & Frontend Development",
+  "project.visor.highlight": "WebGL with a custom shader",
+  "project.visor.mobile.desc": "Mobile version, with the effect controlled by touch."
 }

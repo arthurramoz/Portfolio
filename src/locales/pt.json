@@ -42,7 +42,6 @@
   "projects.type.saas": "SaaS",
   "projects.type.other": "Outros",
   "project.cqt.duration": "7 meses",
-  "project.impulsse.duration": "2 meses",
   "project.lawhub.duration": "3 meses",
   "project.localizemais.duration": "2 meses",
   "project.medconfere.duration": "2 meses",
@@ -66,9 +65,6 @@
   "project.cqt.seller.desc": "Painel do vendedor com 43 componentes: dashboard avançado, gestão completa de pedidos, perfil da loja, cadastro de produtos, etiquetas, motoristas, campanhas e relatórios.",
   "project.cqt.seller.role": "Integração e Backend (assumiu após saída do dev)",
   "project.cqt.seller.features": "Dashboard, Pedidos, Loja, Produtos, Etiquetas, Motoristas, Campanhas, Relatórios, PIX, Estoque, Devoluções, PDF",
-  "project.impulsse.desc": "Plataforma de saúde ocupacional e CRM com 19 módulos. Inclui chatbot, editor de texto, gestão financeira e autenticação com NextAuth.",
-  "project.impulsse.role": "Ajustes de bugs e integrações",
-  "project.impulsse.highlight": "19 Módulos Corporativos",
   "project.lawhub.desc": "Plataforma LegalTech de alta performance para gestão jurídica integrada, com visualizador nativo de documentos PDF, controle de contratos, processos jurídicos, gestão financeira e animações fluidas com Framer Motion.",
   "project.lawhub.role": "Integração do zero + resolução de bugs",
   "project.lawhub.highlight": "Visualizador de PDF + LegalTech",
@@ -295,5 +291,9 @@
   "content.retry": "Tentar de novo",
   "language.loading": "Traduzindo…",
   "nav.about": "Sobre",
-  "settings.cursor.toggle": "Cursor do Arthur"
+  "settings.cursor.toggle": "Cursor do Arthur",
+  "project.visor.desc": "Página interativa que revela um capacete de corrida conforme você move o cursor ou o dedo. O efeito usa WebGL com shader próprio, sem biblioteca 3D, e o traçado real de Interlagos é desenhado ao fundo. Tem 3 paletas de cores e guarda as suas escolhas no navegador. O piloto é fictício, com fotos geradas por IA.",
+  "project.visor.role": "Design e Desenvolvimento Front-End",
+  "project.visor.highlight": "WebGL com shader próprio",
+  "project.visor.mobile.desc": "Versão para celular, com o efeito controlado pelo dedo."
 }

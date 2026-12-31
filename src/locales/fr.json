@@ -42,7 +42,6 @@
   "projects.type.saas": "SaaS",
   "projects.type.other": "Autre",
   "project.cqt.duration": "7 mois",
-  "project.impulsse.duration": "2 mois",
   "project.lawhub.duration": "3 mois",
   "project.localizemais.duration": "2 mois",
   "project.medconfere.duration": "2 mois",
@@ -66,9 +65,6 @@
   "project.cqt.seller.desc": "Panel vendeur avec 43 composants: dashboard avancé, gestion complète des commandes, profil boutique, enregistrement produits, étiquettes, livreurs, campagnes et rapports.",
   "project.cqt.seller.role": "Intégration et Backend (a repris après départ du dev)",
   "project.cqt.seller.features": "Dashboard, Commandes, Boutique, Produits, Étiquettes, Livreurs, Campagnes, Rapports, PIX, Stock, Retours, PDF",
-  "project.impulsse.desc": "Plateforme de santé au travail et CRM avec 19 modules, incluant chatbot, éditeur de texte, gestion financière et authentification NextAuth.",
-  "project.impulsse.role": "Corrections bugs et intégrations",
-  "project.impulsse.highlight": "19 modules de service",
   "project.lawhub.desc": "Plateforme LegalTech de gestion juridique avec visionneuse PDF intégrée, gestion de contrats, procès et finances. Intégration de zéro avec animations Framer Motion.",
   "project.lawhub.role": "Intégration de zéro + corrections bugs",
   "project.lawhub.highlight": "Visionneuse PDF intégrée",
@@ -295,5 +291,9 @@
   "content.retry": "Réessayer",
   "language.loading": "Traduction…",
   "nav.about": "À propos",
-  "settings.cursor.toggle": "Curseur d'Arthur"
+  "settings.cursor.toggle": "Curseur d'Arthur",
+  "project.visor.desc": "Page interactive qui révèle un casque de course lorsque vous déplacez le curseur ou le doigt. L'effet utilise WebGL avec un shader sur mesure, sans bibliothèque 3D, et le vrai tracé d'Interlagos est dessiné en arrière-plan. Elle propose 3 palettes de couleurs et enregistre vos choix dans le navigateur. Le pilote est fictif, avec des photos générées par IA.",
+  "project.visor.role": "Design et Développement Front-End",
+  "project.visor.highlight": "WebGL avec shader sur mesure",
+  "project.visor.mobile.desc": "Version mobile, avec l'effet contrôlé au doigt."
 }

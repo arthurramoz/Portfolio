@@ -1,8 +1,55 @@
 [
   {
+    "title": "Behind the Visor",
+    "context": "personal",
+    "homeOrder": 1,
+    "descriptionKey": "project.visor.desc",
+    "featured": true,
+    "year": 2026,
+    "month": 12,
+    "projectType": "landing",
+    "platformType": "web",
+    "link": "https://behind-the-visor.vercel.app",
+    "cover": "/projects/covers/visor.webp",
+    "images": [
+      "/projects/behind-the-visor/1.webp",
+      "/projects/behind-the-visor/2.webp",
+      "/projects/behind-the-visor/3.webp",
+      "/projects/behind-the-visor/4.webp"
+    ],
+    "tags": [
+      "Next.js 15",
+      "React",
+      "TypeScript",
+      "WebGL",
+      "GLSL",
+      "GSAP",
+      "Styled-Components"
+    ],
+    "roleKey": "project.visor.role",
+    "highlightKey": "project.visor.highlight",
+    "platforms": [
+      {
+        "title": "Mobile",
+        "descriptionKey": "project.visor.mobile.desc",
+        "portrait": true,
+        "images": [
+          "/projects/behind-the-visor/m/1.webp",
+          "/projects/behind-the-visor/m/2.webp",
+          "/projects/behind-the-visor/m/3.webp",
+          "/projects/behind-the-visor/m/4.webp"
+        ],
+        "tags": [
+          "Touch",
+          "Responsive"
+        ]
+      }
+    ]
+  },
+  {
     "title": "Certeza que Tem",
     "context": "professional",
-    "homeOrder": 1,
+    "homeOrder": 2,
     "descriptionKey": "project.cqt.desc",
     "featured": true,
     "year": 2026,
@@ -142,7 +189,7 @@
   {
     "title": "Queimando o Bacon",
     "context": "professional",
-    "homeOrder": 2,
+    "homeOrder": 3,
     "descriptionKey": "project.qb.desc",
     "featured": true,
     "year": 2026,
@@ -209,32 +256,9 @@
     ]
   },
   {
-    "title": "Impulsse",
-    "context": "professional",
-    "descriptionKey": "project.impulsse.desc",
-    "year": 2024,
-    "month": 12,
-    "projectType": "dashboard",
-    "platformType": "web",
-    "tags": [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "Styled-Components",
-      "Tailwind CSS",
-      "Chart.js",
-      "Draft.js",
-      "Next Auth",
-      "Swiper"
-    ],
-    "roleKey": "project.impulsse.role",
-    "durationKey": "project.impulsse.duration",
-    "highlightKey": "project.impulsse.highlight"
-  },
-  {
     "title": "Dra. Solange",
     "context": "professional",
-    "homeOrder": 3,
+    "homeOrder": 4,
     "descriptionKey": "project.solange.desc",
     "featured": true,
     "year": 2026,

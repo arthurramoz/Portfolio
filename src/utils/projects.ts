@@ -7,7 +7,6 @@ const normalize = (value: string) =>
     .normalize('NFD')
     .replace(/[^a-z0-9]/g, '');
 
-/** Acha o projeto de um link como /projetos?project=nome. */
 export const findProjectByName = (projects: ProjectItem[], name: string) => {
   const wanted = normalize(name);
   if (!wanted) return undefined;
@@ -25,7 +24,6 @@ export const findProjectByName = (projects: ProjectItem[], name: string) => {
   return match?.project;
 };
 
-/** Projetos com capa primeiro, depois os que têm prints. */
 const mediaRank = (project: ProjectItem) => {
   if (project.cover) return 0;
   return project.images?.length ? 1 : 2;

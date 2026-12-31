@@ -150,7 +150,6 @@ export const SkillTag = styled.span`
   color: ${({ theme }) => theme.colors.text};
 `;
 
-/** Área de toque maior que o ícone. */
 export const CertificateLink = styled.a`
   display: inline-flex;
   flex-shrink: 0;

@@ -2,7 +2,6 @@ import type { ContributionDay } from '@/types/github';
 
 const DAYS_SHOWN = 364;
 
-/** Agrupa os dias em semanas (colunas do gráfico), começando no domingo. */
 export const groupByWeek = (days: ContributionDay[]): ContributionDay[][] => {
   const weeks: ContributionDay[][] = [];
 

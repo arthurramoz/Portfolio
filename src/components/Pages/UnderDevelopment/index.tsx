@@ -19,7 +19,6 @@ import {
 
 const TABS = ['Portfolio', 'Sobre mim'] as const;
 
-/** Primeira versão do portfólio, guardada como registro (só em português). */
 const UnderDevelopment = () => {
   const [activeTab, setActiveTab] = useState<(typeof TABS)[number]>(TABS[0]);
   const [days, setDays] = useState<number | null>(null);

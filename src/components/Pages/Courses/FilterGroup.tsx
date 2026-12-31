@@ -9,7 +9,6 @@ interface FilterGroupProps {
   label: string;
   options: string[];
   selected: string[];
-  /** `null` limpa a seleção. */
   onToggle: (value: string | null) => void;
 }
 

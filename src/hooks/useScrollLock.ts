@@ -2,7 +2,6 @@
 
 import { useEffect } from 'react';
 
-/** Trava a rolagem da página enquanto um diálogo está aberto. */
 export const useScrollLock = (locked: boolean) => {
   useEffect(() => {
     if (!locked) return undefined;

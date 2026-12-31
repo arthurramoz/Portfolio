@@ -20,7 +20,6 @@ const IDLE_SPEED = 0.00004;
 const DRAG = 0.0002;
 const MAX_DRAG_SPEED = 80;
 const FRICTION = 0.98;
-/** Camadas de profundidade: cada uma é desenhada com uma opacidade. */
 const LAYERS = 8;
 
 const WAVE_ENTER = 26;
@@ -33,10 +32,6 @@ interface Point {
   y: number;
 }
 
-/**
- * Esfera de pontos do hero. Gira sozinha, acompanha o arrasto do mouse e forma
- * ondas por onde ele passa. Devolve a função que encerra tudo.
- */
 export const createOrb = (canvas: HTMLCanvasElement, color: string) => {
   const context = canvas.getContext('2d');
   if (!context) return () => undefined;

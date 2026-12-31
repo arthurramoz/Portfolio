@@ -1,6 +1,5 @@
 import '@testing-library/jest-dom/vitest';
 
-/** O jsdom não implementa estas APIs do navegador. */
 Object.defineProperty(window, 'matchMedia', {
   writable: true,
   value: (query: string) => ({

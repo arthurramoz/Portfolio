@@ -15,13 +15,11 @@ export const MAIN_LINKS: NavItem[] = [
   { href: '/cases', labelKey: 'nav.cases' },
 ];
 
-/** Agrupados sob "Perfil" no menu e no rodapé. */
 export const PROFILE_MENU: NavItem[] = [
   { href: '/skills', labelKey: 'nav.skills', icon: FiLayers },
   { href: '/cursos', labelKey: 'nav.courses', icon: FiAward },
 ];
 
-/** Seções da home: `id` é o atributo da `<section>` correspondente. */
 export const HOME_SECTIONS = [
   { id: 'home', labelKey: 'nav.home' },
   { id: 'projects', labelKey: 'home.featured.tag' },

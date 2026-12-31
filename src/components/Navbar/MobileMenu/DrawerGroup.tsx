@@ -11,7 +11,6 @@ interface DrawerGroupProps {
   children: ReactNode;
 }
 
-/** Item do menu que abre uma lista de links. */
 const DrawerGroup = ({ label, active, children }: DrawerGroupProps) => {
   const [open, setOpen] = useState(false);
 

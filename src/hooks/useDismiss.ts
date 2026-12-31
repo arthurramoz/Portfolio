@@ -2,7 +2,6 @@
 
 import { useEffect, useRef } from 'react';
 
-/** Fecha um menu ao clicar fora dele ou apertar Esc. */
 export const useDismiss = <T extends HTMLElement>(
   open: boolean,
   onDismiss: () => void,

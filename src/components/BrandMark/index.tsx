@@ -3,13 +3,9 @@
 import styled from 'styled-components';
 
 interface BrandMarkProps {
-  /** Largura em px; a altura segue a proporção do símbolo. */
   size?: number;
-  /** Cor do "A". Padrão: theme.colors.brandInk (muda com o tema). */
   ink?: string;
-  /** Cor do ponto ".digital". Padrão: theme.colors.brandDot. */
   dot?: string;
-  /** Texto acessível. Sem ele, o símbolo é decorativo (aria-hidden). */
   label?: string;
 }
 
@@ -26,7 +22,6 @@ const Svg = styled.svg<{ $ink?: string; $dot?: string }>`
   }
 `;
 
-/** Símbolo da marca Arthur Ramos Digital: o "A" em arco + o ponto ".digital". */
 const BrandMark = ({ size = 32, ink, dot, label }: BrandMarkProps) => {
   return (
     <Svg

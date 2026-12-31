@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from 'react';
 
-/** Id da seção visível no momento, para destacar o item no menu. */
 export const useActiveSection = (ids: readonly string[], enabled: boolean) => {
   const [active, setActive] = useState(ids[0]);
 

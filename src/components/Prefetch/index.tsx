@@ -8,7 +8,6 @@ import { createQueryClient } from '@/libs/queryClient';
 
 interface PrefetchableQuery {
   queryKey: QueryKey;
-  // Cada query tem o próprio tipo de dado; aqui só importa a chave
   queryFn?: unknown;
 }
 
@@ -17,10 +16,6 @@ interface PrefetchProps {
   children: ReactNode;
 }
 
-/**
- * Busca os dados no servidor e entrega a página já preenchida: o HTML sai com o
- * conteúdo (importante para SEO) e o React Query assume no navegador.
- */
 const Prefetch = async ({ queries, children }: PrefetchProps) => {
   const queryClient = createQueryClient();
 

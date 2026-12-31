@@ -30,7 +30,6 @@ export const GraphNote = styled.span`
   color: ${({ theme }) => theme.colors.subtitle};
 `;
 
-/** Mostra as semanas mais recentes primeiro quando não cabe tudo na tela. */
 export const GraphScroll = styled.div`
   display: flex;
   justify-content: flex-end;

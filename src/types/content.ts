@@ -16,7 +16,6 @@ export interface CaseStudy {
   tags: string[];
   metrics: CaseMetric[];
   accentColor: string;
-  /** Nome do ícone em `@/config/icons` */
   icon: string;
 }
 
@@ -48,7 +47,6 @@ export interface Skill {
   name: string;
   icon: string;
   color: string;
-  /** 1 a 5: define o tamanho do bloco */
   level: number;
 }
 

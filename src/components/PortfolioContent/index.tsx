@@ -6,11 +6,6 @@ import { useAccessibility } from '@/contexts/AccessibilityContext';
 import { useLiteMode } from '@/hooks/useLiteMode';
 import { MAIN_CONTENT_ID } from '@/components/SkipLink';
 
-/**
- * Fundo do portfólio. No desktop, três blobs animados; no celular e com
- * "reduzir animações" ligado, o fundo é um gradiente estático em CSS
- * (definido em Main), sem blur nem animação rodando.
- */
 const PortfolioContent = ({ children }: PropsWithChildren) => {
   const lite = useLiteMode();
   const { motionReduced } = useAccessibility();

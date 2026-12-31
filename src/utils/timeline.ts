@@ -1,7 +1,3 @@
-/**
- * Os títulos vêm no formato "Cargo: Empresa". Separa as duas partes para a
- * empresa receber destaque próprio.
- */
 export const splitTitle = (title: string) => {
   const colon = title.lastIndexOf(':');
   if (colon === -1) return { main: title, accent: '' };

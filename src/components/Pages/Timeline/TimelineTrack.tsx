@@ -11,7 +11,6 @@ interface TimelineTrackProps {
   entries: TimelineEntry[];
 }
 
-/** Linha vertical que se preenche conforme a página rola. */
 const TimelineTrack = ({ entries }: TimelineTrackProps) => {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({

@@ -7,7 +7,6 @@ export interface PointerPosition {
   y: number;
 }
 
-/** Passo de aproximação: 0 fica parado, 1 vai direto ao alvo. */
 export const follow = (
   current: PointerPosition,
   target: PointerPosition,
@@ -17,7 +16,6 @@ export const follow = (
   y: current.y + (target.y - current.y) * ease,
 });
 
-/** Chama `onFrame` a cada quadro com a posição do mouse, só enquanto ativo. */
 export const usePointerLoop = (
   enabled: boolean,
   onFrame: (mouse: PointerPosition) => void,

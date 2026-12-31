@@ -21,7 +21,6 @@ const SettingsPage = () => {
   const { themeMode, toggleTheme } = useAppTheme();
   const { cursorMode, toggleCursor } = useCursor();
   const { t } = useLanguage();
-  // O cursor customizado só existe com mouse: a opção some no toque
   const lite = useLiteMode();
   const dark = themeMode === 'dark';
   const modernCursor = cursorMode === 'modern';

@@ -8,7 +8,6 @@ import { AppThemeProvider } from '@/contexts/ThemeContext';
 import { createQueryClient } from '@/libs/queryClient';
 import type { Language } from '@/types/language';
 
-/** Renderiza com os mesmos provedores do site, em português por padrão. */
 export const renderApp = (ui: ReactElement, language: Language = 'pt') => {
   localStorage.setItem('@Portfolio:lang', language);
 

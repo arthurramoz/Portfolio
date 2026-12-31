@@ -27,12 +27,10 @@ export const GlobalStyle = createGlobalStyle`
     touch-action: manipulation;
   }
 
-  /* Âncoras e o link de pular conteúdo não ficam sob a navbar fixa */
   section[id], main[id] {
     scroll-margin-top: 112px;
   }
 
-  /* Cursor customizado so existe com mouse em tela larga */
   @media (hover: hover) and (pointer: fine) and (min-width: 1025px) {
     html.modern-cursor, html.modern-cursor body {
       cursor: none;
@@ -43,7 +41,6 @@ export const GlobalStyle = createGlobalStyle`
     }
   }
 
-  /* Modo leve: blur de fundo custa caro na GPU do celular */
   ${liteMedia} {
     *, *::before, *::after {
       backdrop-filter: none !important;
@@ -69,11 +66,6 @@ export const GlobalStyle = createGlobalStyle`
     color: inherit;
   }
 
-  /*
-   * O contorno padrão sai e o foco vira um anel com as cores do tema. O outline
-   * transparente só aparece no modo de alto contraste do sistema, que ignora
-   * box-shadow. O seletor repetido vence a sombra própria de cada componente.
-   */
   :focus:focus {
     outline: 2px solid transparent;
   }

@@ -22,7 +22,6 @@ const enter = (delay = 0) => ({
   transition: { duration: 0.5, ease: EASE_OUT, delay },
 });
 
-/** Cabeçalho padrão das páginas internas. */
 const PageHeader = ({ tag, title, description, children }: PageHeaderProps) => (
   <PageTitleWrapper>
     {tag && <PageTag {...enter()}>{tag}</PageTag>}

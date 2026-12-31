@@ -12,7 +12,6 @@ export default defineConfig({
   reporter: process.env.CI ? [['github'], ['html', { open: 'never' }]] : 'list',
   use: {
     baseURL,
-    // PW_CHANNEL=chrome (ou msedge) usa o navegador já instalado na máquina
     channel: process.env.PW_CHANNEL,
     locale: 'pt-BR',
     trace: 'on-first-retry',
@@ -21,7 +20,6 @@ export default defineConfig({
     { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
     { name: 'mobile', use: { ...devices['Pixel 7'] } },
   ],
-  // Testa o build de produção: rode `yarn build` antes
   webServer: {
     command: `yarn start -p ${PORT}`,
     url: `${baseURL}/home`,

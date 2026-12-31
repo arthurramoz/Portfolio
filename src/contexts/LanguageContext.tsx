@@ -24,7 +24,6 @@ const STORAGE_KEY = '@Portfolio:lang';
 
 type Dictionary = Record<string, string>;
 export type DictionaryKeys = keyof typeof ptDict;
-/** Chaves conhecidas têm autocompletar; as que vêm dos dados são `string`. */
 export type TranslationKey = DictionaryKeys | (string & Record<never, never>);
 
 const dictionaries: Record<Language, Dictionary> = {

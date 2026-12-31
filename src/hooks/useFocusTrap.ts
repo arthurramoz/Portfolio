@@ -5,10 +5,6 @@ import { useEffect, useRef } from 'react';
 const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
-/**
- * Mantém o foco do teclado dentro de um diálogo enquanto ele está aberto,
- * fecha com Esc e devolve o foco ao elemento que abriu o diálogo.
- */
 export const useFocusTrap = <T extends HTMLElement>(
   active: boolean,
   onClose: () => void,

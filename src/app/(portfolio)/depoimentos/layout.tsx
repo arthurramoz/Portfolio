@@ -7,7 +7,6 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: '/depoimentos' },
-  // Sem depoimentos publicados ainda: fora do índice até haver recomendações reais
   robots: { index: false, follow: true },
   openGraph: {
     title,

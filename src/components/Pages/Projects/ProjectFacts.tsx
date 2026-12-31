@@ -10,7 +10,6 @@ interface ProjectFactsProps {
   className?: string;
 }
 
-/** Destaque e duração do projeto. */
 const ProjectFacts = ({ project, className }: ProjectFactsProps) => {
   const { t } = useLanguage();
   const { highlightKey, durationKey } = project;

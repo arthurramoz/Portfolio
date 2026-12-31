@@ -24,7 +24,6 @@ interface TimelineItemProps {
   cardLeft: boolean;
 }
 
-/** O ref é usado pela animação de saída do AnimatePresence. */
 const TimelineItem = forwardRef<HTMLDivElement, TimelineItemProps>(
   ({ entry, cardLeft }, ref) => {
     const { language, t } = useLanguage();

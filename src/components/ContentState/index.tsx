@@ -28,12 +28,10 @@ const RetryButton = styled.button`
 
 interface ContentStateProps<T> {
   query: UseQueryResult<T[]>;
-  /** Texto ou bloco exibido quando a consulta volta sem itens. */
   empty: ReactNode;
   children: (items: T[]) => ReactNode;
 }
 
-/** Cobre os quatro estados de uma lista: carregando, erro, vazia e pronta. */
 const ContentState = <T,>({ query, empty, children }: ContentStateProps<T>) => {
   const { t } = useLanguage();
 

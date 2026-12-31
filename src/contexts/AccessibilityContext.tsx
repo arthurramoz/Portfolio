@@ -17,7 +17,6 @@ import {
 } from '@/services/accessibility.service';
 
 interface AccessibilityContextData extends AccessibilityPreferences {
-  /** Toggle do site OU prefers-reduced-motion do sistema */
   motionReduced: boolean;
   toggleLargeText: () => void;
   toggleReduceAnimations: () => void;

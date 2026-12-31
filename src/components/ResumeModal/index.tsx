@@ -33,7 +33,6 @@ interface ResumeModalProps {
 }
 
 const TITLE_ID = 'resume-modal-title';
-/** Espera o download começar antes de fechar o diálogo. */
 const CLOSE_DELAY = 250;
 
 const RESUMES = [

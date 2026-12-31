@@ -1,7 +1,3 @@
-/**
- * Fonte única das informações profissionais exibidas no portfólio.
- */
-
 export const PROFESSIONAL_NAME = 'Arthur Moreira Ramos';
 export const BRAND_NAME = 'Arthur Ramos Digital';
 export const SITE_URL = 'https://www.arthur-moreira-ramos.com.br';
@@ -20,7 +16,6 @@ export const PROFILE_LINKS = {
 
 export const GITHUB_USERNAME = 'arthurramoz';
 
-/** Início da experiência profissional (estágio Front-End na Mestres da Web). */
 export const CAREER_START = { year: 2024, month: 10 } as const;
 
 export const EDUCATION = {
@@ -50,7 +45,6 @@ export const EXPERIENCE: Record<'mestres' | 'codotech', CompanyExperience> = {
   },
 };
 
-/** Anos completos de experiência profissional desde CAREER_START. */
 export const getExperienceYears = (now: Date = new Date()) => {
   const months =
     (now.getFullYear() - CAREER_START.year) * 12 +
@@ -58,5 +52,4 @@ export const getExperienceYears = (now: Date = new Date()) => {
   return Math.max(0, Math.floor(months / 12));
 };
 
-/** Texto curto para contadores, ex.: "2+". */
 export const getExperienceLabel = (now?: Date) => `${getExperienceYears(now)}+`;

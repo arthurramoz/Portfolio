@@ -1,1 +1,1 @@
-/// <reference types="vitest/globals" />
+import 'vitest/globals';

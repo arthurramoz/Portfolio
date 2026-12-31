@@ -33,7 +33,6 @@ export const FieldLabel = styled.label`
   color: ${({ theme }) => theme.colors.title};
 `;
 
-/** Mesmo tamanho de fonte em repouso e em foco; o foco muda só a borda. */
 const control = css`
   width: 100%;
   padding: 16px 18px;

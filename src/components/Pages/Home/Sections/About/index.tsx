@@ -4,8 +4,7 @@ import Image from 'next/image';
 import { FiMapPin } from 'react-icons/fi';
 import HomeSection from '@/components/HomeSection';
 import { RevealItem } from '@/components/Reveal';
-import StatCard from '@/components/StatCard';
-import { CAREER_STATS, PROFESSIONAL_NAME } from '@/config/profile';
+import { PROFESSIONAL_NAME } from '@/config/profile';
 import { useLanguage } from '@/contexts/LanguageContext';
 import {
   BioColumn,
@@ -20,7 +19,6 @@ import {
   StacksBlock,
   StacksLabel,
   StacksRow,
-  StatsRow,
 } from './styles';
 
 const STACKS = [
@@ -38,15 +36,6 @@ const STACKS = [
   'Git',
   'Docker',
   'AWS',
-];
-
-const STATS = [
-  {
-    value: CAREER_STATS.professionalProjects,
-    labelKey: 'profile.stats.professional',
-  },
-  { value: CAREER_STATS.inProduction, labelKey: 'profile.stats.production' },
-  { value: CAREER_STATS.mobileAppsPublished, labelKey: 'profile.stats.apps' },
 ];
 
 const About = () => {
@@ -84,14 +73,6 @@ const About = () => {
             </Location>
           </BioColumn>
         </PhotoBioWrapper>
-      </RevealItem>
-
-      <RevealItem>
-        <StatsRow>
-          {STATS.map(({ value, labelKey }) => (
-            <StatCard key={labelKey} value={value} label={t(labelKey)} />
-          ))}
-        </StatsRow>
       </RevealItem>
 
       <RevealItem>

@@ -27,7 +27,6 @@ const PROJECT_START = new Date(2026, 0, 14);
 const ChangelogPage = () => {
   const { language, t } = useLanguage();
   const query = useQuery(versionsQuery);
-  // Depende do dia do visitante: calcula só no navegador
   const [now, setNow] = useState<Date | null>(null);
   useEffect(() => setNow(new Date()), []);
 

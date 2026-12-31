@@ -41,7 +41,6 @@ interface SectionHeaderProps {
   title: string;
 }
 
-/** Título das seções da home. */
 const SectionHeader = ({ subtitle, title }: SectionHeaderProps) => (
   <Wrapper>
     <Subtitle>{subtitle}</Subtitle>

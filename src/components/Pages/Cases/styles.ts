@@ -30,7 +30,6 @@ export const CaseHeader = styled.div`
   }
 `;
 
-/** A cor de cada case fica só no ícone; o texto usa as cores do tema. */
 export const CaseIconWrap = styled.div<{ $accent: string }>`
   display: flex;
   align-items: center;

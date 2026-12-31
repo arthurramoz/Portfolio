@@ -11,10 +11,6 @@ const contributions = Array.from({ length: 364 }, (_, index) => ({
   level: index % 5,
 }));
 
-/**
- * Página sem rede externa: as APIs de terceiros respondem dados fixos, para o
- * teste não depender de limite de uso nem de estarem no ar.
- */
 export const test = base.extend<{ errors: string[] }>({
   errors: [
     async ({ page }, use) => {
@@ -35,7 +31,6 @@ export const test = base.extend<{ errors: string[] }>({
       await page.route('https://www.googletagmanager.com/**', route =>
         route.fulfill({ contentType: 'text/javascript', body: '' }),
       );
-      // O aviso de cookies tem teste próprio
       await page.addInitScript(() => {
         localStorage.setItem('@Portfolio:cookie-consent', 'denied');
       });

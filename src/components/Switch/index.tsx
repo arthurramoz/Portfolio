@@ -30,7 +30,6 @@ interface SwitchProps {
   active: boolean;
 }
 
-/** Só o desenho: o estado é anunciado pelo botão com role="switch". */
 const Switch = ({ active }: SwitchProps) => (
   <Track $active={active} aria-hidden="true" />
 );

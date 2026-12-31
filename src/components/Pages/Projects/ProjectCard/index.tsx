@@ -29,16 +29,13 @@ const MAX_TAGS = 4;
 
 type ProjectCardProps = {
   project: ProjectItem;
-  /** Descrição com mais linhas */
   featured?: boolean;
-  /** Primeira dobra: carrega a imagem sem lazy */
   priority?: boolean;
 } & (
   | { onOpen: (project: ProjectItem) => void; href?: never }
   | { href: string; onOpen?: never }
 );
 
-/** O título é o botão (ou link) do card, e a área dele cobre o card inteiro. */
 const ProjectCard = ({
   project,
   onOpen,

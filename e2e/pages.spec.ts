@@ -34,7 +34,6 @@ ROUTES.forEach(route => {
       }, theme);
       await page.goto(route);
       await page.waitForLoadState('networkidle');
-      // Faz as seções com entrada ao rolar aparecerem
       await page.evaluate(async () => {
         for (let y = 0; y < document.body.scrollHeight; y += 400) {
           window.scrollTo({ top: y, behavior: 'instant' });

@@ -17,7 +17,6 @@ const Glow = styled.div`
   pointer-events: none;
 `;
 
-/** Luz suave atrás do cursor, do azul (esquerda) ao rosa (direita). */
 const CursorGlow = () => {
   const glowRef = useRef<HTMLDivElement>(null);
   const position = useRef({ x: 0, y: 0 });

@@ -27,7 +27,6 @@ interface HomeSectionProps {
   children: ReactNode;
 }
 
-/** Seção da home com título padrão e entrada animada. */
 const HomeSection = ({ id, subtitle, title, children }: HomeSectionProps) => (
   <Section id={id}>
     <RevealGroup>

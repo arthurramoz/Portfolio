@@ -18,7 +18,6 @@ export const Card = styled.article`
   border: 1px solid ${({ theme }) => theme.colors.btnSecondaryBorder};
   animation: ${riseIn} 0.4s ease both;
 
-  /* O foco do título contorna o card inteiro */
   &:has(h3 :focus-visible) {
     box-shadow: 0 0 0 3px ${({ theme }) => theme.colors.focusRing};
   }
@@ -130,7 +129,6 @@ const cardAction = css`
   white-space: nowrap;
   color: inherit;
 
-  /* Estica a área clicável até as bordas do card */
   &::after {
     content: '';
     position: absolute;
@@ -174,7 +172,6 @@ export const CardDescription = styled.p<{ $lines?: number }>`
   overflow: hidden;
 `;
 
-/* No celular as tecnologias ficam so no detalhe do projeto */
 export const CardTags = styled(TagsRow)`
   ${({ theme }) => theme.media.mobile} {
     display: none;

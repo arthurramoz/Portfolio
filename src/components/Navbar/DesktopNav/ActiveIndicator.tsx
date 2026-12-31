@@ -1,6 +1,5 @@
 import { ActiveNavIndicator } from './styles';
 
-/** Fundo do item atual; desliza de um item para o outro ao navegar. */
 const ActiveIndicator = () => (
   <ActiveNavIndicator
     layoutId="navbar-indicator"

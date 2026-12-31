@@ -18,7 +18,6 @@ import {
   SkillTile,
 } from './styles';
 
-/** A partir deste nível a tecnologia ocupa um bloco maior. */
 const LARGE_LEVEL = 4;
 
 const SkillItem = ({ skill }: { skill: Skill }) => {

@@ -23,7 +23,6 @@ const Anchor = styled.a`
   }
 `;
 
-/** Primeiro item do Tab: pula o menu e vai direto ao conteúdo da página. */
 const SkipLink = () => {
   const { t } = useLanguage();
 

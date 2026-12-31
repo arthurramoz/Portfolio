@@ -102,7 +102,6 @@ export const ModalBody = styled.div`
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
 
-  /* Itens de uma coluna flex com scroll nao podem encolher (a galeria sumia) */
   & > * {
     flex-shrink: 0;
   }

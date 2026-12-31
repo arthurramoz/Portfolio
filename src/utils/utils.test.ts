@@ -83,7 +83,6 @@ describe('projetos', () => {
 
 describe('groupByWeek', () => {
   it('começa uma coluna nova a cada domingo', () => {
-    // 2026-01-02 é sexta-feira
     const days = [2, 3, 4, 5].map(
       day => ({ date: `2026-01-0${day}` } as ContributionDay),
     );

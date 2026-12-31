@@ -73,7 +73,6 @@ const lightColors = {
   focusRing: '#0a7f98',
 };
 
-/** O contrato de cores nasce do tema claro; o escuro precisa ter as mesmas. */
 type ThemeColors = Record<keyof typeof lightColors, string>;
 
 const darkColors: ThemeColors = {

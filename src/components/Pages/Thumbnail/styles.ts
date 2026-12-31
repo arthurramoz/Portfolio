@@ -10,7 +10,6 @@ export const Container = styled.div`
   overflow: hidden;
   background: ${({ theme }) => theme.onDark.canvas};
 
-  /* O símbolo da marca fica branco: este quadro é sempre escuro */
   svg g {
     stroke: ${({ theme }) => theme.onDark.title};
   }
@@ -28,7 +27,6 @@ export const Screen = styled.div`
   }
 `;
 
-/** Escurece as telas atrás do texto. */
 export const Vignette = styled.div`
   position: absolute;
   inset: 0;

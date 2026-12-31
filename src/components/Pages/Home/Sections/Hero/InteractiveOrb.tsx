@@ -20,7 +20,6 @@ const Canvas = styled.canvas`
   animation: ${appear} 1s ease both;
 `;
 
-/** Só existe no desktop: no modo leve o canvas nem é montado. */
 const InteractiveOrb = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const lite = useLiteMode();

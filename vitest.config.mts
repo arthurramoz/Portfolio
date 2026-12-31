@@ -21,7 +21,6 @@ export default defineConfig({
         'src/app/**',
       ],
     },
-    // Regras e dados rodam em Node; só os componentes pagam o custo do jsdom
     projects: [
       {
         extends: true,

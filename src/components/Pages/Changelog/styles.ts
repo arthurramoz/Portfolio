@@ -44,7 +44,6 @@ export const Entry = styled(motion.article)<{ $current: boolean }>`
   position: relative;
   padding: 0 0 48px 32px;
 
-  /* Linha do tempo e marcador da versão */
   &::before,
   &::after {
     content: '';

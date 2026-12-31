@@ -15,14 +15,9 @@ import {
 interface ImageCarouselProps {
   images: string[];
   alt: string;
-  /** Prints de celular: várias telas lado a lado */
   portrait?: boolean;
 }
 
-/**
- * Galeria com scroll-snap nativo: arrastar no toque, setas no desktop.
- * Sem timers nem animação em JS, e as imagens carregam sob demanda.
- */
 const ImageCarousel = ({ images, alt, portrait }: ImageCarouselProps) => {
   const { t } = useLanguage();
   const trackRef = useRef<HTMLDivElement>(null);

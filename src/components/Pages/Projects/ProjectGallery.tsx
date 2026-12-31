@@ -19,7 +19,6 @@ import {
   SectionLabel,
 } from './styles';
 
-/** Cards da primeira dobra no desktop: carregam a capa sem lazy. */
 const PRIORITY_CARDS = 3;
 
 const ProjectGallery = ({ projects }: { projects: ProjectItem[] }) => {
@@ -27,7 +26,6 @@ const ProjectGallery = ({ projects }: { projects: ProjectItem[] }) => {
   const [selected, setSelected] = useState<ProjectItem | null>(null);
   const [filter, setFilter] = useState<ProjectFilter>('all');
 
-  // Abre o projeto vindo de /projetos?project=nome (links da home e externos)
   useEffect(() => {
     const name = new URLSearchParams(window.location.search).get('project');
     const match = name && findProjectByName(projects, name);

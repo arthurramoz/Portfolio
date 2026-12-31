@@ -11,7 +11,6 @@ export const Main = styled.main`
   align-items: center;
   overflow: hidden;
 
-  /* Modo leve: brilho de fundo estatico, sem blur e sem animacao */
   ${liteMedia} {
     background: radial-gradient(
         90% 420px at 0% 0%,

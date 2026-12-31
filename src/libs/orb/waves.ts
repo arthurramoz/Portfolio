@@ -13,7 +13,6 @@ export interface Wave {
   amplitude: number;
 }
 
-/** Onda no quadro atual: origem rotacionada e faixa que ela ocupa. */
 export interface WaveFrame {
   origin: Vector;
   cosBack: number;
@@ -41,7 +40,6 @@ export const toWaveFrames = (waves: Wave[], rotation: Rotation): WaveFrame[] =>
     amplitude,
   }));
 
-/** Afasta o ponto do centro conforme as ondas que passam por ele. */
 export const displace = (point: Vector, waves: WaveFrame[]): Vector => {
   let push = 0;
 

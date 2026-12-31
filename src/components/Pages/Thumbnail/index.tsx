@@ -15,7 +15,6 @@ import {
   Vignette,
 } from './styles';
 
-/** Quadro para captura de tela: imagem de capa do portfólio. */
 const ThumbnailPage = () => (
   <Container>
     {SCREENS.map(({ src, alt, width, height, position, rotation }) => (

@@ -11,7 +11,6 @@ import {
   PlatformTitle,
 } from './styles';
 
-/** Uma das plataformas de um produto (app do cliente, painel, etc.). */
 const PlatformDetails = ({ platform }: { platform: ProjectPlatform }) => {
   const { t } = useLanguage();
   const { title, images = [], portrait, featuresKey, tags } = platform;

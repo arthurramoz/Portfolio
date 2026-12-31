@@ -11,7 +11,6 @@ export interface ContactLabels {
   message: string;
 }
 
-/** Link do WhatsApp com a mensagem já preenchida no idioma do visitante. */
 export const buildWhatsAppUrl = (
   { name, message }: ContactMessage,
   labels: ContactLabels,

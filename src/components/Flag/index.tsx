@@ -10,7 +10,6 @@ const Image = styled.img`
 
 interface FlagProps {
   src: string;
-  /** Vazio quando o nome do idioma já aparece ao lado. */
   alt?: string;
   width?: number;
 }

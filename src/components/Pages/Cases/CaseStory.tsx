@@ -9,7 +9,6 @@ interface CaseStoryProps {
   study: CaseStudy;
 }
 
-/** Problema, solução e resultado do estudo de caso. */
 const CaseStory = ({ study }: CaseStoryProps) => {
   const { t } = useLanguage();
   const steps = [

@@ -42,7 +42,6 @@ export const SkillGrid = styled.ul`
     gap: 10px;
   }
 
-  /* Dois blocos grandes ou três pequenos por linha */
   ${({ theme }) => theme.media.mobile} {
     grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 8px;
@@ -54,7 +53,6 @@ const surface = css`
   border: 1px solid ${({ theme }) => theme.colors.btnSecondaryBorder};
 `;
 
-/** Quanto maior o domínio, maior o bloco. */
 export const SkillTile = styled.li<{ $large: boolean }>`
   ${surface}
   display: flex;

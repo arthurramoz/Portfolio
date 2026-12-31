@@ -41,7 +41,6 @@ import {
   SiWebpack,
 } from 'react-icons/si';
 
-/** Os dados guardam só o nome do ícone; aqui ele vira componente. */
 export const CONTENT_ICONS: Record<string, IconType> = {
   FiBell,
   FiBookOpen,

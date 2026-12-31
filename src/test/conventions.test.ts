@@ -3,10 +3,6 @@ import { darkTheme, lightTheme } from '@/styles/theme';
 import { fontSizes } from '@/styles/tokens';
 import { listFiles } from './files';
 
-/**
- * Regras de front-end do projeto, conferidas no código-fonte. Se um teste
- * falhar, a lista mostra o arquivo e a linha a corrigir.
- */
 const MAX_LINES = 300;
 
 const sources = listFiles('src', /\.tsx?$/)
@@ -24,7 +20,6 @@ const find = (pattern: RegExp, files = sources) =>
     ),
   );
 
-/** Contraste WCAG entre duas cores hexadecimais. */
 const contrast = (first: string, second: string) => {
   const luminance = (hex: string) => {
     const full = hex.length === 4 ? hex.replace(/[^#]/g, '$&$&') : hex;
@@ -77,7 +72,7 @@ describe('regras do código', () => {
 
   it('tamanhos de fonte vêm do tema', () => {
     const literal = /font-size:\s*[\d.]|fontSize:/;
-    const allowed = 'src/styles/global.ts'; // 120% da opção "textos grandes"
+    const allowed = 'src/styles/global.ts';
     expect(
       find(
         literal,

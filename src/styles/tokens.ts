@@ -1,4 +1,3 @@
-/** Valores compartilhados pelos temas claro e escuro. */
 export const breakpoints = {
   sm: '480px',
   mobile: '640px',
@@ -15,10 +14,6 @@ export const media = {
   xl: `@media (max-width: ${breakpoints.xl})`,
 } as const;
 
-/**
- * Escala tipográfica única do site. Tudo em rem, para acompanhar a opção
- * "textos grandes" e o zoom de fonte do navegador. Nada abaixo de 14px.
- */
 export const fontSizes = {
   caption: '0.875rem',
   small: '0.9375rem',
@@ -30,9 +25,7 @@ export const fontSizes = {
   h2: '2.5rem',
   h1: '3rem',
   display: '3.5rem',
-  /** Títulos que acompanham a largura da tela */
   fluid: 'clamp(1.75rem, 8vw, 2.25rem)',
-  /** Palavra decorativa ao fundo da página de contato */
   watermark: 'clamp(6rem, 18vw, 16rem)',
 } as const;
 
@@ -46,7 +39,6 @@ export const palette = {
   success: '#22c55e',
 } as const;
 
-/** Cores que identificam uma categoria e não mudam com o tema. */
 export const categories = {
   project: {
     ecommerce: palette.secondary1,
@@ -58,7 +50,6 @@ export const categories = {
   github: ['#9be9a8', '#40c463', '#30a14e', '#216e39'],
 } as const;
 
-/** Superfícies sempre escuras: modal de projeto, galeria e miniatura. */
 export const onDark = {
   surface: '#111114',
   canvas: '#0b0b0f',

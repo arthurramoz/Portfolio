@@ -9,10 +9,6 @@ import {
 
 const EMPTY: ContactMessage = { name: '', message: '' };
 
-/**
- * Monta a mensagem e abre o WhatsApp do visitante. O envio continua sendo dele:
- * por isso o link fica guardado, caso o navegador bloqueie a nova aba.
- */
 export const useContactForm = () => {
   const { t } = useLanguage();
   const [values, setValues] = useState(EMPTY);

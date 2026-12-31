@@ -33,7 +33,6 @@ export const rotate = (point: Vector, rotation: Rotation): Vector => {
   };
 };
 
-/** Ponto da esfera sob o cursor, já descontada a rotação atual. */
 export const screenToSphere = (
   dx: number,
   dy: number,
@@ -50,7 +49,6 @@ export const screenToSphere = (
   };
 };
 
-/** Pontos distribuídos numa esfera levemente ondulada. */
 export const createParticles = (): Vector[] =>
   Array.from({ length: PARTICLE_COUNT }, () => {
     const theta = Math.acos(2 * Math.random() - 1);

@@ -3,7 +3,6 @@ import type { Language } from '@/types/language';
 const capitalize = (value: string) =>
   value.charAt(0).toUpperCase() + value.slice(1);
 
-/** "Julho de 2026", "July 2026"… Sem mês, só o ano. */
 export const formatMonthYear = (
   language: Language,
   year: number,
@@ -19,7 +18,6 @@ export const formatMonthYear = (
   );
 };
 
-/** Data ISO (AAAA-MM-DD) no formato curto do idioma. */
 export const formatDate = (language: Language, isoDate: string) => {
   const [year, month, day] = isoDate.split('-').map(Number);
 
@@ -31,7 +29,6 @@ export const formatDate = (language: Language, isoDate: string) => {
 export const formatNumber = (language: Language, value: number) =>
   new Intl.NumberFormat(language).format(value);
 
-/** Tempo entre duas datas em meses e dias: "11 meses e 16 dias". */
 export const formatElapsed = (language: Language, start: Date, end: Date) => {
   let months =
     (end.getFullYear() - start.getFullYear()) * 12 +

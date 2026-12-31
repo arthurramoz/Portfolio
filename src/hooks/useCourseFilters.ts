@@ -12,7 +12,6 @@ const toggle = (selected: string[], value: string) =>
     ? selected.filter(item => item !== value)
     : [...selected, value];
 
-/** Filtros por organização e tecnologia, com paginação. Lista vazia = todos. */
 export const useCourseFilters = (courses: CourseItem[]) => {
   const [platforms, setPlatforms] = useState<string[]>([]);
   const [skills, setSkills] = useState<string[]>([]);

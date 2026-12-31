@@ -62,7 +62,6 @@ const NavButton = styled.button`
   color: ${({ theme }) => theme.onDark.title};
   z-index: 1;
 
-  /* No toque, o gesto de arrastar ja navega */
   @media (hover: none) {
     display: none;
   }

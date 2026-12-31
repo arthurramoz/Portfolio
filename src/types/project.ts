@@ -16,19 +16,15 @@ export interface ProjectPlatform {
   tags: string[];
   roleKey?: string;
   featuresKey?: string;
-  /** Prints de celular (retrato) */
   portrait?: boolean;
 }
 
 export interface ProjectItem {
   title: string;
   context: ProjectContext;
-  /** Posição na seleção da home; ausente quando o projeto não aparece lá */
   homeOrder?: number;
   descriptionKey: string;
-  /** Capa 4:3 usada nos cards */
   cover?: string;
-  /** Ícone/logo do projeto */
   logo?: string;
   images?: string[];
   tags: string[];

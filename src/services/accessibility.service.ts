@@ -10,7 +10,6 @@ export const DEFAULT_PREFERENCES: AccessibilityPreferences = {
   reduceAnimations: false,
 };
 
-/** Preferências salvas; valor ausente ou corrompido volta ao padrão. */
 export const loadPreferences = (): AccessibilityPreferences => {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}');

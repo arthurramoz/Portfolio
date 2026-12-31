@@ -21,10 +21,10 @@ describe('página de projetos', () => {
 
   it('abre pelo teclado', async () => {
     const { user } = renderApp(<ProjectsPage />);
-    (await screen.findByRole('button', { name: 'Portfólio v1' })).focus();
+    (await screen.findByRole('button', { name: 'Elementa' })).focus();
     await user.keyboard('{Enter}');
     expect(
-      screen.getByRole('dialog', { name: 'Portfólio v1' }),
+      screen.getByRole('dialog', { name: 'Elementa' }),
     ).toBeInTheDocument();
   });
 

@@ -345,57 +345,6 @@
     "featured": true
   },
   {
-    "title": "ElevenLabs",
-    "context": "personal",
-    "descriptionKey": "project.elevenlabs.desc",
-    "year": 2025,
-    "month": 9,
-    "projectType": "landing",
-    "platformType": "web",
-    "cover": "/projects/covers/elevenlabs.webp",
-    "logo": "/projects/logos/elevenlabs.svg",
-    "images": [
-      "/projects/eleven-labs.webp",
-      "/projects/eleven-labs2.webp",
-      "/projects/eleven-labs3.webp",
-      "/projects/eleven-labs4.webp",
-      "/projects/eleven-labs6.webp"
-    ],
-    "tags": [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "JavaScript",
-      "JSX",
-      "HTML",
-      "CSS",
-      "Styled-Components"
-    ],
-    "link": "https://project-eleven-lab.vercel.app/conversational-ai/dashboard",
-    "featured": true
-  },
-  {
-    "title": "Portfólio v1",
-    "context": "personal",
-    "descriptionKey": "project.portfolio.desc",
-    "year": 2024,
-    "month": 3,
-    "projectType": "landing",
-    "platformType": "web",
-    "images": [
-      "/projects/first-portfolio.webp",
-      "/projects/first-portfolio2.webp",
-      "/projects/first-portfolio3.webp",
-      "/projects/first-portfolio4.webp"
-    ],
-    "tags": [
-      "JavaScript",
-      "HTML",
-      "CSS"
-    ],
-    "link": "https://arthurramoz.github.io/Portfolio-1/index.html"
-  },
-  {
     "title": "Paragrafeado",
     "context": "personal",
     "descriptionKey": "project.paragrafeado.desc",

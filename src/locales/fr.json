@@ -22,8 +22,6 @@
   "footer.bio": "Développeur Front-End (React.js, Next.js, TypeScript) avec une expérience full stack en Node.js, PostgreSQL et produits SaaS.",
   "footer.versions": "Versions",
   "projects.empty": "Aucun projet ajouté pour le moment. Bientôt disponible !",
-  "project.elevenlabs.desc": "Projet personnel où j'ai recréé l'interface ElevenLabs avec Next.js, React, TypeScript et Styled-Components. Axé sur la reproduction du design, des animations et de l'expérience visuelle de la plateforme.",
-  "project.portfolio.desc": "Premier portfolio personnel, développé en 1 mois avec responsivité et animations multiples. Un site de 3 pages présentant profil, projets, formations et certifications: un CV interactif et complet.",
   "project.paragrafeado.desc": "Projet de navigation React axé sur la composantisation et le routage. Interface épurée pour l'exploration de contenu avec navigation fluide entre les pages.",
   "project.netflix.desc": "Refonte de Netflix avec intégration MySQL. Opérations CRUD complètes, connexion PHP et fonctionnalités de gestion de contenu. Projet associé à Fatec Mogi das Cruzes.",
   "project.calculadora.desc": "Calculatrice avancée développée en C avec plus de 2 500 lignes de code. Projet collaboratif à Fatec Mogi das Cruzes, couvrant des opérations basiques aux fonctions mathématiques complexes.",

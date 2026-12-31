@@ -101,7 +101,7 @@ const ProjectCard = ({
           {t(project.descriptionKey)}
         </CardDescription>
 
-        <ProjectFacts project={project} showPlatforms />
+        <ProjectFacts project={project} />
 
         <CardTags>
           {project.tags.slice(0, MAX_TAGS).map(tag => (

@@ -127,7 +127,7 @@ describe('GitHub', () => {
       ),
     );
     renderApp(<GitHub />);
-    expect(await screen.findByText('1.793')).toBeInTheDocument();
+    expect(await screen.findByText('1.793 no último ano')).toBeInTheDocument();
   });
 
   it('explica quando a API falha, sem mostrar zero', async () => {

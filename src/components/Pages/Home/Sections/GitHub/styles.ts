@@ -81,12 +81,3 @@ export const ProfileLink = styled.a`
     width: 100%;
   }
 `;
-
-export const StatsRow = styled.div`
-  display: flex;
-  gap: 16px;
-
-  ${({ theme }) => theme.media.sm} {
-    gap: 8px;
-  }
-`;

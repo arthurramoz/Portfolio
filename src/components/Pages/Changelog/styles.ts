@@ -1,13 +1,5 @@
 import styled from 'styled-components';
 
-export const DevTime = styled.p`
-  min-height: 1.5em;
-  max-width: 60ch;
-  font-size: ${({ theme }) => theme.fontSizes.body};
-  line-height: 1.5;
-  color: ${({ theme }) => theme.colors.subtitle};
-`;
-
 export const Entry = styled.article`
   display: grid;
   grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);

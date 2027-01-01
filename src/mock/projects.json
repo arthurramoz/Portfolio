@@ -57,7 +57,6 @@
     "month": 7,
     "projectType": "ecommerce",
     "platformType": "web",
-    "link": "https://certezaquetem.com.br/home",
     "cover": "/projects/covers/certeza-que-tem-4k.webp",
     "tone": "peach",
     "logo": "/projects/logos/cqt.png",
@@ -81,7 +80,6 @@
       "J&T Express"
     ],
     "roleKey": "project.cqt.role",
-    "durationKey": "project.cqt.duration",
     "highlightKey": "project.cqt.highlight",
     "platforms": [
       {
@@ -199,7 +197,6 @@
     "month": 6,
     "projectType": "ecommerce",
     "platformType": "web",
-    "link": "https://queimandobacon.com.br/",
     "cover": "/projects/covers/queimando-o-bacon-4k.webp",
     "tone": "red",
     "logo": "/projects/logos/qb.png",
@@ -224,7 +221,6 @@
       "Firebase"
     ],
     "roleKey": "project.qb.role",
-    "durationKey": "project.qb.duration",
     "highlightKey": "project.qb.highlight",
     "platforms": [
       {
@@ -298,7 +294,6 @@
       "UI/UX"
     ],
     "roleKey": "project.solange.role",
-    "durationKey": "project.solange.duration",
     "highlightKey": "project.solange.highlight"
   },
   {

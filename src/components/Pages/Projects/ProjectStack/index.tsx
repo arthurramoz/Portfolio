@@ -6,7 +6,7 @@ import ProjectCover from '@/components/ProjectCover';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useStillScene } from '@/hooks/useStillScene';
 import type { ProjectItem } from '@/types/project';
-import ProjectFacts from '../ProjectFacts';
+import ProjectHighlight from '../ProjectHighlight';
 import {
   Actions,
   Cover,
@@ -58,7 +58,7 @@ const ProjectStack = ({ projects, onOpen }: ProjectStackProps) => {
               </h3>
               {project.roleKey && <strong>{t(project.roleKey)}</strong>}
               <p>{t(project.descriptionKey)}</p>
-              <ProjectFacts project={project} />
+              <ProjectHighlight project={project} />
               <Actions>
                 <Details aria-hidden="true">
                   {t('projects.card.details')}

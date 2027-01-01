@@ -44,8 +44,6 @@ describe('página de projetos', () => {
 
   it.each([
     ['Behind the Visor', 'https://behind-the-visor.vercel.app'],
-    ['Certeza que Tem', 'https://certezaquetem.com.br/home'],
-    ['Queimando o Bacon', 'https://queimandobacon.com.br/'],
     ['Dra. Solange', 'https://adv-solange-pied.vercel.app/'],
     ['Elementa', 'https://www.playelementa.com/'],
   ])('%s leva ao site publicado em nova aba', async (title, href) => {
@@ -57,6 +55,21 @@ describe('página de projetos', () => {
     expect(live).toHaveAttribute('target', '_blank');
     expect(live).toHaveAttribute('rel', expect.stringContaining('noopener'));
   });
+
+  it.each(['Certeza que Tem', 'Queimando o Bacon'])(
+    '%s não leva para fora do portfólio',
+    async title => {
+      const { user } = renderApp(<ProjectsPage />);
+      const opener = await screen.findByRole('button', { name: title });
+      expect(
+        screen.queryByRole('link', { name: `Ver site: ${title}` }),
+      ).not.toBeInTheDocument();
+
+      await user.click(opener);
+      const dialog = screen.getByRole('dialog', { name: title });
+      expect(within(dialog).queryByRole('link')).not.toBeInTheDocument();
+    },
+  );
 
   it('abre o modal, fecha com Esc e devolve o foco', async () => {
     const { user } = renderApp(<ProjectsPage />);

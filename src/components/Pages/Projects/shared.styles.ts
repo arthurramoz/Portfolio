@@ -9,23 +9,14 @@ export const Logo = styled.img`
   background: ${({ theme }) => theme.onDark.surface};
 `;
 
-export const Facts = styled.ul`
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 16px;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-
-  li {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: ${({ theme }) => theme.fontSizes.caption};
-    font-weight: 600;
-    color: ${({ theme }) => theme.colors.title};
-    min-width: 0;
-  }
+export const Highlight = styled.div`
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: ${({ theme }) => theme.fontSizes.caption};
+  font-weight: 600;
+  color: ${({ theme }) => theme.colors.title};
 
   svg {
     flex-shrink: 0;

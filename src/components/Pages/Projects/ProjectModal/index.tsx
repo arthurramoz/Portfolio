@@ -17,7 +17,7 @@ import {
   ModalCloseButton,
   ModalDescription,
   ModalDialog,
-  ModalFacts,
+  ModalHighlight,
   ModalLead,
   ModalMedia,
   ModalMore,
@@ -85,7 +85,7 @@ const ProjectModal = ({ project, origin, onClose }: ProjectModalProps) => {
             <ModalTitle id={TITLE_ID}>{project.title}</ModalTitle>
             {project.roleKey && <ModalRole>{t(project.roleKey)}</ModalRole>}
             <ModalDescription>{t(project.descriptionKey)}</ModalDescription>
-            <ModalFacts project={project} />
+            <ModalHighlight project={project} />
             {project.link && (
               <LiquidAnchor
                 $variant="light"

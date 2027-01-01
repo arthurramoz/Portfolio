@@ -252,7 +252,12 @@
         "descriptionKey": "project.qb.courier.desc",
         "portrait": true,
         "images": [
-          "/projects/queimando-bacon-entregador/3.webp"
+          "/projects/queimando-bacon-entregador/deliveries.webp",
+          "/projects/queimando-bacon-entregador/order.webp",
+          "/projects/queimando-bacon-entregador/route.webp",
+          "/projects/queimando-bacon-entregador/history.webp",
+          "/projects/queimando-bacon-entregador/profile.webp",
+          "/projects/queimando-bacon-entregador/account.webp"
         ],
         "tags": [
           "React Native",

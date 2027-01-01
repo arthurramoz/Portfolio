@@ -16,6 +16,7 @@ import {
 } from '@/services/content.service';
 import { getProjects } from '@/services/projects.service';
 import { listFiles } from '@/test/files';
+import { COVER_WIDTHS, getCoverFile, hasReadySizes } from '@/utils/coverSize';
 
 const PUBLIC = join(process.cwd(), 'public');
 const dictionaries: Record<string, Record<string, string>> = { en, es, fr, ru };
@@ -75,6 +76,18 @@ describe('dados', () => {
 
     expect(images.length).toBeGreaterThan(20);
     expect(images.filter(src => !existsSync(join(PUBLIC, src)))).toEqual([]);
+  });
+
+  it('toda capa em 4K tem os tamanhos menores em public', async () => {
+    const covers = (await getProjects()).flatMap(({ cover }) =>
+      cover && hasReadySizes(cover) ? [cover] : [],
+    );
+    const files = covers.flatMap(src =>
+      COVER_WIDTHS.map(width => getCoverFile({ src, width })),
+    );
+
+    expect(covers.length).toBeGreaterThan(0);
+    expect(files.filter(src => !existsSync(join(PUBLIC, src)))).toEqual([]);
   });
 
   it('toda plataforma de curso tem logo em public', async () => {

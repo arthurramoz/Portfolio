@@ -19,6 +19,20 @@ describe('página de projetos', () => {
     expect(cards()).toBeLessThan(total);
   });
 
+  it('as capas carregam direto, sem esperar a conversão de imagem', async () => {
+    const { container } = renderApp(<ProjectsPage />);
+    await screen.findByRole('button', { name: 'Elementa' });
+    const sources = Array.from(container.querySelectorAll('article img'), img =>
+      img.getAttribute('srcset'),
+    );
+
+    expect(sources.length).toBeGreaterThan(0);
+    sources.forEach(source => {
+      expect(source).toContain('/projects/covers/');
+      expect(source).not.toContain('/_next/image');
+    });
+  });
+
   it('abre pelo teclado', async () => {
     const { user } = renderApp(<ProjectsPage />);
     (await screen.findByRole('button', { name: 'Elementa' })).focus();

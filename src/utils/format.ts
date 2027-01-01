@@ -28,30 +28,3 @@ export const formatDate = (language: Language, isoDate: string) => {
 
 export const formatNumber = (language: Language, value: number) =>
   new Intl.NumberFormat(language).format(value);
-
-export const formatElapsed = (language: Language, start: Date, end: Date) => {
-  let months =
-    (end.getFullYear() - start.getFullYear()) * 12 +
-    end.getMonth() -
-    start.getMonth();
-  let days = end.getDate() - start.getDate();
-
-  if (days < 0) {
-    months -= 1;
-    days += new Date(end.getFullYear(), end.getMonth(), 0).getDate();
-  }
-
-  const unit = (value: number, name: 'month' | 'day') =>
-    new Intl.NumberFormat(language, {
-      style: 'unit',
-      unit: name,
-      unitDisplay: 'long',
-    }).format(value);
-
-  const parts = [
-    ...(months > 0 ? [unit(months, 'month')] : []),
-    ...(days > 0 ? [unit(days, 'day')] : []),
-  ];
-
-  return new Intl.ListFormat(language, { type: 'conjunction' }).format(parts);
-};

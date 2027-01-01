@@ -33,18 +33,18 @@ React, Next.js and TypeScript on the screen. Node.js, PostgreSQL and payments be
       <a href="https://behind-the-visor.vercel.app"><b>Try it live</b></a>
     </td>
     <td width="50%" valign="top">
-      <a href="https://certezaquetem.com.br/home"><img src=".github/readme/covers/certeza-que-tem.webp" width="100%" alt="Certeza que Tem: the shopping app on top of delivery boxes" /></a>
+      <a href="https://www.arthur-moreira-ramos.com.br/projetos?project=Certeza%20que%20Tem"><img src=".github/readme/covers/certeza-que-tem.webp" width="100%" alt="Certeza que Tem: the shopping app on top of delivery boxes" /></a>
       <h3>Certeza que Tem</h3>
       A marketplace in production for buyers, sellers, technicians and admins, with Pagar.me payments and J&amp;T Express freight.<br /><br />
-      <a href="https://certezaquetem.com.br/home"><b>Visit the store</b></a>
+      <a href="https://www.arthur-moreira-ramos.com.br/projetos?project=Certeza%20que%20Tem"><b>See the project</b></a>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://queimandobacon.com.br/"><img src=".github/readme/covers/queimando-o-bacon.webp" width="100%" alt="Queimando o Bacon: the meal builder app in front of a barbell" /></a>
+      <a href="https://www.arthur-moreira-ramos.com.br/projetos?project=Queimando%20o%20Bacon"><img src=".github/readme/covers/queimando-o-bacon.webp" width="100%" alt="Queimando o Bacon: the meal builder app in front of a barbell" /></a>
       <h3>Queimando o Bacon</h3>
       A delivery platform with 2 mobile apps and 3 web portals: real-time orders, courier routes and split payments.<br /><br />
-      <a href="https://queimandobacon.com.br/"><b>Visit the site</b></a>
+      <a href="https://www.arthur-moreira-ramos.com.br/projetos?project=Queimando%20o%20Bacon"><b>See the project</b></a>
     </td>
     <td width="50%" valign="top">
       <a href="https://adv-solange-pied.vercel.app/"><img src=".github/readme/covers/dra-solange.webp" width="100%" alt="Dra. Solange: a law firm website next to golden scales" /></a>

@@ -1,5 +1,5 @@
 import styled from 'styled-components';
-import ProjectFacts from '../ProjectFacts';
+import ProjectHighlight from '../ProjectHighlight';
 import { Tag, TagsRow } from '../shared.styles';
 
 export const ModalDialog = styled.div`
@@ -112,8 +112,8 @@ export const ModalDescription = styled.p`
   color: ${({ theme }) => theme.onDark.text};
 `;
 
-export const ModalFacts = styled(ProjectFacts)`
-  && li {
+export const ModalHighlight = styled(ProjectHighlight)`
+  && {
     color: ${({ theme }) => theme.onDark.title};
   }
 

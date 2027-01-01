@@ -35,7 +35,6 @@ export interface ProjectItem {
   hidden?: boolean;
   featured?: boolean;
   roleKey?: string;
-  durationKey?: string;
   highlightKey?: string;
   platforms?: ProjectPlatform[];
   year: number;

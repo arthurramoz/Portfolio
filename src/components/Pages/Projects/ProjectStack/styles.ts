@@ -1,6 +1,6 @@
 import styled, { css } from 'styled-components';
 import type { ProjectTone } from '@/types/project';
-import { Facts } from '../shared.styles';
+import { Highlight } from '../shared.styles';
 
 const GAP = 24;
 const LEDGE = 14;
@@ -82,8 +82,8 @@ export const Text = styled.div`
     line-height: 1.55;
   }
 
-  ${Facts} li,
-  ${Facts} svg {
+  ${Highlight},
+  ${Highlight} svg {
     color: inherit;
   }
 

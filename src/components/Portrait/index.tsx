@@ -33,12 +33,7 @@ const Portrait = () => (
     viewport={{ once: true }}
     transition={SPRING_POP}
   >
-    <Image
-      src="/me/1.jpg"
-      alt={PROFESSIONAL_NAME}
-      fill
-      sizes="(max-width: 900px) 90vw, 45vw"
-    />
+    <Image src="/me/portrait.webp" alt={PROFESSIONAL_NAME} fill unoptimized />
   </Frame>
 );
 

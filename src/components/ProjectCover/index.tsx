@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import type { ProjectItem } from '@/types/project';
+import { getCoverFile, hasReadySizes } from '@/utils/coverSize';
 import { getProjectImage } from '@/utils/projects';
 
 const COVER_QUALITY = 90;
@@ -17,6 +18,7 @@ const ProjectCover = ({ project, sizes, eager }: ProjectCoverProps) => {
   return (
     <Image
       src={src}
+      loader={hasReadySizes(src) ? getCoverFile : undefined}
       alt=""
       fill
       sizes={sizes}

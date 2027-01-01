@@ -10,6 +10,7 @@ import {
   ringPose,
   type OrbitMetrics,
 } from '@/libs/orbit/pose';
+import { clearTileSize, setTileSize } from '@/libs/orbit/tileSize';
 import { breakpoints } from '@/styles/tokens';
 import { RingTile } from './styles';
 
@@ -35,7 +36,7 @@ const measure = (section: HTMLElement): RingLayout => {
     gutter: 0,
     count: Math.max(1, tiles.length),
   });
-  section.style.setProperty('--tile', `${orbit.cardWidth}px`);
+  setTileSize(section, orbit.cardWidth);
 
   return {
     tiles,
@@ -62,7 +63,10 @@ export const useContactRing = (
       layout.current = measure(section);
     });
     observer.observe(section);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      clearTileSize(section);
+    };
   }, [enabled]);
 
   useFrame(enabled, elapsed => {

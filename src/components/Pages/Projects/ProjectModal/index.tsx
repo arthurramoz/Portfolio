@@ -3,6 +3,7 @@
 import { useMemo, useRef } from 'react';
 import { FiX } from 'react-icons/fi';
 import { LiquidAnchor } from '@/components/LiquidButton';
+import ProjectCover from '@/components/ProjectCover';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useFocusTrap } from '@/hooks/useFocusTrap';
 import { useScrollLock } from '@/hooks/useScrollLock';
@@ -36,6 +37,12 @@ interface ProjectModalProps {
 }
 
 const TITLE_ID = 'project-modal-title';
+const COVER_SIZES = '(max-width: 900px) 92vw, 58vw';
+
+const getLoadedCover = (origin?: HTMLElement) => {
+  const loaded = origin?.querySelector('img')?.currentSrc;
+  return loaded ? { backgroundImage: `url("${loaded}")` } : undefined;
+};
 
 const ProjectModal = ({ project, origin, onClose }: ProjectModalProps) => {
   const { t } = useLanguage();
@@ -70,8 +77,8 @@ const ProjectModal = ({ project, origin, onClose }: ProjectModalProps) => {
 
         <ModalLead $solo={!image}>
           {image && (
-            <ModalMedia ref={media}>
-              <img src={image} alt="" />
+            <ModalMedia ref={media} style={getLoadedCover(origin)}>
+              <ProjectCover project={project} sizes={COVER_SIZES} eager />
             </ModalMedia>
           )}
           <ModalText ref={text}>

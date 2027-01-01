@@ -28,9 +28,18 @@ describe('página de projetos', () => {
     ).toBeInTheDocument();
   });
 
-  it('o site publicado abre em nova aba', async () => {
+  it.each([
+    ['Behind the Visor', 'https://behind-the-visor.vercel.app'],
+    ['Certeza que Tem', 'https://certezaquetem.com.br/home'],
+    ['Queimando o Bacon', 'https://queimandobacon.com.br/'],
+    ['Dra. Solange', 'https://adv-solange-pied.vercel.app/'],
+    ['Elementa', 'https://www.playelementa.com/'],
+  ])('%s leva ao site publicado em nova aba', async (title, href) => {
     renderApp(<ProjectsPage />);
-    const live = await screen.findByRole('link', { name: /: Dra. Solange/ });
+    const live = await screen.findByRole('link', {
+      name: `Ver site: ${title}`,
+    });
+    expect(live).toHaveAttribute('href', href);
     expect(live).toHaveAttribute('target', '_blank');
     expect(live).toHaveAttribute('rel', expect.stringContaining('noopener'));
   });

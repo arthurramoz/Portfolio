@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { darkTheme, lightTheme } from '@/styles/theme';
-import { fontSizes } from '@/styles/tokens';
+import { fontSizes, projectTones } from '@/styles/tokens';
 import { listFiles } from './files';
 
 const MAX_LINES = 300;
@@ -116,4 +116,11 @@ describe('tema', () => {
     );
     expect(low).toEqual([]);
   });
+
+  it.each(Object.entries(projectTones))(
+    'painel de projeto %s tem contraste AA',
+    (_, { background, text }) => {
+      expect(contrast(background, text)).toBeGreaterThanOrEqual(4.5);
+    },
+  );
 });

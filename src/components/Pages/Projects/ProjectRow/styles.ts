@@ -23,6 +23,8 @@ export const Row = styled(motion.article)`
 `;
 
 export const Thumb = styled.div`
+  position: relative;
+  pointer-events: none;
   display: grid;
   place-items: center;
   aspect-ratio: 4 / 3;
@@ -32,9 +34,6 @@ export const Thumb = styled.div`
   color: ${({ theme }) => theme.colors.ink};
 
   img {
-    display: block;
-    width: 100%;
-    height: 100%;
     object-fit: cover;
     object-position: 0 0;
   }

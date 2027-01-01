@@ -1,15 +1,15 @@
 'use client';
 
 import type { MouseEvent } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import styled, { css } from 'styled-components';
+import ProjectCover from '@/components/ProjectCover';
 import type { ProjectItem } from '@/types/project';
-import { getProjectHref, getProjectImage } from '@/utils/projects';
+import { getProjectHref } from '@/utils/projects';
 
 export const TILE_SELECTOR = '[data-orbit-tile]';
 
-const TILE_SIZES = '(max-width: 900px) 40vw, 330px';
+export const TILE_SIZES = '(max-width: 900px) 50vw, 760px';
 
 export const tileStyles = css<{ $still: boolean }>`
   position: absolute;
@@ -19,7 +19,7 @@ export const tileStyles = css<{ $still: boolean }>`
   height: calc(var(--tile, 280px) * 0.75);
   margin: calc(var(--tile, 280px) * -0.375) 0 0 calc(var(--tile, 280px) * -0.5);
   overflow: hidden;
-  border-radius: 18px;
+  border-radius: calc(18px * var(--zoom, 1));
   background: ${({ theme }) => theme.colors.ink};
   opacity: 0;
   touch-action: pan-y;
@@ -51,28 +51,28 @@ const Tile = styled(Link)<{ $still: boolean }>`
 
 const Title = styled.span`
   position: absolute;
-  left: 12px;
-  bottom: 12px;
-  max-width: calc(100% - 24px);
-  padding: 7px 14px;
+  left: calc(12px * var(--zoom, 1));
+  bottom: calc(12px * var(--zoom, 1));
+  max-width: calc(100% - 24px * var(--zoom, 1));
+  padding: calc(7px * var(--zoom, 1)) calc(14px * var(--zoom, 1));
   overflow: hidden;
   border-radius: 999px;
   background: ${({ theme }) => theme.colors.ink};
   color: ${({ theme }) => theme.colors.white};
-  font-size: ${({ theme }) => theme.fontSizes.body};
+  font-size: calc(${({ theme }) => theme.fontSizes.body} * var(--zoom, 1));
   font-weight: 700;
   line-height: 1.2;
   white-space: nowrap;
   text-overflow: ellipsis;
 
   ${({ theme }) => theme.media.tablet} {
-    left: 6px;
-    bottom: 6px;
-    max-width: calc(100% - 12px);
-    padding: 5px 10px;
-    border-radius: 13px;
+    left: calc(6px * var(--zoom, 1));
+    bottom: calc(6px * var(--zoom, 1));
+    max-width: calc(100% - 12px * var(--zoom, 1));
+    padding: calc(5px * var(--zoom, 1)) calc(10px * var(--zoom, 1));
+    border-radius: calc(13px * var(--zoom, 1));
     white-space: normal;
-    font-size: ${({ theme }) => theme.fontSizes.caption};
+    font-size: calc(${({ theme }) => theme.fontSizes.caption} * var(--zoom, 1));
   }
 `;
 
@@ -100,14 +100,7 @@ const ProjectTile = ({ project, still, onOpen }: ProjectTileProps) => (
       onOpen(project, event.currentTarget);
     }}
   >
-    <Image
-      src={getProjectImage(project) ?? ''}
-      alt=""
-      fill
-      sizes={TILE_SIZES}
-      loading="eager"
-      draggable={false}
-    />
+    <ProjectCover project={project} sizes={TILE_SIZES} eager />
     <Title>{project.title}</Title>
   </Tile>
 );

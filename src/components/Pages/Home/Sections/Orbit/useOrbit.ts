@@ -9,9 +9,11 @@ import {
   morphPose,
   poseToTransform,
   ringPose,
+  TILE_ZOOM,
   type GridMetrics,
   type OrbitMetrics,
 } from '@/libs/orbit/pose';
+import { clearTileSize, setTileSize } from '@/libs/orbit/tileSize';
 import { useFrame } from '@/hooks/useFrame';
 import { useSpin } from '@/hooks/useSpin';
 import { breakpoints } from '@/styles/tokens';
@@ -72,7 +74,6 @@ const measure = (refs: OrbitRefs): Layout | null => {
   const nameShift = getNameShift(refs);
   const orbit = getOrbitMetrics(metrics);
   orbit.centerY += nameShift;
-  stage.style.setProperty('--tile', `${orbit.cardWidth}px`);
 
   return {
     height,
@@ -111,6 +112,7 @@ const paintText = (refs: OrbitRefs, progress: number, nameShift: number) => {
 export const useOrbit = (refs: OrbitRefs, enabled: boolean) => {
   const layout = useRef<Layout | null>(null);
   const morph = useRef(0);
+  const zoom = useRef(0);
   const introTime = useRef(0);
   const spin = useSpin(refs.stage, {
     enabled,
@@ -123,6 +125,7 @@ export const useOrbit = (refs: OrbitRefs, enabled: boolean) => {
 
     const update = () => {
       layout.current = measure(refs);
+      zoom.current = 0;
     };
     const observer = new ResizeObserver(update);
     observer.observe(stage);
@@ -141,6 +144,7 @@ export const useOrbit = (refs: OrbitRefs, enabled: boolean) => {
 
     return () => {
       observer.disconnect();
+      clearTileSize(stage);
       stage.removeEventListener('focusin', handleFocus);
       stage.removeEventListener('focusout', handleBlur);
       const painted = [refs.name, refs.intro, refs.heading].map(
@@ -166,6 +170,13 @@ export const useOrbit = (refs: OrbitRefs, enabled: boolean) => {
     introTime.current = Math.min(INTRO_MS, introTime.current + elapsed);
     const opening = quartOut(introTime.current / INTRO_MS);
 
+    const nextZoom =
+      morph.current === 1 ? grid.cardWidth / orbit.cardWidth : TILE_ZOOM;
+    if (nextZoom !== zoom.current && refs.stage.current) {
+      zoom.current = nextZoom;
+      setTileSize(refs.stage.current, orbit.cardWidth, nextZoom);
+    }
+
     spin.advance(elapsed);
     tiles.forEach((tile, index) => {
       const pose = morphPose(
@@ -182,7 +193,7 @@ export const useOrbit = (refs: OrbitRefs, enabled: boolean) => {
         tiles.length,
         height * (compact ? 0.02 : 0.04),
       );
-      tile.style.transform = poseToTransform(pose);
+      tile.style.transform = poseToTransform(pose, nextZoom);
       tile.style.opacity = String(pose.opacity);
     });
     paintText(refs, morph.current, nameShift);

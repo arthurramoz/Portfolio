@@ -9,6 +9,8 @@ export type ProjectPlatformType = 'web' | 'app';
 
 export type ProjectContext = 'professional' | 'personal' | 'academic';
 
+export type ProjectTone = 'navy' | 'sky' | 'peach' | 'red' | 'sand' | 'lilac';
+
 export interface ProjectPlatform {
   title: string;
   descriptionKey: string;
@@ -25,6 +27,7 @@ export interface ProjectItem {
   homeOrder?: number;
   descriptionKey: string;
   cover?: string;
+  tone?: ProjectTone;
   logo?: string;
   images?: string[];
   tags: string[];

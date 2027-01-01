@@ -63,17 +63,15 @@ export const ModalLead = styled.div<{ $solo: boolean }>`
 `;
 
 export const ModalMedia = styled.div`
+  position: relative;
   aspect-ratio: 4 / 3;
   max-height: calc(100svh - 176px);
   overflow: hidden;
   border-radius: 22px;
-  background: ${({ theme }) => theme.onDark.canvas};
+  background: ${({ theme }) => theme.onDark.canvas} 0 0 / cover;
   transform-origin: 0 0;
 
   img {
-    display: block;
-    width: 100%;
-    height: 100%;
     object-fit: cover;
     object-position: 0 0;
   }

@@ -27,27 +27,27 @@ React, Next.js and TypeScript on the screen. Node.js, PostgreSQL and payments be
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://behind-the-visor.vercel.app"><img src="public/projects/covers/behind-the-visor.webp" width="100%" alt="Behind the Visor: a driver whose helmet is revealed on screen, with liquid orange shapes around it" /></a>
+      <a href="https://behind-the-visor.vercel.app"><img src=".github/readme/covers/behind-the-visor.webp" width="100%" alt="Behind the Visor: a driver whose helmet is revealed on screen, with liquid orange shapes around it" /></a>
       <h3>Behind the Visor</h3>
       Move the cursor and a racing helmet appears. Built in WebGL with a custom shader and no 3D library.<br /><br />
       <a href="https://behind-the-visor.vercel.app"><b>Try it live</b></a>
     </td>
     <td width="50%" valign="top">
-      <a href="https://www.arthur-moreira-ramos.com.br/projetos?project=Certeza%20que%20Tem"><img src="public/projects/covers/certeza-que-tem.webp" width="100%" alt="Certeza que Tem: the shopping app on top of delivery boxes" /></a>
+      <a href="https://certezaquetem.com.br/home"><img src=".github/readme/covers/certeza-que-tem.webp" width="100%" alt="Certeza que Tem: the shopping app on top of delivery boxes" /></a>
       <h3>Certeza que Tem</h3>
       A marketplace in production for buyers, sellers, technicians and admins, with Pagar.me payments and J&amp;T Express freight.<br /><br />
-      <a href="https://www.arthur-moreira-ramos.com.br/projetos?project=Certeza%20que%20Tem"><b>See the project</b></a>
+      <a href="https://certezaquetem.com.br/home"><b>Visit the store</b></a>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://www.arthur-moreira-ramos.com.br/projetos?project=Queimando%20o%20Bacon"><img src="public/projects/covers/queimando-o-bacon.webp" width="100%" alt="Queimando o Bacon: the meal builder app in front of a barbell" /></a>
+      <a href="https://queimandobacon.com.br/"><img src=".github/readme/covers/queimando-o-bacon.webp" width="100%" alt="Queimando o Bacon: the meal builder app in front of a barbell" /></a>
       <h3>Queimando o Bacon</h3>
       A delivery platform with 2 mobile apps and 3 web portals: real-time orders, courier routes and split payments.<br /><br />
-      <a href="https://www.arthur-moreira-ramos.com.br/projetos?project=Queimando%20o%20Bacon"><b>See the project</b></a>
+      <a href="https://queimandobacon.com.br/"><b>Visit the site</b></a>
     </td>
     <td width="50%" valign="top">
-      <a href="https://adv-solange-pied.vercel.app/"><img src="public/projects/covers/dra-solange.webp" width="100%" alt="Dra. Solange: a law firm website next to golden scales" /></a>
+      <a href="https://adv-solange-pied.vercel.app/"><img src=".github/readme/covers/dra-solange.webp" width="100%" alt="Dra. Solange: a law firm website next to golden scales" /></a>
       <h3>Dra. Solange</h3>
       A law firm landing page that explains each practice area and takes visitors to WhatsApp.<br /><br />
       <a href="https://adv-solange-pied.vercel.app/"><b>Visit the site</b></a>
@@ -55,13 +55,13 @@ React, Next.js and TypeScript on the screen. Node.js, PostgreSQL and payments be
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://www.arthur-moreira-ramos.com.br/projetos?project=Elementa"><img src="public/projects/covers/elementa-3d.webp" width="100%" alt="Elementa: fire, water and a dragon jump out of the game board" /></a>
+      <a href="https://www.playelementa.com/"><img src=".github/readme/covers/elementa.webp" width="100%" alt="Elementa: fire, water and a dragon jump out of the game board" /></a>
       <h3>Elementa</h3>
       An alchemy game where players combine elements to find more than 800 creations, with friends, ranking and seasonal events.<br /><br />
-      <a href="https://www.arthur-moreira-ramos.com.br/projetos?project=Elementa"><b>See the project</b></a>
+      <a href="https://www.playelementa.com/"><b>Play it</b></a>
     </td>
     <td width="50%" valign="top">
-      <a href="https://www.arthur-moreira-ramos.com.br"><img src="public/projects/covers/portfolio-v3.webp" width="100%" alt="This portfolio: a 3D letter A surrounded by the other projects" /></a>
+      <a href="https://www.arthur-moreira-ramos.com.br"><img src=".github/readme/covers/portfolio.webp" width="100%" alt="This portfolio: a 3D letter A surrounded by the other projects" /></a>
       <h3>This portfolio</h3>
       Designed and built from scratch, in 5 languages, with light and dark themes. The code is right here.<br /><br />
       <a href="https://www.arthur-moreira-ramos.com.br"><b>Open it</b></a>

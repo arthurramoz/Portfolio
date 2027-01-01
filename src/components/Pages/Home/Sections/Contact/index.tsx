@@ -1,15 +1,15 @@
 'use client';
 
 import { useRef } from 'react';
-import Image from 'next/image';
 import { useQuery } from '@tanstack/react-query';
 import { ButtonRow, LiquidAnchor } from '@/components/LiquidButton';
+import ProjectCover from '@/components/ProjectCover';
 import { PROFILE_LINKS } from '@/config/profile';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useStillScene } from '@/hooks/useStillScene';
 import { selectShowcaseProjects } from '@/services/projects.service';
 import { projectsQuery } from '@/services/queries';
-import { getProjectImage } from '@/utils/projects';
+import { TILE_SIZES } from '../Orbit/ProjectTile';
 import { Actions, Heading, RingTile, Scene, Section } from './styles';
 import { useContactRing } from './useContactRing';
 
@@ -39,13 +39,7 @@ const ContactScene = () => {
         </Heading>
         {projects.map(project => (
           <RingTile key={project.title} aria-hidden="true" $still={still}>
-            <Image
-              src={getProjectImage(project) ?? ''}
-              alt=""
-              fill
-              sizes="(max-width: 900px) 40vw, 330px"
-              draggable={false}
-            />
+            <ProjectCover project={project} sizes={TILE_SIZES} />
           </RingTile>
         ))}
       </Scene>

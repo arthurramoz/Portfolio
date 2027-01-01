@@ -2,10 +2,10 @@
 
 import { useRef } from 'react';
 import { FiExternalLink } from 'react-icons/fi';
+import ProjectCover from '@/components/ProjectCover';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useStillScene } from '@/hooks/useStillScene';
 import type { ProjectItem } from '@/types/project';
-import { getProjectImage } from '@/utils/projects';
 import ProjectFacts from '../ProjectFacts';
 import {
   Actions,
@@ -14,12 +14,13 @@ import {
   LiveLink,
   OpenButton,
   Panel,
-  PANEL_TONES,
   Sheet,
   Stack,
   Text,
 } from './styles';
 import { useStack } from './useStack';
+
+const COVER_SIZES = '(max-width: 900px) 92vw, 50vw';
 
 interface ProjectStackProps {
   projects: ProjectItem[];
@@ -36,7 +37,7 @@ const ProjectStack = ({ projects, onOpen }: ProjectStackProps) => {
     <Stack ref={stack}>
       {projects.map((project, index) => (
         <Panel key={project.title} $index={index} $still={still}>
-          <Sheet $tone={PANEL_TONES[index % PANEL_TONES.length]}>
+          <Sheet $tone={project.tone ?? 'sky'}>
             <Text>
               <h3>
                 <OpenButton
@@ -76,13 +77,10 @@ const ProjectStack = ({ projects, onOpen }: ProjectStackProps) => {
               </Actions>
             </Text>
             <Cover data-cover="">
-              <img
-                src={getProjectImage(project)}
-                alt=""
-                width={1280}
-                height={960}
-                loading={index === 0 ? 'eager' : 'lazy'}
-                decoding="async"
+              <ProjectCover
+                project={project}
+                sizes={COVER_SIZES}
+                eager={index === 0}
               />
             </Cover>
           </Sheet>

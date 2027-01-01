@@ -10,7 +10,8 @@
     "projectType": "landing",
     "platformType": "web",
     "link": "https://behind-the-visor.vercel.app",
-    "cover": "/projects/covers/behind-the-visor.webp",
+    "cover": "/projects/covers/behind-the-visor-4k.webp",
+    "tone": "navy",
     "images": [
       "/projects/behind-the-visor/1.webp",
       "/projects/behind-the-visor/2.webp",
@@ -56,7 +57,9 @@
     "month": 7,
     "projectType": "ecommerce",
     "platformType": "web",
-    "cover": "/projects/covers/certeza-que-tem.webp",
+    "link": "https://certezaquetem.com.br/home",
+    "cover": "/projects/covers/certeza-que-tem-4k.webp",
+    "tone": "peach",
     "logo": "/projects/logos/cqt.png",
     "images": [
       "/projects/certeza-cliente/1.webp",
@@ -196,7 +199,9 @@
     "month": 6,
     "projectType": "ecommerce",
     "platformType": "web",
-    "cover": "/projects/covers/queimando-o-bacon.webp",
+    "link": "https://queimandobacon.com.br/",
+    "cover": "/projects/covers/queimando-o-bacon-4k.webp",
+    "tone": "red",
     "logo": "/projects/logos/qb.png",
     "images": [
       "/projects/queimando-bacon/1.webp",
@@ -268,15 +273,15 @@
     "projectType": "landing",
     "platformType": "web",
     "link": "https://adv-solange-pied.vercel.app/",
-    "cover": "/projects/covers/dra-solange.webp",
+    "cover": "/projects/covers/dra-solange-4k.webp",
+    "tone": "sand",
     "logo": "/projects/logos/solange.svg",
     "images": [
       "/projects/advogada/1.webp",
       "/projects/advogada/2.webp",
       "/projects/advogada/3.webp",
       "/projects/advogada/4.webp",
-      "/projects/advogada/5.webp",
-      "/projects/advogada/6.webp"
+      "/projects/advogada/5.webp"
     ],
     "tags": [
       "Next.js",
@@ -301,12 +306,16 @@
     "projectType": "landing",
     "platformType": "web",
     "link": "https://www.arthur-moreira-ramos.com.br",
-    "cover": "/projects/covers/portfolio-v3.webp",
+    "cover": "/projects/covers/portfolio-v3-4k.webp",
+    "tone": "sky",
     "logo": "/projects/logos/portfolio.svg",
     "images": [
       "/projects/portfolio-v3/1.webp",
       "/projects/portfolio-v3/2.webp",
-      "/projects/portfolio-v3/3.webp"
+      "/projects/portfolio-v3/3.webp",
+      "/projects/portfolio-v3/4.webp",
+      "/projects/portfolio-v3/5.webp",
+      "/projects/portfolio-v3/6.webp"
     ],
     "tags": [
       "Next.js 15",
@@ -346,7 +355,9 @@
     "month": 10,
     "projectType": "saas",
     "platformType": "web",
-    "cover": "/projects/covers/elementa-3d.webp",
+    "link": "https://www.playelementa.com/",
+    "cover": "/projects/covers/elementa-4k.webp",
+    "tone": "lilac",
     "logo": "/projects/logos/elementa.svg",
     "images": [
       "/projects/elementa/7.webp",
@@ -378,6 +389,7 @@
     "month": 8,
     "projectType": "other",
     "platformType": "web",
+    "link": "https://arthurramoz.github.io/paragrafeado-react/",
     "images": [
       "/projects/paragrafeado.webp"
     ],
@@ -388,7 +400,6 @@
       "HTML",
       "CSS"
     ],
-    "link": "https://arthurramoz.github.io/paragrafeado-react/",
     "hidden": true
   },
   {

@@ -35,6 +35,7 @@ export interface GridMetrics {
 }
 
 export const CARD_RATIO = 0.75;
+export const TILE_ZOOM = 1.5;
 
 const CARD_MAX = 330;
 const COMPACT_CARD_MAX = 220;
@@ -51,6 +52,8 @@ const ARC_DEPTH = 140;
 const ARC_TILT = 14;
 
 const settle = backOut(1.25);
+
+const fitToPixels = (size: number) => Math.floor(size / 4) * 4;
 
 export const getOrbitMetrics = ({
   width,
@@ -89,9 +92,11 @@ export const getGridMetrics = ({
   const compactTop = headingBottom + HEADING_GAP;
   const available =
     height - (compact ? compactTop + COMPACT_BOTTOM : DESKTOP_CHROME);
-  const cardWidth = Math.min(
-    (content - side - gap * (columns - 1)) / columns,
-    (available / rows - gap) / CARD_RATIO,
+  const cardWidth = fitToPixels(
+    Math.min(
+      (content - side - gap * (columns - 1)) / columns,
+      (available / rows - gap) / CARD_RATIO,
+    ),
   );
   const gridWidth = cardWidth * columns + gap * (columns - 1);
   const gridHeight = (cardWidth * CARD_RATIO + gap) * rows - gap;
@@ -100,10 +105,12 @@ export const getGridMetrics = ({
     columns,
     cardWidth,
     gap,
-    left: compact ? -gridWidth / 2 : content / 2 - gridWidth,
-    top: compact
-      ? compactTop + Math.max(0, available - gridHeight) / 2
-      : (height - gridHeight) / 2 + 10,
+    left: compact ? -gridWidth / 2 : Math.round(content / 2 - gridWidth),
+    top: Math.round(
+      compact
+        ? compactTop + Math.max(0, available - gridHeight) / 2
+        : (height - gridHeight) / 2 + 10,
+    ),
   };
 };
 
@@ -186,9 +193,12 @@ export const morphPose = (
   };
 };
 
-export const poseToTransform = ({ x, y, z, rotateY, rotateZ, scale }: Pose) =>
+export const poseToTransform = (
+  { x, y, z, rotateY, rotateZ, scale }: Pose,
+  zoom = TILE_ZOOM,
+) =>
   `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, ${z.toFixed(
     2,
   )}px) rotateY(${rotateY.toFixed(2)}deg) rotateZ(${rotateZ.toFixed(
     2,
-  )}deg) scale(${scale.toFixed(4)})`;
+  )}deg) scale(${(scale / zoom).toFixed(4)})`;

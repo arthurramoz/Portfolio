@@ -3,6 +3,7 @@ import {
   getOrbitMetrics,
   gridPose,
   morphPose,
+  poseToTransform,
   ringPose,
   type OrbitStage,
 } from './pose';
@@ -66,6 +67,17 @@ describe('órbita dos projetos', () => {
         stage.height / 2,
       );
     }
+  });
+
+  it('na galeria o card é desenhado no tamanho real, sem ampliar a foto', () => {
+    const { cardWidth } = getOrbitMetrics(desktop);
+    const grid = getGridMetrics(desktop);
+    const pose = gridPose(0, desktop.height, grid, cardWidth);
+
+    expect(grid.cardWidth % 4).toBe(0);
+    expect(poseToTransform(pose, grid.cardWidth / cardWidth)).toContain(
+      'scale(1.0000)',
+    );
   });
 
   it('a passagem começa na órbita e termina na galeria', () => {

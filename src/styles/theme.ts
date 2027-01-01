@@ -6,6 +6,7 @@ import {
   media,
   onDark,
   palette,
+  projectTones,
   shadows,
 } from './tokens';
 
@@ -15,6 +16,7 @@ const shared = {
   fontSizes,
   categories,
   onDark,
+  projectTones,
   shadows,
   ...layout,
 };

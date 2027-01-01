@@ -1,3 +1,5 @@
+import type { ProjectTone } from '@/types/project';
+
 export const breakpoints = {
   sm: '480px',
   mobile: '640px',
@@ -62,6 +64,18 @@ export const categories = {
   },
   github: ['#48cae44d', '#48cae48c', '#48cae4cc', palette.primary1],
 } as const;
+
+export const projectTones: Record<
+  ProjectTone,
+  { background: string; text: string }
+> = {
+  navy: { background: '#14213d', text: palette.white },
+  sky: { background: palette.primary2, text: palette.ink },
+  peach: { background: '#ffc7a3', text: palette.ink },
+  red: { background: '#d71920', text: palette.white },
+  sand: { background: '#ecdcb6', text: palette.ink },
+  lilac: { background: '#cdb8ff', text: palette.ink },
+};
 
 export const onDark = {
   scene: '#1a1a1f',

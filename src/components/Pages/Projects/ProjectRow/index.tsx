@@ -2,6 +2,7 @@
 
 import { useRef } from 'react';
 import { PROJECT_TYPE_ICONS } from '@/config/projects';
+import ProjectCover from '@/components/ProjectCover';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { SPRING_POP } from '@/styles/motion';
 import type { ProjectItem } from '@/types/project';
@@ -29,14 +30,7 @@ const ProjectRow = ({ project, fromRight, onOpen }: ProjectRowProps) => {
     >
       <Thumb ref={thumb}>
         {image ? (
-          <img
-            src={image}
-            alt=""
-            width={1280}
-            height={960}
-            loading="lazy"
-            decoding="async"
-          />
+          <ProjectCover project={project} sizes="320px" />
         ) : (
           <Icon aria-hidden="true" />
         )}

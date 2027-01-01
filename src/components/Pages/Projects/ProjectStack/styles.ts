@@ -1,31 +1,9 @@
 import styled, { css } from 'styled-components';
+import type { ProjectTone } from '@/types/project';
 import { Facts } from '../shared.styles';
-
-export type PanelTone = 'cyan' | 'dark' | 'pink' | 'sky';
-
-export const PANEL_TONES: PanelTone[] = ['cyan', 'dark', 'pink', 'sky'];
 
 const GAP = 24;
 const LEDGE = 14;
-
-const tones = {
-  cyan: css`
-    background: ${({ theme }) => theme.colors.primary1};
-    color: ${({ theme }) => theme.colors.ink};
-  `,
-  dark: css`
-    background: ${({ theme }) => theme.onDark.raised};
-    color: ${({ theme }) => theme.onDark.title};
-  `,
-  pink: css`
-    background: ${({ theme }) => theme.colors.secondary2};
-    color: ${({ theme }) => theme.colors.ink};
-  `,
-  sky: css`
-    background: ${({ theme }) => theme.colors.primary2};
-    color: ${({ theme }) => theme.colors.ink};
-  `,
-};
 
 export const Stack = styled.div`
   position: relative;
@@ -43,7 +21,7 @@ export const Panel = styled.article<{ $index: number; $still: boolean }>`
   }
 `;
 
-export const Sheet = styled.div<{ $tone: PanelTone }>`
+export const Sheet = styled.div<{ $tone: ProjectTone }>`
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
@@ -53,7 +31,10 @@ export const Sheet = styled.div<{ $tone: PanelTone }>`
   padding: clamp(24px, 3.4vw, 52px);
   border-radius: 36px;
   transform-origin: 50% 0;
-  ${({ $tone }) => tones[$tone]}
+  --panel: ${({ theme, $tone }) => theme.projectTones[$tone].background};
+  --panel-text: ${({ theme, $tone }) => theme.projectTones[$tone].text};
+  background: var(--panel);
+  color: var(--panel-text);
 
   &:has(h3 :focus-visible) {
     box-shadow: 0 0 0 3px ${({ theme }) => theme.colors.glassSolid},
@@ -161,28 +142,27 @@ const action = css`
 
 export const Details = styled.span`
   ${action}
-  background: ${({ theme }) => theme.colors.ink};
-  color: ${({ theme }) => theme.colors.white};
+  background: var(--panel-text);
+  color: var(--panel);
 `;
 
 export const LiveLink = styled.a`
   ${action}
   position: relative;
   z-index: 1;
-  background: ${({ theme }) => theme.colors.white};
-  color: ${({ theme }) => theme.colors.ink};
+  border: 2px solid var(--panel-text);
+  color: var(--panel-text);
 `;
 
 export const Cover = styled.div`
+  position: relative;
+  pointer-events: none;
   aspect-ratio: 4 / 3;
   overflow: hidden;
   border-radius: 22px;
   background: ${({ theme }) => theme.onDark.canvas};
 
   img {
-    display: block;
-    width: 100%;
-    height: 100%;
     object-fit: cover;
     object-position: 0 0;
   }

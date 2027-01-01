@@ -1,188 +1,157 @@
 <div align="center">
 
-  <img src="public/logo.png" alt="Arthur Ramos Digital logo" width="80" height="80" />
+<a href="https://www.arthur-moreira-ramos.com.br"><img src=".github/readme/hero.gif" width="100%" alt="Six projects orbit the name Arthur Moreira Ramos in 3D, then settle into a gallery" /></a>
 
-  # Arthur Moreira Ramos: Web Portfolio
+<br />
 
-  <p align="center">
-    <strong>Front-End Developer | React.js, Next.js &amp; TypeScript | Full Stack, Node.js &amp; SaaS</strong>
-  </p>
+# Hi, I'm Arthur. I build products people use.
 
-  <p align="center">
-    <a href="https://www.arthur-moreira-ramos.com.br" target="_blank"><strong>🌐 View Live Platform</strong></a> •
-    <a href="https://www.linkedin.com/in/arthur-moreira-ramos/" target="_blank"><strong>LinkedIn</strong></a> •
-    <a href="https://github.com/arthurramoz" target="_blank"><strong>GitHub</strong></a> •
-    <a href="mailto:arthurmoreiraramosdev@gmail.com"><strong>Contact</strong></a>
-  </p>
+**Front-end developer with full stack experience**<br />
+React, Next.js and TypeScript on the screen. Node.js, PostgreSQL and payments behind it.
 
-  <p align="center">
-    <a href="https://github.com/arthurramoz/Portfolio/actions/workflows/ci.yml"><img src="https://github.com/arthurramoz/Portfolio/actions/workflows/ci.yml/badge.svg" alt="CI status" /></a>
-  </p>
+<a href="https://www.arthur-moreira-ramos.com.br"><img src=".github/readme/site.png" height="46" alt="Open the live site" /></a>&nbsp;<a href="https://www.arthur-moreira-ramos.com.br/resume/Arthur%20Moreira%20Ramos%20English.pdf"><img src=".github/readme/cv.png" height="46" alt="Download my CV" /></a>&nbsp;<a href="https://www.linkedin.com/in/arthur-moreira-ramos/"><img src=".github/readme/linkedin.png" height="46" alt="LinkedIn" /></a>&nbsp;<a href="mailto:arthurmoreiraramosdev@gmail.com"><img src=".github/readme/email.png" height="46" alt="Email me" /></a>
 
-  <p align="center">
-    <img src="https://img.shields.io/badge/Next.js%2015-black?style=for-the-badge&logo=next.js&logoColor=white" alt="Next.js 15" />
-    <img src="https://img.shields.io/badge/React%2018%2B-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" />
-    <img src="https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
-    <img src="https://img.shields.io/badge/styled--components-DB7093?style=for-the-badge&logo=styled-components&logoColor=white" alt="styled-components" />
-    <img src="https://img.shields.io/badge/Motion-black?style=for-the-badge&logo=framer&logoColor=white" alt="Framer Motion" />
-    <img src="https://img.shields.io/badge/License-All%20Rights%20Reserved-blue?style=for-the-badge" alt="License: All Rights Reserved" />
-  </p>
+<a href="https://github.com/arthurramoz/Portfolio/actions/workflows/ci.yml"><img src="https://github.com/arthurramoz/Portfolio/actions/workflows/ci.yml/badge.svg" alt="CI status" /></a>
 
 </div>
 
----
+## Short on time?
 
-## ⚡ Overview
+- **Now:** Full Stack Developer at CodoTech, building web and mobile apps.
+- **Shipped:** marketplaces, delivery apps, dashboards and landing pages, from Figma to production.
+- **Worked with:** split payments, real-time chat, push notifications, freight integration and role-based access.
+- **Best place to start:** [my projects](https://www.arthur-moreira-ramos.com.br/projetos), then the [case studies](https://www.arthur-moreira-ramos.com.br/cases).
 
-This repository hosts the source code for my personal web platform, live at **[arthur-moreira-ramos.com.br](https://www.arthur-moreira-ramos.com.br)**. 
+## Selected work
 
-I am a Front-End Developer working with React.js, Next.js and TypeScript, with full stack experience in Node.js, PostgreSQL, REST APIs and SaaS products. This site was built from scratch to present my professional projects, case studies and career timeline, with light and dark themes, responsive layouts, accessibility options and a client-side translation system in 5 languages.
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://behind-the-visor.vercel.app"><img src="public/projects/covers/behind-the-visor.webp" width="100%" alt="Behind the Visor: a driver whose helmet is revealed on screen, with liquid orange shapes around it" /></a>
+      <h3>Behind the Visor</h3>
+      Move the cursor and a racing helmet appears. Built in WebGL with a custom shader and no 3D library.<br /><br />
+      <a href="https://behind-the-visor.vercel.app"><b>Try it live</b></a>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://www.arthur-moreira-ramos.com.br/projetos?project=Certeza%20que%20Tem"><img src="public/projects/covers/certeza-que-tem.webp" width="100%" alt="Certeza que Tem: the shopping app on top of delivery boxes" /></a>
+      <h3>Certeza que Tem</h3>
+      A marketplace in production for buyers, sellers, technicians and admins, with Pagar.me payments and J&amp;T Express freight.<br /><br />
+      <a href="https://www.arthur-moreira-ramos.com.br/projetos?project=Certeza%20que%20Tem"><b>See the project</b></a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://www.arthur-moreira-ramos.com.br/projetos?project=Queimando%20o%20Bacon"><img src="public/projects/covers/queimando-o-bacon.webp" width="100%" alt="Queimando o Bacon: the meal builder app in front of a barbell" /></a>
+      <h3>Queimando o Bacon</h3>
+      A delivery platform with 2 mobile apps and 3 web portals: real-time orders, courier routes and split payments.<br /><br />
+      <a href="https://www.arthur-moreira-ramos.com.br/projetos?project=Queimando%20o%20Bacon"><b>See the project</b></a>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://adv-solange-pied.vercel.app/"><img src="public/projects/covers/dra-solange.webp" width="100%" alt="Dra. Solange: a law firm website next to golden scales" /></a>
+      <h3>Dra. Solange</h3>
+      A law firm landing page that explains each practice area and takes visitors to WhatsApp.<br /><br />
+      <a href="https://adv-solange-pied.vercel.app/"><b>Visit the site</b></a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://www.arthur-moreira-ramos.com.br/projetos?project=Elementa"><img src="public/projects/covers/elementa-3d.webp" width="100%" alt="Elementa: fire, water and a dragon jump out of the game board" /></a>
+      <h3>Elementa</h3>
+      An alchemy game where players combine elements to find more than 800 creations, with friends, ranking and seasonal events.<br /><br />
+      <a href="https://www.arthur-moreira-ramos.com.br/projetos?project=Elementa"><b>See the project</b></a>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://www.arthur-moreira-ramos.com.br"><img src="public/projects/covers/portfolio-v3.webp" width="100%" alt="This portfolio: a 3D letter A surrounded by the other projects" /></a>
+      <h3>This portfolio</h3>
+      Designed and built from scratch, in 5 languages, with light and dark themes. The code is right here.<br /><br />
+      <a href="https://www.arthur-moreira-ramos.com.br"><b>Open it</b></a>
+    </td>
+  </tr>
+</table>
 
----
+## My career, one bounce at a time
 
-## 🚀 Key Highlights & Engineering Features
+Scroll and the ball climbs every step, from my first lines of code in 2022 to my current job. On the last one it grows until it becomes the next section.
 
-### 🌍 Zero-Reload Multi-Language Engine (i18n)
-- Custom client-side internationalization system supporting **5 languages**:
-  - 🇧🇷 **Portuguese (pt)**
-  - 🇺🇸 **English (en)**
-  - 🇪🇸 **Spanish (es)**
-  - 🇫🇷 **French (fr)**
-  - 🇷🇺 **Russian (ru)**
-- Language switching on the client with the choice saved in `localStorage`. Page metadata is defined per route in Portuguese.
+<img src=".github/readme/journey.gif" width="100%" alt="A blue ball bounces up the steps of the career timeline and expands into the About section" />
 
-### 🎨 Motion
-- **Project orbit:** the projects circle the name in 3D, can be dragged, and settle into a gallery on scroll.
-- **Bouncing journey:** a ball climbs the career steps, driven by scroll.
-- **Skill pit:** each skill is a ball with its own physics, written without a physics library.
-- Every animation has a still version for reduced motion.
+## Skills you can throw around
 
-### 🌓 Dual Theme Architecture (Light & Dark Mode)
-- Dynamic theme switching via `styled-components` `ThemeProvider`.
-- Palette, type scale and breakpoints live in one typed theme (`src/styles`). The choice is saved in `localStorage`, and styles are rendered on the server through the styled-components registry.
+Each technology is a ball with real weight and collisions. You can grab and toss them. I wrote the physics myself, without a library.
 
-### 📱 Responsive Layouts
-- Layouts for desktop, tablet and mobile, with lighter effects on phones.
-- Full-screen mobile menu, tactile touch interactions, and fluid typography.
+<img src=".github/readme/skills.gif" width="100%" alt="Balls with technology logos fall into a box and pile up" />
 
-### 🔍 Production-Ready SEO & Web Standards
-- Dynamic XML Sitemaps generated via `next-sitemap`.
-- Open Graph & Twitter Cards metadata for rich social previews.
-- Structured JSON-LD Schema.org markup for enhanced search engine indexing.
-- Page content is prefetched on the server with React Query, so it is present in the initial HTML.
+## Under the hood
 
-### ♿ Accessibility
-- Keyboard navigation, focus trapping in dialogs, skip link, visible focus and support for reduced motion.
-- Every public page is checked with axe (WCAG 2.2 AA rules) in both themes, on desktop and mobile. Automated checks do not replace a manual audit.
+| What | How |
+| --- | --- |
+| **App** | Next.js 15 (App Router), React 18, TypeScript in strict mode |
+| **Interface** | styled-components with one typed theme for color, type and breakpoints |
+| **Motion** | CSS 3D, custom orbit and physics code, Motion for transitions |
+| **Data** | JSON or API, then services, then React Query, then components |
+| **Languages** | Portuguese, English, Spanish, French and Russian, switched without a reload |
+| **Accessibility** | Keyboard navigation, reduced motion, and axe checks (WCAG 2.2 AA rules) in both themes |
+| **Quality** | Vitest, Testing Library and Playwright on every pull request |
 
----
+Some project rules are tests too. The checks fail if a file passes 300 lines, a color skips the theme, a translation is missing or a project image does not exist.
 
-## 🛠️ Tech Stack & Architecture
+<details>
+<summary><b>Run it on your machine</b></summary>
 
-| Layer | Technologies |
-|---|---|
-| **Framework & Core** | [Next.js 15](https://nextjs.org/) (App Router), [React](https://react.dev/), [TypeScript](https://www.typescriptlang.org/) |
-| **Styling & Theming** | [Styled-Components](https://styled-components.com/) with SSR registry, CSS Grid/Flexbox |
-| **Motion & Graphics** | [Motion](https://motion.dev/) (Framer Motion), CSS 3D transforms, custom physics |
-| **State & Data Fetching** | React Context API, [TanStack React Query](https://tanstack.com/query) |
-| **Icons & UI Assets** | React Icons, custom SVGs via `@svgr/webpack` |
-| **Tooling & Code Quality** | Prettier, ESLint, TypeScript Strict Mode |
-| **Testing & CI** | [Vitest](https://vitest.dev/), [React Testing Library](https://testing-library.com/), [Playwright](https://playwright.dev/), [axe](https://github.com/dequelabs/axe-core), GitHub Actions |
+<br />
 
----
-
-## 📂 Project Structure
+You need Node.js 22 and Yarn 1.
 
 ```bash
-├── .github/workflows/      # CI pipeline
-├── e2e/                    # Playwright flows, page and accessibility checks
-├── public/                 # Static assets (images, logos, robots.txt, sitemaps)
-├── src/
-│   ├── app/                # Next.js App Router (pages, layouts, metadata)
-│   ├── components/         # Reusable UI components
-│   │   └── Pages/          # Page-specific views (Home, Projects, Cases, About, Contact)
-│   ├── config/             # Profile facts, navigation, icon and category maps
-│   ├── contexts/           # Language, theme, cursor and accessibility
-│   ├── hooks/              # Custom hooks (focus trap, filters, contact form...)
-│   ├── libs/               # Query client, SSR registry, orbit, journey and ball physics
-│   ├── locales/            # Translations (pt, en, es, fr, ru)
-│   ├── mock/               # Content as JSON, one file per domain
-│   ├── services/           # Data access: the only layer that reads mock/ or calls APIs
-│   ├── styles/             # Theme, tokens and global styles
-│   ├── test/               # Test setup and code convention tests
-│   ├── types/              # Data contracts
-│   └── utils/              # Pure functions
-├── next-sitemap.config.js  # Sitemap configuration
-└── LICENSE                 # All rights reserved
+git clone https://github.com/arthurramoz/Portfolio.git
+cd Portfolio
+yarn install
+yarn dev
 ```
 
-Data flows one way: `mock/*.json` or API → `services` → React Query → components. Replacing a JSON file with a real API only changes its service.
-
----
-
-## 💻 Getting Started
-
-To run this project locally on your machine:
-
-### Prerequisites
-- Node.js **22** (the version used in CI)
-- `yarn` 1.x
-
-### Installation
-
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/arthurramoz/Portfolio.git
-   cd Portfolio
-   ```
-
-2. **Install dependencies:**
-   ```bash
-   yarn install
-   ```
-
-3. **Set up environment variables:**
-   Create a `.env.local` file in the root directory:
-   ```env
-   NEXT_PUBLIC_GA_ID=your_google_analytics_id # optional
-   ```
-
-4. **Start the development server:**
-   ```bash
-   yarn dev
-   ```
-
-5. **Open in browser:**
-   Navigate to [http://localhost:3000](http://localhost:3000) to view the application.
-
----
-
-## ✅ Tests & CI
+Then open [localhost:3000](http://localhost:3000). Google Analytics is optional: set `NEXT_PUBLIC_GA_ID` in `.env.local`.
 
 | Command | What it checks |
-|---|---|
-| `yarn lint` | ESLint, including the 300-line limit per file |
-| `yarn typecheck` | TypeScript in strict mode |
-| `yarn test` | Unit, component, content and code convention tests |
-| `yarn test:coverage` | Same tests with a coverage report in `coverage/` |
-| `yarn build && yarn test:e2e` | User flows, all routes and accessibility, against the production build |
+| --- | --- |
+| `yarn lint` | Code style and the 300-line limit |
+| `yarn typecheck` | TypeScript |
+| `yarn test` | Units, components, content and project rules |
+| `yarn build && yarn test:e2e` | User flows, every page and accessibility |
 
-The convention tests in `src/test/conventions.test.ts` read the source code and fail when a project rule is broken: hover effects, underlines, side accent borders, colors or font sizes outside the theme, or data read outside the services. The content tests check that the 5 languages have the same keys and that every image referenced in the data exists.
+For the browser tests, run `npx playwright install chromium` once, or set `PW_CHANNEL=chrome` to use your own Chrome.
 
-Playwright downloads its browser with `npx playwright install chromium`. To use an installed browser instead, set `PW_CHANNEL=chrome` or `PW_CHANNEL=msedge`. Third-party APIs are mocked in the tests.
+</details>
 
-GitHub Actions runs all of this on every pull request and on every push to `main`.
+<details>
+<summary><b>Find your way around the code</b></summary>
 
----
+<br />
 
-## 📄 License
+```text
+e2e/                 Playwright flows and accessibility checks
+src/
+  app/               Routes, layouts and metadata
+  components/        Shared UI, with each page under Pages/
+  libs/              Orbit, journey and ball physics
+  services/          The only layer that reads data
+  mock/              Content as JSON, one file per domain
+  locales/           Translations in 5 languages
+  styles/            Theme and design tokens
+  test/              Test setup and project rules
+```
 
-Copyright © 2026 Arthur Moreira Ramos. **All rights reserved.** See the [LICENSE](LICENSE) file for complete details.
+</details>
 
-This code is public for viewing only. Copying, modifying, distributing or using it requires prior written permission.
+## License
 
----
+Copyright © 2026 Arthur Moreira Ramos. All rights reserved. The code is public for viewing only. See the [LICENSE](LICENSE).
 
 <div align="center">
-  <sub>Designed & Developed with precision by <strong>Arthur Moreira Ramos</strong>.</sub>
+
+<br />
+
+**Looking for a developer who cares about the details?**
+
+<a href="mailto:arthurmoreiraramosdev@gmail.com"><img src=".github/readme/email.png" height="46" alt="Email me" /></a>&nbsp;<a href="https://www.linkedin.com/in/arthur-moreira-ramos/"><img src=".github/readme/linkedin.png" height="46" alt="LinkedIn" /></a>
+
 </div>

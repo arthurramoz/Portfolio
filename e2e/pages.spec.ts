@@ -66,6 +66,21 @@ test('o HTML já sai do servidor com os projetos (SEO)', async ({ request }) => 
   expect(html).toContain('Queimando o Bacon');
 });
 
+[
+  ['/jornada', '/sobre#jornada'],
+  ['/skills', '/sobre#habilidades'],
+  ['/cursos', '/sobre#cursos'],
+  ['/configuracoes', '/home'],
+  ['/projetos/empresa', '/projetos'],
+].forEach(([from, to]) => {
+  test(`o endereço antigo ${from} leva para ${to}`, async ({ page }) => {
+    await page.goto(from);
+    await expect(page).toHaveURL(new RegExp(`${to}$`));
+    const { hash } = new URL(page.url());
+    if (hash) await expect(page.locator(hash)).toBeInViewport();
+  });
+});
+
 test('a raiz leva para a home', async ({ page }) => {
   await page.goto('/');
   await expect(page).toHaveURL(/\/home$/);

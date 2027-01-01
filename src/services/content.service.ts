@@ -2,7 +2,6 @@ import type {
   CaseStudy,
   CourseItem,
   SkillRow,
-  Testimonial,
   TimelineEntry,
   VersionEntry,
 } from '@/types/content';
@@ -19,8 +18,8 @@ export const getCourses = async (): Promise<CourseItem[]> =>
 export const getSkills = async (): Promise<SkillRow[]> =>
   (await import('@/mock/skills.json')).default;
 
-export const getTestimonials = async (): Promise<Testimonial[]> =>
-  (await import('@/mock/testimonials.json')).default;
-
 export const getVersions = async (): Promise<VersionEntry[]> =>
   (await import('@/mock/versions.json')).default;
+
+export const selectOldestFirst = (entries: TimelineEntry[]): TimelineEntry[] =>
+  [...entries].reverse();

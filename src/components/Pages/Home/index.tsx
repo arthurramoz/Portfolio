@@ -1,20 +1,19 @@
-'use client';
-
-import { Center } from '../global';
-import Hero from './Sections/Hero';
-import Featured from './Sections/Featured';
 import About from './Sections/About';
+import Cases from './Sections/Cases';
+import ContactScene from './Sections/Contact';
 import GitHub from './Sections/GitHub';
+import Journey from './Sections/Journey';
+import Orbit from './Sections/Orbit';
 
-const Home = () => {
-  return (
-    <Center>
-      <Hero />
-      <Featured />
-      <About />
-      <GitHub />
-    </Center>
-  );
-};
+const Home = () => (
+  <>
+    <Orbit />
+    <Cases />
+    <Journey />
+    <About />
+    <GitHub />
+    <ContactScene />
+  </>
+);
 
 export default Home;

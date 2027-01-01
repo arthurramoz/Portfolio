@@ -55,14 +55,6 @@ export interface SkillRow {
   skills: Skill[];
 }
 
-export interface Testimonial {
-  id: string;
-  name: string;
-  role: string;
-  company: string;
-  quoteKey: string;
-}
-
 export interface VersionEntry {
   version: string;
   date: string;

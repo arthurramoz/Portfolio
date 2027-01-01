@@ -2,6 +2,7 @@ export const breakpoints = {
   sm: '480px',
   mobile: '640px',
   md: '768px',
+  tablet: '900px',
   lg: '1024px',
   xl: '1440px',
 } as const;
@@ -10,6 +11,7 @@ export const media = {
   sm: `@media (max-width: ${breakpoints.sm})`,
   mobile: `@media (max-width: ${breakpoints.mobile})`,
   md: `@media (max-width: ${breakpoints.md})`,
+  tablet: `@media (max-width: ${breakpoints.tablet})`,
   lg: `@media (max-width: ${breakpoints.lg})`,
   xl: `@media (max-width: ${breakpoints.xl})`,
 } as const;
@@ -26,7 +28,18 @@ export const fontSizes = {
   h1: '3rem',
   display: '3.5rem',
   fluid: 'clamp(1.75rem, 8vw, 2.25rem)',
-  watermark: 'clamp(6rem, 18vw, 16rem)',
+  heroName: 'min(11.5vw, 21svh)',
+  heroNameCompact: 'min(18vw, 13svh)',
+  gallery: 'clamp(2.4rem, 4.7vw, 5rem)',
+  galleryCompact: 'min(13vw, 8svh)',
+  scene: 'clamp(3rem, 9vw, 8.5rem)',
+  journey: 'min(9vw, 15svh)',
+  journeyCompact: '14.5vw',
+  year: 'clamp(2.5rem, 4.6vw, 4.25rem)',
+  row: 'clamp(1.5rem, 3.4vw, 3rem)',
+  overlay: 'clamp(2.5rem, 5.2vw, 5rem)',
+  channel: 'clamp(1.25rem, 2.3vw, 2rem)',
+  menu: 'min(13vw, 9svh)',
 } as const;
 
 export const palette = {
@@ -47,10 +60,13 @@ export const categories = {
     saas: '#8b5cf6',
     other: '#f59e0b',
   },
-  github: ['#9be9a8', '#40c463', '#30a14e', '#216e39'],
+  github: ['#48cae44d', '#48cae48c', '#48cae4cc', palette.primary1],
 } as const;
 
 export const onDark = {
+  scene: '#1a1a1f',
+  raised: '#24242b',
+  soft: '#adadb5',
   surface: '#111114',
   canvas: '#0b0b0f',
   title: palette.white,
@@ -70,9 +86,5 @@ export const shadows = {
 
 export const layout = {
   max: '1440px',
-  pagePadding: {
-    default: '140px 40px 96px',
-    lg: '120px 24px 64px',
-    sm: '128px clamp(20px, 6vw, 32px) 72px',
-  },
+  gutter: 'max(clamp(20px, 4vw, 64px), calc(50% - 680px))',
 } as const;

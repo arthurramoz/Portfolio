@@ -1,93 +1,108 @@
 'use client';
 
-import { FiExternalLink, FiX } from 'react-icons/fi';
+import { useMemo, useRef } from 'react';
+import { FiX } from 'react-icons/fi';
+import { LiquidAnchor } from '@/components/LiquidButton';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useFocusTrap } from '@/hooks/useFocusTrap';
 import { useScrollLock } from '@/hooks/useScrollLock';
 import type { ProjectItem } from '@/types/project';
+import { getProjectImage } from '@/utils/projects';
 import ImageCarousel from '../ImageCarousel';
-import { Logo, Tag } from '../shared.styles';
+import { Tag } from '../shared.styles';
 import PlatformDetails from './PlatformDetails';
 import {
-  ModalBody,
+  Backdrop,
   ModalCloseButton,
-  ModalContent,
   ModalDescription,
+  ModalDialog,
   ModalFacts,
-  ModalHeader,
-  ModalLive,
-  ModalOverlay,
+  ModalLead,
+  ModalMedia,
+  ModalMore,
   ModalRole,
+  ModalScroll,
   ModalSubheading,
   ModalTags,
+  ModalText,
   ModalTitle,
 } from './styles';
+import { useModalFlight } from './useModalFlight';
 
 interface ProjectModalProps {
   project: ProjectItem;
+  origin?: HTMLElement;
   onClose: () => void;
 }
 
 const TITLE_ID = 'project-modal-title';
 
-const ProjectModal = ({ project, onClose }: ProjectModalProps) => {
+const ProjectModal = ({ project, origin, onClose }: ProjectModalProps) => {
   const { t } = useLanguage();
-  const dialogRef = useFocusTrap<HTMLDivElement>(true, onClose);
+  const backdrop = useRef<HTMLDivElement>(null);
+  const media = useRef<HTMLDivElement>(null);
+  const text = useRef<HTMLDivElement>(null);
+  const refs = useMemo(() => ({ backdrop, media, text }), []);
+  const close = useModalFlight(refs, origin, onClose);
+  const dialogRef = useFocusTrap<HTMLDivElement>(true, close);
   useScrollLock(true);
 
+  const image = getProjectImage(project);
   const { images = [], platforms = [] } = project;
 
   return (
-    <ModalOverlay
-      onClick={event => {
-        if (event.target === event.currentTarget) onClose();
-      }}
+    <ModalDialog
+      ref={dialogRef}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby={TITLE_ID}
+      tabIndex={-1}
     >
-      <ModalContent
-        ref={dialogRef}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby={TITLE_ID}
-        tabIndex={-1}
-      >
-        <ModalHeader>
-          {project.logo && <Logo src={project.logo} alt="" />}
-          <ModalTitle id={TITLE_ID}>{project.title}</ModalTitle>
-          <ModalCloseButton
-            type="button"
-            aria-label={t('projects.modal.close')}
-            onClick={onClose}
-          >
-            <FiX size={18} aria-hidden="true" />
-          </ModalCloseButton>
-        </ModalHeader>
+      <Backdrop ref={backdrop} />
+      <ModalScroll>
+        <ModalCloseButton
+          type="button"
+          aria-label={t('projects.modal.close')}
+          onClick={close}
+        >
+          <FiX size={24} aria-hidden="true" />
+        </ModalCloseButton>
 
-        <ModalBody>
-          {images.length > 0 && (
-            <ImageCarousel images={images} alt={project.title} />
+        <ModalLead $solo={!image}>
+          {image && (
+            <ModalMedia ref={media}>
+              <img src={image} alt="" />
+            </ModalMedia>
           )}
+          <ModalText ref={text}>
+            <ModalTitle id={TITLE_ID}>{project.title}</ModalTitle>
+            {project.roleKey && <ModalRole>{t(project.roleKey)}</ModalRole>}
+            <ModalDescription>{t(project.descriptionKey)}</ModalDescription>
+            <ModalFacts project={project} />
+            {project.link && (
+              <LiquidAnchor
+                $variant="light"
+                href={project.link}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {t('projects.card.live')}
+              </LiquidAnchor>
+            )}
+          </ModalText>
+        </ModalLead>
 
-          {project.roleKey && <ModalRole>{t(project.roleKey)}</ModalRole>}
-          <ModalDescription>{t(project.descriptionKey)}</ModalDescription>
-          <ModalFacts project={project} />
-
-          {project.link && (
-            <ModalLive
-              href={project.link}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {t('projects.card.live')}
-              <FiExternalLink size={15} aria-hidden="true" />
-            </ModalLive>
-          )}
-
+        <ModalMore>
           <ModalSubheading>{t('projects.modal.stack')}</ModalSubheading>
           <ModalTags>
             {project.tags.map(tag => (
               <Tag key={tag}>{tag}</Tag>
             ))}
           </ModalTags>
+
+          {images.length > 1 && (
+            <ImageCarousel images={images} alt={project.title} />
+          )}
 
           {platforms.length > 0 && (
             <>
@@ -97,9 +112,9 @@ const ProjectModal = ({ project, onClose }: ProjectModalProps) => {
               ))}
             </>
           )}
-        </ModalBody>
-      </ModalContent>
-    </ModalOverlay>
+        </ModalMore>
+      </ModalScroll>
+    </ModalDialog>
   );
 };
 

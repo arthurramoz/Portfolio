@@ -1,9 +1,9 @@
 import HomeContent from '@/components/Pages/Home';
 import Prefetch from '@/components/Prefetch';
-import { projectsQuery } from '@/services/queries';
+import { casesQuery, projectsQuery, timelineQuery } from '@/services/queries';
 
 const HomePage = () => (
-  <Prefetch queries={[projectsQuery]}>
+  <Prefetch queries={[projectsQuery, casesQuery, timelineQuery]}>
     <HomeContent />
   </Prefetch>
 );

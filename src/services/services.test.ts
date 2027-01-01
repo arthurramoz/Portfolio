@@ -1,6 +1,7 @@
+import { getProjectImage } from '@/utils/projects';
 import { buildWhatsAppUrl } from './contact.service';
 import { getLastYearContributions } from './github.service';
-import { getProjects, selectHomeProjects } from './projects.service';
+import { getProjects, selectShowcaseProjects } from './projects.service';
 
 describe('contact.service', () => {
   it('monta o link do WhatsApp com a mensagem codificada', () => {
@@ -55,8 +56,12 @@ describe('projects.service', () => {
     expect(projects.some(project => project.hidden)).toBe(false);
   });
 
-  it('seleciona os três projetos da home na ordem definida', async () => {
-    const home = selectHomeProjects(await getProjects());
-    expect(home.map(project => project.homeOrder)).toEqual([1, 2, 3]);
+  it('a órbita começa pelos três destaques e só usa projetos com imagem', async () => {
+    const home = selectShowcaseProjects(await getProjects());
+    expect(home.slice(0, 3).map(project => project.homeOrder)).toEqual([
+      1, 2, 3,
+    ]);
+    expect(home.length).toBeGreaterThan(3);
+    expect(home.every(project => getProjectImage(project))).toBe(true);
   });
 });

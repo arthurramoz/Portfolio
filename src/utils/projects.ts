@@ -24,10 +24,16 @@ export const findProjectByName = (projects: ProjectItem[], name: string) => {
   return match?.project;
 };
 
+export const getProjectImage = ({ cover, images }: ProjectItem) =>
+  cover ?? images?.[0];
+
 const mediaRank = (project: ProjectItem) => {
   if (project.cover) return 0;
   return project.images?.length ? 1 : 2;
 };
+
+const isShowcase = ({ featured, cover }: ProjectItem) =>
+  Boolean(featured && cover);
 
 export const groupProjects = (
   projects: ProjectItem[],
@@ -38,8 +44,8 @@ export const groupProjects = (
     .sort((a, b) => mediaRank(a) - mediaRank(b));
 
   return {
-    featured: visible.filter(project => project.featured),
-    others: visible.filter(project => !project.featured),
+    showcase: visible.filter(isShowcase),
+    others: visible.filter(project => !isShowcase(project)),
   };
 };
 

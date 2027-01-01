@@ -1,24 +1,19 @@
 'use client';
 
-import Image from 'next/image';
-import { FiMapPin } from 'react-icons/fi';
-import HomeSection from '@/components/HomeSection';
-import { RevealItem } from '@/components/Reveal';
-import { PROFESSIONAL_NAME } from '@/config/profile';
+import PhotoCircle from '@/components/Portrait';
+import SceneTitle from '@/components/SceneTitle';
+import { getExperienceLabel } from '@/config/profile';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { useStillScene } from '@/hooks/useStillScene';
+import { SPRING_POP } from '@/styles/motion';
 import {
-  BioColumn,
-  BioParagraph,
-  Location,
-  LocationCity,
-  LocationPin,
-  LocationState,
-  PhotoBioWrapper,
-  PhotoWrap,
-  StackChip,
-  StacksBlock,
-  StacksLabel,
-  StacksRow,
+  Bio,
+  Facts,
+  Portrait,
+  Section,
+  Stack,
+  StackList,
+  Stacks,
 } from './styles';
 
 const STACKS = [
@@ -38,54 +33,55 @@ const STACKS = [
   'AWS',
 ];
 
+const stackList = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.035 } },
+};
+
+const stackItem = {
+  hidden: { opacity: 0, y: 40, scale: 0.6 },
+  visible: { opacity: 1, y: 0, scale: 1, transition: SPRING_POP },
+};
+
 const About = () => {
   const { t } = useLanguage();
+  const still = useStillScene();
 
   return (
-    <HomeSection
-      id="sobre-mim"
-      subtitle={t('about.subtitle')}
-      title={t('about.title')}
-    >
-      <RevealItem>
-        <PhotoBioWrapper>
-          <PhotoWrap>
-            <Image
-              src="/me/1.jpg"
-              alt={PROFESSIONAL_NAME}
-              width={360}
-              height={420}
-            />
-          </PhotoWrap>
+    <Section id="sobre-mim" $overlap={!still}>
+      <Portrait>
+        <Bio>
+          <SceneTitle>{t('about.title')}</SceneTitle>
+          <p>{t('who.bio.p1')}</p>
+          <p>{t('about.p1')}</p>
+        </Bio>
+        <PhotoCircle />
+      </Portrait>
 
-          <BioColumn>
-            <BioParagraph>{t('who.bio.p1')}</BioParagraph>
-            <BioParagraph>{t('about.p1')}</BioParagraph>
+      <Facts>
+        <li>
+          {getExperienceLabel()} {t('projects.impact.years')}
+        </li>
+        <li>Mogi das Cruzes, {t('hero.fact.location')}</li>
+        <li>{t('hero.fact.english')}</li>
+      </Facts>
 
-            <Location>
-              <LocationPin>
-                <FiMapPin size={24} aria-hidden="true" />
-              </LocationPin>
-              <div>
-                <LocationCity>Mogi das Cruzes</LocationCity>
-                <LocationState>São Paulo, Brasil</LocationState>
-              </div>
-            </Location>
-          </BioColumn>
-        </PhotoBioWrapper>
-      </RevealItem>
-
-      <RevealItem>
-        <StacksBlock>
-          <StacksLabel>{t('exp.stacks.label')}</StacksLabel>
-          <StacksRow>
-            {STACKS.map(stack => (
-              <StackChip key={stack}>{stack}</StackChip>
-            ))}
-          </StacksRow>
-        </StacksBlock>
-      </RevealItem>
-    </HomeSection>
+      <Stacks>
+        <h3>{t('exp.stacks.label')}</h3>
+        <StackList
+          variants={stackList}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+        >
+          {STACKS.map(stack => (
+            <Stack key={stack} variants={stackItem}>
+              {stack}
+            </Stack>
+          ))}
+        </StackList>
+      </Stacks>
+    </Section>
   );
 };
 

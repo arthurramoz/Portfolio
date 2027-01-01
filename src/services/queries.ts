@@ -3,7 +3,6 @@ import {
   getCaseStudies,
   getCourses,
   getSkills,
-  getTestimonials,
   getTimeline,
   getVersions,
 } from './content.service';
@@ -35,11 +34,6 @@ export const coursesQuery = queryOptions({
 export const skillsQuery = queryOptions({
   queryKey: ['skills'],
   queryFn: getSkills,
-});
-
-export const testimonialsQuery = queryOptions({
-  queryKey: ['testimonials'],
-  queryFn: getTestimonials,
 });
 
 export const versionsQuery = queryOptions({

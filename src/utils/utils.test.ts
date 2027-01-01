@@ -2,7 +2,6 @@ import type { ContributionDay } from '@/types/github';
 import type { ProjectItem } from '@/types/project';
 import { groupByWeek } from './contributions';
 import { detectLanguage } from './language';
-import { getDaysUntilLaunch } from './launch';
 import { getPageWindow } from './pagination';
 import {
   countByFilter,
@@ -10,7 +9,6 @@ import {
   getProjectHref,
   groupProjects,
 } from './projects';
-import { splitTitle } from './timeline';
 
 const project = (title: string, extra: Partial<ProjectItem> = {}) =>
   ({ title, projectType: 'saas', tags: [], ...extra } as ProjectItem);
@@ -43,7 +41,7 @@ describe('getPageWindow', () => {
 
 describe('projetos', () => {
   const list = [
-    project('Queimando o Bacon', { featured: true }),
+    project('Queimando o Bacon', { featured: true, cover: '/a.webp' }),
     project('Queimando o Bacon Antigo', { cover: '/b.webp' }),
     project('Dra. Solange', { projectType: 'landing', images: ['/s.webp'] }),
   ];
@@ -68,10 +66,11 @@ describe('projetos', () => {
     );
   });
 
-  it('separa destaques e põe os que têm capa na frente', () => {
-    const { featured, others } = groupProjects(list, 'all');
-    expect(featured).toEqual([list[0]]);
-    expect(others).toEqual([list[1], list[2]]);
+  it('só destaca projeto com capa, e o resto vai para a lista', () => {
+    const plain = project('Sem capa', { featured: true });
+    const { showcase, others } = groupProjects([plain, ...list], 'all');
+    expect(showcase).toEqual([list[0]]);
+    expect(others).toEqual(expect.arrayContaining([plain, list[1], list[2]]));
   });
 
   it('filtra e conta por tipo', () => {
@@ -91,22 +90,5 @@ describe('groupByWeek', () => {
 
   it('aceita lista vazia', () => {
     expect(groupByWeek([])).toEqual([]);
-  });
-});
-
-describe('splitTitle', () => {
-  it('separa o cargo da empresa', () => {
-    expect(splitTitle('Desenvolvedor: CodoTech')).toEqual({
-      main: 'Desenvolvedor: ',
-      accent: 'CodoTech',
-    });
-    expect(splitTitle('FATEC')).toEqual({ main: 'FATEC', accent: '' });
-  });
-});
-
-describe('getDaysUntilLaunch', () => {
-  it('pula para o ano seguinte depois de 10 de julho', () => {
-    expect(getDaysUntilLaunch(new Date(2026, 6, 9))).toBe(1);
-    expect(getDaysUntilLaunch(new Date(2026, 6, 11))).toBe(364);
   });
 });

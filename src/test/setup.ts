@@ -23,7 +23,13 @@ Object.defineProperty(window, 'IntersectionObserver', {
   value: vi.fn(createObserverStub),
 });
 
-window.scrollTo = () => undefined;
+Object.defineProperty(window, 'ResizeObserver', {
+  writable: true,
+  value: vi.fn(createObserverStub),
+});
+
+window.scrollTo = noop;
+Element.prototype.scrollIntoView = noop;
 
 afterEach(() => {
   localStorage.clear();

@@ -2,16 +2,22 @@ import { expect, test } from './fixtures';
 
 test('da home ao detalhe do projeto', async ({ page }) => {
   await page.goto('/home');
-  await page
-    .getByRole('link', { name: 'Certeza que Tem', exact: true })
-    .click();
-
+  const project = page.getByRole('link', {
+    name: 'Certeza que Tem',
+    exact: true,
+  });
   const dialog = page.getByRole('dialog', { name: 'Certeza que Tem' });
-  await expect(dialog).toBeVisible();
-  await expect(page).toHaveURL(/\/projetos\?project=/);
 
+  await project.focus();
+  await page.keyboard.press('Enter');
+  await expect(dialog).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(dialog).toBeHidden();
+  await expect(project).toBeFocused();
+
+  await page.goto((await project.getAttribute('href')) ?? '');
+  await expect(page).toHaveURL(/\/projetos\?project=/);
+  await expect(dialog).toBeVisible();
 });
 
 test('filtra os projetos', async ({ page }) => {
@@ -60,16 +66,19 @@ test('contato abre o WhatsApp com o texto pronto', async ({
   await expect(page.locator('main').getByRole('status')).toBeVisible();
 });
 
-test('o idioma escolhido vale depois de recarregar', async ({ page }) => {
-  await page.goto('/configuracoes');
-  const main = page.locator('main');
-  await main.getByRole('button', { name: /Português/ }).click();
-  await main.getByRole('button', { name: /English/ }).click();
+test('o idioma escolhido vale depois de recarregar', async ({
+  page,
+  isMobile,
+}) => {
+  await page.goto('/sobre');
+  const menu = isMobile ? /abrir menu/i : /configurações/i;
+  await page.locator('header').getByRole('button', { name: menu }).click();
+  await page.getByRole('button', { name: 'English' }).click();
 
   await expect(page.locator('html')).toHaveAttribute('lang', /^en/);
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('lang', /^en/);
-  await expect(page.locator('h1')).toHaveText(/settings/i);
+  await expect(page.locator('h1')).toHaveText(/about me/i);
 });
 
 test('teclado: pular para o conteúdo', async ({ page }) => {

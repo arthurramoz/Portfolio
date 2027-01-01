@@ -1,47 +1,35 @@
 'use client';
 
-import type { ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
+import { MAIN_LINKS } from '@/config/navigation';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { HOME_PATH, MAIN_LINKS } from '@/config/navigation';
-import ActiveIndicator from './ActiveIndicator';
-import ProfileMenu from './ProfileMenu';
-import { LinkGroup, Nav, NavLink } from './styles';
-
-interface NavEntryProps {
-  href: string;
-  active: boolean;
-  children: ReactNode;
-}
-
-const NavEntry = ({ href, active, children }: NavEntryProps) => (
-  <NavLink
-    href={href}
-    $active={active}
-    aria-current={active ? 'page' : undefined}
-  >
-    {children}
-    {active && <ActiveIndicator />}
-  </NavLink>
-);
+import { ActiveNavIndicator, Nav, NavLink } from './styles';
 
 const DesktopNav = () => {
   const pathname = usePathname();
   const { t } = useLanguage();
 
   return (
-    <Nav>
-      <LinkGroup>
-        <NavEntry href={HOME_PATH} active={pathname === HOME_PATH}>
-          {t('nav.home')}
-        </NavEntry>
-        {MAIN_LINKS.map(({ href, labelKey }) => (
-          <NavEntry key={href} href={href} active={pathname.startsWith(href)}>
+    <Nav aria-label={t('nav.menu')}>
+      {MAIN_LINKS.map(({ href, labelKey }) => {
+        const active = pathname.startsWith(href);
+        return (
+          <NavLink
+            key={href}
+            href={href}
+            $active={active}
+            aria-current={active ? 'page' : undefined}
+          >
             {t(labelKey)}
-          </NavEntry>
-        ))}
-        <ProfileMenu />
-      </LinkGroup>
+            {active && (
+              <ActiveNavIndicator
+                layoutId="navbar-indicator"
+                transition={{ type: 'spring', stiffness: 350, damping: 26 }}
+              />
+            )}
+          </NavLink>
+        );
+      })}
     </Nav>
   );
 };

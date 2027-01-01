@@ -1,80 +1,80 @@
 import Link from 'next/link';
-import styled from 'styled-components';
-import { solidOnLite } from '@/styles/lite';
+import styled, { css } from 'styled-components';
+
+const inkSurface = css`
+  background: ${({ theme }) => theme.colors.ink};
+  box-shadow: 0 0 0 1px ${({ theme }) => theme.onDark.border};
+  color: ${({ theme }) => theme.colors.white};
+  pointer-events: auto;
+`;
+
+const inkCircle = css`
+  ${inkSurface}
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+
+  ${({ theme }) => theme.media.mobile} {
+    width: 52px;
+    height: 52px;
+  }
+`;
 
 export const NavbarContainer = styled.header`
   position: fixed;
-  top: 24px;
-  left: 0;
-  right: 0;
-  margin: 0 auto;
   z-index: 1000;
-
-  width: calc(100% - 4rem);
-  max-width: ${({ theme }) => theme.max};
-
+  top: 18px;
+  left: ${({ theme }) => theme.gutter};
+  right: ${({ theme }) => theme.gutter};
   display: flex;
   align-items: center;
   justify-content: space-between;
+  pointer-events: none;
 
-  padding: 10px 20px;
-  border-radius: 9999px;
-
-  background: ${({ theme }) => theme.colors.navbarBg};
-  backdrop-filter: blur(28px) saturate(190%) contrast(105%);
-  -webkit-backdrop-filter: blur(28px) saturate(190%) contrast(105%);
-  ${solidOnLite}
-  border: 1px solid ${({ theme }) => theme.colors.navbarBorder};
-  box-shadow: ${({ theme }) => theme.colors.navbarGlassShadow};
-
-  ${({ theme }) => theme.media.lg} {
-    width: calc(100% - 2rem);
-    padding: 10px 16px;
+  ${({ theme }) => theme.media.mobile} {
+    top: 12px;
   }
 `;
 
 export const NavLogo = styled(Link)`
-  display: flex;
-  align-items: center;
-  border-radius: 8px;
+  ${inkCircle}
 `;
 
-export const NavCta = styled(Link)`
-  padding: 11px 22px;
-  border-radius: 9999px;
-  font-size: ${({ theme }) => theme.fontSizes.body};
-  font-weight: 700;
-  color: ${({ theme }) => theme.colors.navbarCtaText};
-  background: ${({ theme }) => theme.colors.navbarCtaBg};
-  border: none;
-  cursor: pointer;
-  white-space: nowrap;
-  box-shadow: 0 2px 12px ${({ theme }) => theme.colors.navbarShadow};
+export const Actions = styled.div`
+  ${inkSurface}
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px;
+  border-radius: 999px;
 
   ${({ theme }) => theme.media.lg} {
     display: none;
   }
 `;
 
-export const HamburgerButton = styled.button`
-  display: none;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  border: 1px solid ${({ theme }) => theme.colors.navbarBorder};
-  background: transparent;
-  color: ${({ theme }) => theme.colors.navbarLinkActive};
-  cursor: pointer;
-
-  ${({ theme }) => theme.media.lg} {
-    display: flex;
-  }
+export const NavCta = styled(Link)`
+  display: grid;
+  place-items: center;
+  height: 44px;
+  margin-left: 4px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: ${({ theme }) => theme.colors.primary1};
+  color: ${({ theme }) => theme.colors.ink};
+  font-size: ${({ theme }) => theme.fontSizes.small};
+  font-weight: 700;
+  white-space: nowrap;
 `;
 
-export const Actions = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 12px;
+export const HamburgerButton = styled.button`
+  ${inkCircle}
+  display: none;
+  border: none;
+
+  ${({ theme }) => theme.media.lg} {
+    display: grid;
+  }
 `;

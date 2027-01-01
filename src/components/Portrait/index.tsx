@@ -33,7 +33,7 @@ const Portrait = () => (
     viewport={{ once: true }}
     transition={SPRING_POP}
   >
-    <Image src="/me/portrait.webp" alt={PROFESSIONAL_NAME} fill unoptimized />
+    <Image src="/me/profile.webp" alt={PROFESSIONAL_NAME} fill unoptimized />
   </Frame>
 );
 

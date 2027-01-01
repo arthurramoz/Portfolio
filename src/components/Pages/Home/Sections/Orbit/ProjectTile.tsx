@@ -49,6 +49,33 @@ const Tile = styled(Link)<{ $still: boolean }>`
   ${tileStyles}
 `;
 
+const Title = styled.span`
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  max-width: calc(100% - 24px);
+  padding: 7px 14px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: ${({ theme }) => theme.colors.ink};
+  color: ${({ theme }) => theme.colors.white};
+  font-size: ${({ theme }) => theme.fontSizes.body};
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+
+  ${({ theme }) => theme.media.tablet} {
+    left: 6px;
+    bottom: 6px;
+    max-width: calc(100% - 12px);
+    padding: 5px 10px;
+    border-radius: 13px;
+    white-space: normal;
+    font-size: ${({ theme }) => theme.fontSizes.caption};
+  }
+`;
+
 interface ProjectTileProps {
   project: ProjectItem;
   still: boolean;
@@ -81,6 +108,7 @@ const ProjectTile = ({ project, still, onOpen }: ProjectTileProps) => (
       loading="eager"
       draggable={false}
     />
+    <Title>{project.title}</Title>
   </Tile>
 );
 

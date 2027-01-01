@@ -10,7 +10,7 @@
     "projectType": "landing",
     "platformType": "web",
     "link": "https://behind-the-visor.vercel.app",
-    "cover": "/projects/covers/visor.webp",
+    "cover": "/projects/covers/behind-the-visor.webp",
     "images": [
       "/projects/behind-the-visor/1.webp",
       "/projects/behind-the-visor/2.webp",
@@ -56,7 +56,7 @@
     "month": 7,
     "projectType": "ecommerce",
     "platformType": "web",
-    "cover": "/projects/covers/cqt.webp",
+    "cover": "/projects/covers/certeza-que-tem.webp",
     "logo": "/projects/logos/cqt.png",
     "images": [
       "/projects/certeza-cliente/1.webp",
@@ -196,7 +196,7 @@
     "month": 6,
     "projectType": "ecommerce",
     "platformType": "web",
-    "cover": "/projects/covers/qb.webp",
+    "cover": "/projects/covers/queimando-o-bacon.webp",
     "logo": "/projects/logos/qb.png",
     "images": [
       "/projects/queimando-bacon/1.webp",
@@ -227,12 +227,14 @@
         "descriptionKey": "project.qb.app.desc",
         "portrait": true,
         "images": [
-          "/projects/queimando-bacon-app/1.webp",
-          "/projects/queimando-bacon-app/2.webp",
+          "/projects/queimando-bacon-app/home.webp",
+          "/projects/queimando-bacon-app/store.webp",
+          "/projects/queimando-bacon-app/builder.webp",
           "/projects/queimando-bacon-app/3.webp",
           "/projects/queimando-bacon-app/5.webp",
           "/projects/queimando-bacon-app/6.webp",
-          "/projects/queimando-bacon-app/8.webp"
+          "/projects/queimando-bacon-app/8.webp",
+          "/projects/queimando-bacon-app/profile.webp"
         ],
         "tags": [
           "React Native",
@@ -266,7 +268,7 @@
     "projectType": "landing",
     "platformType": "web",
     "link": "https://adv-solange-pied.vercel.app/",
-    "cover": "/projects/covers/solange.webp",
+    "cover": "/projects/covers/dra-solange.webp",
     "logo": "/projects/logos/solange.svg",
     "images": [
       "/projects/advogada/1.webp",
@@ -299,7 +301,7 @@
     "projectType": "landing",
     "platformType": "web",
     "link": "https://www.arthur-moreira-ramos.com.br",
-    "cover": "/projects/covers/portfolio.webp",
+    "cover": "/projects/covers/portfolio-v3.webp",
     "logo": "/projects/logos/portfolio.svg",
     "images": [
       "/projects/portfolio-v3/1.webp",
@@ -344,7 +346,7 @@
     "month": 10,
     "projectType": "saas",
     "platformType": "web",
-    "cover": "/projects/covers/elementa.webp",
+    "cover": "/projects/covers/elementa-3d.webp",
     "logo": "/projects/logos/elementa.svg",
     "images": [
       "/projects/elementa/7.webp",

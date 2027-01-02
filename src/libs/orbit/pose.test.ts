@@ -40,9 +40,25 @@ describe('órbita dos projetos', () => {
     const metrics = getOrbitMetrics(desktop);
     for (let step = 0; step < 60; step += 1) {
       const { rotateY } = ringPose(3, 12, step * 0.21, metrics);
-      expect(Math.abs(rotateY)).toBeLessThanOrEqual(90);
+      expect(Math.abs(rotateY)).toBeLessThan(60);
     }
   });
+
+  it.each([5, 6, 12])(
+    'com %i projetos, nenhum card pula ao passar pelos lados',
+    count => {
+      const metrics = getOrbitMetrics({ ...desktop, count });
+      const step = 0.0042;
+      let previous = ringPose(0, count, 0, metrics);
+
+      for (let spin = step; spin < Math.PI * 2; spin += step) {
+        const pose = ringPose(0, count, spin, metrics);
+        expect(Math.abs(pose.rotateY - previous.rotateY)).toBeLessThan(0.5);
+        expect(Math.abs(pose.opacity - previous.opacity)).toBeLessThan(0.02);
+        previous = pose;
+      }
+    },
+  );
 
   it('com poucos projetos o anel continua largo, sem fechar no nome', () => {
     const few = getOrbitMetrics({ ...desktop, count: 5 });

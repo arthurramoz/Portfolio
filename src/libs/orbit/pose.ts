@@ -43,6 +43,8 @@ const RING_SPACING = 1.13;
 const MIN_RING_SLOTS = 11;
 const FEW_CARDS = 8;
 const BACK_OPACITY = 0.22;
+const SIDE_TURN = 44;
+const FADE = 0.9;
 const HEADING_SHARE = 0.27;
 const HEADING_MAX = 390;
 const HEADING_GAP = 24;
@@ -114,15 +116,6 @@ export const getGridMetrics = ({
   };
 };
 
-const toDegrees = (radians: number) => (radians * 180) / Math.PI;
-
-const facingAngle = (angle: number) => {
-  let degrees = ((toDegrees(angle) % 360) + 360) % 360;
-  if (degrees > 90 && degrees < 270) degrees += 180;
-  degrees %= 360;
-  return degrees > 180 ? degrees - 360 : degrees;
-};
-
 export const ringPose = (
   index: number,
   count: number,
@@ -139,10 +132,14 @@ export const ringPose = (
     x: Math.sin(angle) * reach,
     y: centerY + depth * Math.sin(tilt),
     z,
-    rotateY: facingAngle(angle) * 0.92,
+    rotateY: Math.sin(angle) * SIDE_TURN,
     rotateZ: 0,
     scale: 1,
-    opacity: lerp(BACK_OPACITY, 1, clamp((z + radius * 0.16) / (radius * 0.3))),
+    opacity: lerp(
+      BACK_OPACITY,
+      1,
+      cubicInOut(clamp(z / (radius * FADE) + 0.5)),
+    ),
   };
 };
 

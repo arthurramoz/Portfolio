@@ -9,7 +9,7 @@ export type ProjectPlatformType = 'web' | 'app';
 
 export type ProjectContext = 'professional' | 'personal' | 'academic';
 
-export type ProjectTone = 'navy' | 'sky' | 'peach' | 'red' | 'sand' | 'lilac';
+export type ProjectTone = 'navy' | 'sky' | 'peach' | 'red' | 'sage' | 'lilac';
 
 export interface ProjectPlatform {
   title: string;

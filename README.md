@@ -47,9 +47,9 @@ React, Next.js and TypeScript on the screen. Node.js, PostgreSQL and payments be
       <a href="https://www.arthur-moreira-ramos.com.br/projetos?project=Queimando%20o%20Bacon"><b>See the project</b></a>
     </td>
     <td width="50%" valign="top">
-      <a href="https://adv-solange-pied.vercel.app/"><img src=".github/readme/covers/dra-solange.webp" width="100%" alt="Dra. Solange: a law firm website next to golden scales" /></a>
-      <h3>Dra. Solange</h3>
-      A law firm landing page that explains each practice area and takes visitors to WhatsApp.<br /><br />
+      <a href="https://adv-solange-pied.vercel.app/"><img src=".github/readme/covers/celina-linhares.webp" width="100%" alt="Celina Linhares: a law firm website with a 3D thread that leaves a tangle and becomes a straight line" /></a>
+      <h3>Celina Linhares</h3>
+      A website for a fictional law firm where a tangled thread straightens out as you scroll, then connects the steps of the service.<br /><br />
       <a href="https://adv-solange-pied.vercel.app/"><b>Visit the site</b></a>
     </td>
   </tr>

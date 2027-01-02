@@ -264,25 +264,25 @@
     ]
   },
   {
-    "title": "Dra. Solange",
-    "context": "professional",
+    "title": "Celina Linhares",
+    "context": "personal",
     "homeOrder": 4,
-    "descriptionKey": "project.solange.desc",
+    "descriptionKey": "project.celina.desc",
     "featured": true,
     "year": 2026,
     "month": 6,
     "projectType": "landing",
     "platformType": "web",
     "link": "https://adv-solange-pied.vercel.app/",
-    "cover": "/projects/covers/dra-solange-4k.webp",
-    "tone": "sand",
-    "logo": "/projects/logos/solange.svg",
+    "cover": "/projects/covers/celina-linhares-4k.webp",
+    "tone": "sage",
+    "logo": "/projects/logos/celina-linhares.svg",
     "images": [
-      "/projects/advogada/1.webp",
-      "/projects/advogada/2.webp",
-      "/projects/advogada/3.webp",
-      "/projects/advogada/4.webp",
-      "/projects/advogada/5.webp"
+      "/projects/celina-linhares/1.webp",
+      "/projects/celina-linhares/2.webp",
+      "/projects/celina-linhares/3.webp",
+      "/projects/celina-linhares/4.webp",
+      "/projects/celina-linhares/5.webp"
     ],
     "tags": [
       "Next.js",
@@ -293,8 +293,8 @@
       "Landing Page",
       "UI/UX"
     ],
-    "roleKey": "project.solange.role",
-    "highlightKey": "project.solange.highlight"
+    "roleKey": "project.celina.role",
+    "highlightKey": "project.celina.highlight"
   },
   {
     "title": "Portfólio v3",

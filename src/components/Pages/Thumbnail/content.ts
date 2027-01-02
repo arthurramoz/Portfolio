@@ -38,8 +38,8 @@ export const SCREENS: Screen[] = [
     rotation: 5,
   },
   {
-    src: '/projects/advogada/1.webp',
-    alt: 'Dra. Solange',
+    src: '/projects/celina-linhares/1.webp',
+    alt: 'Celina Linhares',
     width: 240,
     height: 150,
     position: { top: '38%', left: '2%' },

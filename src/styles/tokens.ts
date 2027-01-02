@@ -73,7 +73,7 @@ export const projectTones: Record<
   sky: { background: palette.primary2, text: palette.ink },
   peach: { background: '#ffc7a3', text: palette.ink },
   red: { background: '#d71920', text: palette.white },
-  sand: { background: '#ecdcb6', text: palette.ink },
+  sage: { background: '#b9d3c4', text: palette.ink },
   lilac: { background: '#cdb8ff', text: palette.ink },
 };
 

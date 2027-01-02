@@ -43,11 +43,11 @@ describe('projetos', () => {
   const list = [
     project('Queimando o Bacon', { featured: true, cover: '/a.webp' }),
     project('Queimando o Bacon Antigo', { cover: '/b.webp' }),
-    project('Dra. Solange', { projectType: 'landing', images: ['/s.webp'] }),
+    project('Dra. Celina', { projectType: 'landing', images: ['/s.webp'] }),
   ];
 
   it('acha pelo nome sem acento, caixa ou pontuação', () => {
-    expect(findProjectByName(list, 'dra solange')?.title).toBe('Dra. Solange');
+    expect(findProjectByName(list, 'dra celina')?.title).toBe('Dra. Celina');
   });
 
   it('prefere o título exato ao parcial', () => {

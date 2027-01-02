@@ -44,7 +44,7 @@ describe('página de projetos', () => {
 
   it.each([
     ['Behind the Visor', 'https://behind-the-visor.vercel.app'],
-    ['Celina Linhares', 'https://adv-solange-pied.vercel.app/'],
+    ['Celina Linhares', 'https://celina-linhares-advocacia.vercel.app/'],
     ['Elementa', 'https://www.playelementa.com/'],
   ])('%s leva ao site publicado em nova aba', async (title, href) => {
     renderApp(<ProjectsPage />);
